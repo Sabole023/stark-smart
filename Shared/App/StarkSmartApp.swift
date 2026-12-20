@@ -5,30 +5,36 @@ struct StarkSmartApp: App {
     @StateObject private var model = AppModel()
     @Environment(\.scenePhase) private var phase
 
+    private var root: some View {
+        HomeView()
+            .environmentObject(model)
+            .onAppear { model.start() }
+            .onOpenURL { url in
+                // starksmart://wake – from the iOS 16 widget
+                if url.host == "wake" { model.wake() }
+            }
+    }
+
     var body: some Scene {
-        WindowGroup {
-            HomeView()
-                .environmentObject(model)
-                .onAppear { model.start() }
-                .onOpenURL { url in
-                    // starksmart://wake – from the iOS 16 widget
-                    if url.host == "wake" { model.wake() }
-                }
-                #if os(macOS)
-                .frame(minWidth: 420, minHeight: 520)
-                #endif
-        }
-        .onChange(of: phase) { p in
-            if p == .active { model.start() } else if p == .background { model.stop() }
-        }
         #if os(macOS)
+        WindowGroup {
+            root.frame(minWidth: 420, minHeight: 520)
+        }
         .windowResizability(.contentSize)
+        .onChange(of: phase) { p in
+            if p == .active { model.start() }
+        }
         MenuBarExtra {
             MenuBarContent().environmentObject(model)
         } label: {
             Image(systemName: menuIcon)
         }
         .menuBarExtraStyle(.window)
+        #else
+        WindowGroup { root }
+            .onChange(of: phase) { p in
+                if p == .active { model.start() } else if p == .background { model.stop() }
+            }
         #endif
     }
 
