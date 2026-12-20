@@ -18,16 +18,22 @@ enum PC {
         return hint
     }
 
-    /// Settings → "Thử": reach the router through the in-app tunnel.
+    /// Settings → "Thử": reach the router through the in-app tunnel, then log in if we can.
     static func testTunnel(_ cfg: Config) async throws -> String {
         guard !cfg.wgConf.isEmpty else { throw AgentError(code: 0, message: "Chưa có cấu hình WireGuard") }
         Net.closeTunnel()
-        if !cfg.sshHost.isEmpty && !cfg.sshUser.isEmpty {
-            _ = try await Net.ssh(cfg, command: "echo ok", tunnel: true, timeout: 15)
-            return "Đường hầm chạy tốt: đã vào được router qua WireGuard."
+        let router = cfg.routerHost
+        guard !router.isEmpty else { throw AgentError(code: 0, message: "Chưa có địa chỉ router") }
+        do {
+            try await Net.probe(cfg.wgConf, host: router, port: cfg.sshPort, timeout: 15)
+        } catch {
+            throw AgentError(code: 0, message: "Chưa tới được router \(router) qua WireGuard: \(error.localizedDescription)")
         }
-        let (code, _) = try await Net.https(cfg, method: "GET", path: "/api/status", auth: true, pin: cfg.certPin, body: nil, timeout: 12)
-        return "Đường hầm chạy tốt: PC trả lời (\(code))."
+        guard cfg.routerReady else {
+            return "✅ Đường hầm chạy tốt (đã tới router \(router)). Còn thiếu tên đăng nhập + mật khẩu router để bật máy từ xa."
+        }
+        _ = try await Net.ssh(cfg, command: "echo ok", tunnel: true, timeout: 15)
+        return "✅ Đường hầm chạy tốt và đăng nhập router thành công. Bấm Lưu là bật máy từ mọi nơi được."
     }
 
     static func power(_ action: String) async throws {

@@ -142,7 +142,28 @@ func HTTPS(conf, method, url, token, pin, body string, timeoutSec int) (string, 
 	return fmt.Sprintf("%d\n%s", resp.StatusCode, b), nil
 }
 
+// Probe opens (and closes) a TCP connection to addr ("host:port"), directly or through the tunnel.
+// Used by "Thử kết nối": reaching the router proves the tunnel works.
+func Probe(conf, addr string, timeoutSec int) error {
+	ctx, cancel := context.WithTimeout(context.Background(), timeoutOf(timeoutSec))
+	defer cancel()
+	dial, err := dialer(ctx, conf)
+	if err != nil {
+		return err
+	}
+	c, err := dial(ctx, "tcp", addr)
+	if err != nil {
+		return friendly(err, conf != "")
+	}
+	c.Close()
+	return nil
+}
+
 func friendly(err error, tunnel bool) error {
+	if s := err.Error(); strings.Contains(s, "no route to host") || strings.Contains(s, "host is unreachable") {
+		// the router answered for the home network: the address exists but the machine is off
+		return errors.New("unreachable: máy đích không trả lời (đang tắt)")
+	}
 	if errors.Is(err, context.DeadlineExceeded) || strings.Contains(err.Error(), "timeout") {
 		if tunnel {
 			return errors.New("hết thời gian chờ qua WireGuard (router có đang bật WireGuard server? cấu hình còn đúng?)")

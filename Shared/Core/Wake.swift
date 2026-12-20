@@ -36,7 +36,7 @@ enum Wake {
             do { try sendUDP(pkt, host: cfg.wakeHost, port: UInt16(clamping: cfg.wakePort), broadcast: false); sent = true }
             catch { errors.append(error.localizedDescription) }
         }
-        if !cfg.sshHost.isEmpty && !cfg.sshUser.isEmpty {
+        if cfg.routerReady {
             let cmd = cfg.sshCommand.replacingOccurrences(of: "{MAC}", with: cfg.mac.uppercased())
             let hasWG = !cfg.wgConf.isEmpty
             let order: [Bool] = hasWG ? (Net.Route.preferTunnel ? [true, false] : [false, true]) : [false]
@@ -55,6 +55,11 @@ enum Wake {
                 : "Không vào được router. Ở ngoài nhà: nhập cấu hình WireGuard trong Cài đặt để bật từ mọi nơi."
             if !sent { throw AgentError(code: 0, message: hint) }
             return "Đã gửi lệnh trong mạng hiện tại. " + hint
+        }
+        if !cfg.wgConf.isEmpty || cfg.wakeMethod == .routerSSH {
+            let hint = "Chưa điền tên đăng nhập và mật khẩu router trong Cài đặt, nên chỉ bật được khi đang ở mạng nhà."
+            if !sent { throw AgentError(code: 0, message: hint) }
+            return hint
         }
         if !sent { throw AgentError(code: 0, message: errors.first ?? "Không gửi được lệnh bật") }
         return nil

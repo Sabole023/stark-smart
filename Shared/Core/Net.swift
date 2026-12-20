@@ -5,20 +5,41 @@ import Starkwg
 enum Net {
     /// Which way worked last: when we just reached home through the tunnel, try that first next time.
     enum Route {
-        private static let key = "route.tunnelUntil"
+        private static let key = "route.tunnelUntil", homeKey = "route.homeUntil"
+        /// We reached home through the tunnel a moment ago (we're away): try that first.
         static var preferTunnel: Bool {
             (Shared.defaults.object(forKey: key) as? Date).map { $0 > Date() } ?? false
         }
+        /// A direct connection worked a moment ago (we're on the home network).
+        static var atHome: Bool {
+            (Shared.defaults.object(forKey: homeKey) as? Date).map { $0 > Date() } ?? false
+        }
         static func worked(tunnel: Bool) {
             Shared.defaults.set(tunnel ? Date().addingTimeInterval(15 * 60) : Date.distantPast, forKey: key)
+            Shared.defaults.set(tunnel ? Date.distantPast : Date().addingTimeInterval(10 * 60), forKey: homeKey)
         }
+    }
+
+    /// True when an error means "the network answered, the machine is just off".
+    static func isOffline(_ error: Error) -> Bool {
+        if error.localizedDescription.hasPrefix("unreachable:") { return true }
+        if let u = error as? URLError, u.code == .cannotConnectToHost { return true }
+        return false
+    }
+
+    static func probe(_ conf: String, host: String, port: Int, timeout: Int) async throws {
+        try await Task.detached(priority: .userInitiated) {
+            var err: NSError?
+            StarkwgProbe(conf, "\(host):\(port)", timeout, &err)
+            if let err { throw AgentError(code: 0, message: err.localizedDescription) }
+        }.value
     }
 
     static func ssh(_ cfg: Config, command: String, tunnel: Bool, timeout: Int) async throws -> String {
         let conf = tunnel ? cfg.wgConf : ""
         return try await Task.detached(priority: .userInitiated) {
             var err: NSError?
-            let out = StarkwgSSH(conf, cfg.sshHost, cfg.sshPort, cfg.sshUser, cfg.sshPassword, command, timeout, &err)
+            let out = StarkwgSSH(conf, cfg.routerHost, cfg.sshPort, cfg.sshUser, cfg.sshPassword, command, timeout, &err)
             if let err { throw AgentError(code: 0, message: err.localizedDescription) }
             return out
         }.value

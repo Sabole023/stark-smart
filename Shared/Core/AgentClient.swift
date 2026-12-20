@@ -58,6 +58,8 @@ final class AgentClient: NSObject, URLSessionDelegate {
                 throw e // the PC answered: no point trying the other way
             } catch {
                 if firstError == nil { firstError = error }
+                // The network answered "nobody there": at home directly, or through the tunnel → the PC is off.
+                if Net.isOffline(error) && (tunnel || Net.Route.atHome) { throw error }
             }
         }
         throw firstError ?? AgentError(code: 0, message: "Không kết nối được PC")

@@ -18,6 +18,7 @@ final class AppModel: ObservableObject {
     @Published var lastChecked: Date?
 
     private var loop: Task<Void, Never>?
+    private var fastUntil = Date.distantPast
 
     init() {
         state = config.paired ? .checking : .notPaired
@@ -30,18 +31,21 @@ final class AppModel: ObservableObject {
         refresh()
     }
 
-    /// Check now, then every 5 minutes (every 3 s for a while after a command).
+    /// Check now, then while the app is open: every 10 s when the PC is on (so a shutdown from Windows
+    /// shows within seconds), every 20 s when off, every 3 s right after a command.
     func start() {
         loop?.cancel()
         loop = Task { [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
                 await self.check()
-                let fast: Bool = {
-                    if case .starting = self.state { return true }
-                    return (self.status?.schedule?.pendingAt ?? 0) > 0
+                let secs: UInt64 = {
+                    if case .starting = self.state { return 3 }
+                    if self.fastUntil > Date() || (self.status?.schedule?.pendingAt ?? 0) > 0 { return 3 }
+                    if case .on = self.state { return 10 }
+                    return 20
                 }()
-                try? await Task.sleep(nanoseconds: (fast ? 3 : 300) * 1_000_000_000)
+                try? await Task.sleep(nanoseconds: secs * 1_000_000_000)
             }
         }
     }
@@ -52,7 +56,8 @@ final class AppModel: ObservableObject {
     private func check() async {
         guard config.paired else { state = .notPaired; return }
         if case .starting(let since) = state, Date().timeIntervalSince(since) > 120 { state = .off }
-        let st = await PC.status()
+        let before = state
+        let st = await PC.status(timeout: 3)
         lastChecked = Date()
         status = st
         if let st {
@@ -62,7 +67,11 @@ final class AppModel: ObservableObject {
         } else {
             state = .off
         }
-        reloadWidgets()
+        if Self.kind(before) != Self.kind(state) { reloadWidgets() }
+    }
+
+    private static func kind(_ s: PCState) -> Int {
+        switch s { case .notPaired: 0; case .checking: 1; case .on: 2; case .off: 3; case .starting: 4 }
     }
 
     func wake() {
@@ -87,6 +96,7 @@ final class AppModel: ObservableObject {
             do {
                 try await PC.power(action)
                 state = action == "restart" ? .starting(Date()) : .off
+                fastUntil = Date().addingTimeInterval(60)
                 show(["sleep": "Đã cho PC ngủ", "shutdown": "PC đang tắt", "restart": "PC đang khởi động lại"][action] ?? "Đã gửi lệnh")
                 start()
             } catch {

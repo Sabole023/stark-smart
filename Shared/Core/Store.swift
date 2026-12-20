@@ -50,6 +50,14 @@ struct Config: Codable, Equatable {
     var wgConf = ""          // WireGuard client file text: lets the app reach home from anywhere (in-app tunnel)
     var paired: Bool { !token.isEmpty && !host.isEmpty }
 
+    /// Router address to use: the one typed in, else the usual x.x.x.1 of the PC's network.
+    var routerHost: String {
+        if !sshHost.isEmpty { return sshHost }
+        let p = host.split(separator: ".")
+        return p.count == 4 ? "\(p[0]).\(p[1]).\(p[2]).1" : ""
+    }
+    var routerReady: Bool { !routerHost.isEmpty && !sshUser.isEmpty && !sshPassword.isEmpty }
+
     init() {}
 
     init(from d: Decoder) throws {

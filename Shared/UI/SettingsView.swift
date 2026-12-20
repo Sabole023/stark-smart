@@ -22,7 +22,7 @@ struct SettingsView: View {
                     Text("Mac gửi broadcast; iPhone gửi thẳng tới IP của PC. Chỉ chạy khi đang ở cùng mạng với PC.")
                 }
                 Section {
-                    TextField("Địa chỉ router (vd 192.168.50.1)", text: $c.sshHost).autocorrectionDisabled()
+                    TextField("Địa chỉ router (để trống = \(c.routerHost.isEmpty ? "192.168.50.1" : c.routerHost))", text: $c.sshHost).autocorrectionDisabled()
                     TextField("Port SSH", value: $c.sshPort, format: .number)
                     TextField("Tên đăng nhập router", text: $c.sshUser).autocorrectionDisabled()
                         #if os(iOS)
@@ -33,7 +33,8 @@ struct SettingsView: View {
                 } header: {
                     Text("Nhờ router (SSH) · chắc chắn nhất")
                 } footer: {
-                    Text("Router ASUS: bật SSH ở Quản trị → Hệ thống (chỉ trong mạng nội bộ).")
+                    Text(c.routerReady ? "Router ASUS: SSH bật ở Quản trị → Hệ thống (chỉ trong mạng nội bộ). Tên và mật khẩu giống lúc đăng nhập trang router."
+                                       : "⚠️ Cần tên đăng nhập + mật khẩu router (giống lúc đăng nhập trang quản trị router) thì mới bật máy từ ngoài nhà được.")
                 }
                 WireGuardSection(conf: $c.wgConf, config: c)
                 Section {
