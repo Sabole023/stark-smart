@@ -11,8 +11,8 @@ enum PC {
         return st
     }
 
-    static func wake() throws {
-        try Wake.send()
+    static func wake() async throws {
+        try await Wake.send()
         Store.lastSeen = LastSeen(on: false, at: Date())
     }
 

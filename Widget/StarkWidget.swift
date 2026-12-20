@@ -43,7 +43,7 @@ struct WakePCIntent: AppIntent {
     static var description = IntentDescription("Gửi lệnh Wake-on-LAN tới PC.")
 
     func perform() async throws -> some IntentResult {
-        try PC.wake()
+        try await PC.wake()
         WidgetCenter.shared.reloadAllTimelines()
         return .result()
     }

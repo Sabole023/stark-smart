@@ -18,16 +18,26 @@ struct SettingsView: View {
                     Picker("Cách gửi", selection: $c.wakeMethod) {
                         ForEach(WakeMethod.allCases) { Text($0.title).tag($0) }
                     }
-                    if c.wakeMethod == .lanBroadcast {
+                    switch c.wakeMethod {
+                    case .lanBroadcast:
                         TextField("Địa chỉ broadcast", text: $c.broadcast).autocorrectionDisabled()
-                    } else {
+                    case .udpHost:
                         TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
                         TextField("Port UDP", value: $c.wakePort, format: .number)
+                    case .routerSSH:
+                        TextField("Địa chỉ router (vd 192.168.50.1)", text: $c.sshHost).autocorrectionDisabled()
+                        TextField("Port SSH", value: $c.sshPort, format: .number)
+                        TextField("Tên đăng nhập router", text: $c.sshUser).autocorrectionDisabled()
+                            #if os(iOS)
+                            .textInputAutocapitalization(.never)
+                            #endif
+                        SecureField("Mật khẩu router", text: $c.sshPassword)
+                        TextField("Lệnh bật máy", text: $c.sshCommand).autocorrectionDisabled().font(.footnote.monospaced())
                     }
                 } header: {
                     Text("Bật máy (Wake-on-LAN)")
                 } footer: {
-                    Text("Mac trong mạng nhà: dùng broadcast. iPhone hoặc ở ngoài: dùng địa chỉ + port đã mở trên router, trỏ tới PC.")
+                    Text("Mac trong mạng nhà: broadcast. iPhone: \"Nhờ router (SSH)\" (router ASUS: bật SSH trong mạng nội bộ ở Quản trị → Hệ thống). Ở ngoài nhà: bật app WireGuard về nhà rồi dùng cách này, hoặc dùng địa chỉ + port đã mở trên router.")
                 }
                 Section {
                     Button("Huỷ ghép nối", role: .destructive) { model.unpair(); dismiss() }

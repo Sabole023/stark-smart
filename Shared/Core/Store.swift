@@ -20,11 +20,13 @@ enum Shared {
 enum WakeMethod: String, Codable, CaseIterable, Identifiable {
     case lanBroadcast   // same network as the PC (works on Mac; iPhone needs Apple's multicast permission)
     case udpHost        // to an address/port that forwards to the PC (public IP / DDNS / router)
+    case routerSSH      // ask the router to send it (ASUS/OpenWrt: ether-wake) – works from iPhone
     var id: String { rawValue }
     var title: String {
         switch self {
         case .lanBroadcast: return "Trong mạng nhà (broadcast)"
         case .udpHost: return "Qua địa chỉ + port (từ xa)"
+        case .routerSSH: return "Nhờ router (SSH)"
         }
     }
 }
@@ -40,7 +42,35 @@ struct Config: Codable, Equatable {
     var broadcast = "255.255.255.255"
     var wakeHost = ""        // for .udpHost
     var wakePort = 9
+    var sshHost = ""         // for .routerSSH, e.g. 192.168.50.1
+    var sshPort = 22
+    var sshUser = ""
+    var sshPassword = ""
+    var sshCommand = "ether-wake -b -i br0 {MAC}"
     var paired: Bool { !token.isEmpty && !host.isEmpty }
+
+    init() {}
+
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        var x = Config()
+        x.host = (try? c.decode(String.self, forKey: .host)) ?? x.host
+        x.port = (try? c.decode(Int.self, forKey: .port)) ?? x.port
+        x.token = (try? c.decode(String.self, forKey: .token)) ?? x.token
+        x.certPin = (try? c.decode(String.self, forKey: .certPin)) ?? x.certPin
+        x.pcName = (try? c.decode(String.self, forKey: .pcName)) ?? x.pcName
+        x.mac = (try? c.decode(String.self, forKey: .mac)) ?? x.mac
+        x.wakeMethod = (try? c.decode(WakeMethod.self, forKey: .wakeMethod)) ?? x.wakeMethod
+        x.broadcast = (try? c.decode(String.self, forKey: .broadcast)) ?? x.broadcast
+        x.wakeHost = (try? c.decode(String.self, forKey: .wakeHost)) ?? x.wakeHost
+        x.wakePort = (try? c.decode(Int.self, forKey: .wakePort)) ?? x.wakePort
+        x.sshHost = (try? c.decode(String.self, forKey: .sshHost)) ?? x.sshHost
+        x.sshPort = (try? c.decode(Int.self, forKey: .sshPort)) ?? x.sshPort
+        x.sshUser = (try? c.decode(String.self, forKey: .sshUser)) ?? x.sshUser
+        x.sshPassword = (try? c.decode(String.self, forKey: .sshPassword)) ?? x.sshPassword
+        x.sshCommand = (try? c.decode(String.self, forKey: .sshCommand)) ?? x.sshCommand
+        self = x
+    }
 }
 
 /// Last thing we learned about the PC (for widgets and quick launch).

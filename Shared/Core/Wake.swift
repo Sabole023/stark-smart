@@ -1,4 +1,5 @@
 import Foundation
+import Citadel
 #if canImport(Darwin)
 import Darwin
 #endif
@@ -19,16 +20,47 @@ enum Wake {
     }
 
     /// Sends the packet; throws a readable message on failure.
-    static func send(_ cfg: Config = Store.config) throws {
+    static func send(_ cfg: Config = Store.config) async throws {
         guard let pkt = magicPacket(mac: cfg.mac) else { throw AgentError(code: 0, message: "Chưa có địa chỉ MAC của PC (ghép nối lại hoặc nhập trong Cài đặt)") }
         switch cfg.wakeMethod {
         case .lanBroadcast:
-            try sendUDP(pkt, host: cfg.broadcast.isEmpty ? "255.255.255.255" : cfg.broadcast, port: 9, broadcast: true)
-            // a second copy to port 7 helps some network cards
-            try? sendUDP(pkt, host: cfg.broadcast.isEmpty ? "255.255.255.255" : cfg.broadcast, port: 7, broadcast: true)
+            let bcast = cfg.broadcast.isEmpty ? "255.255.255.255" : cfg.broadcast
+            var lastError: Error?
+            var sentOne = false
+            do { try sendUDP(pkt, host: bcast, port: 9, broadcast: true); sentOne = true } catch { lastError = error }
+            try? sendUDP(pkt, host: bcast, port: 7, broadcast: true) // some network cards listen on 7
+            // Also straight to the PC's address: works when the router still remembers it (iPhone can't broadcast).
+            if !cfg.host.isEmpty {
+                do { try sendUDP(pkt, host: cfg.host, port: 9, broadcast: false); sentOne = true } catch { if lastError == nil { lastError = error } }
+            }
+            if !sentOne, let lastError { throw lastError }
+        case .routerSSH:
+            try await viaRouter(cfg)
         case .udpHost:
             guard !cfg.wakeHost.isEmpty else { throw AgentError(code: 0, message: "Chưa nhập địa chỉ bật máy từ xa") }
             try sendUDP(pkt, host: cfg.wakeHost, port: UInt16(clamping: cfg.wakePort), broadcast: false)
+        }
+    }
+
+    /// Logs in to the router over SSH and runs its wake command (ASUS: ether-wake -b -i br0 MAC).
+    static func viaRouter(_ cfg: Config) async throws {
+        guard !cfg.sshHost.isEmpty, !cfg.sshUser.isEmpty else {
+            throw AgentError(code: 0, message: "Chưa nhập router SSH (địa chỉ, tên đăng nhập) trong Cài đặt")
+        }
+        let cmd = cfg.sshCommand.replacingOccurrences(of: "{MAC}", with: cfg.mac.uppercased())
+        do {
+            let client = try await SSHClient.connect(
+                host: cfg.sshHost,
+                port: cfg.sshPort,
+                authenticationMethod: .passwordBased(username: cfg.sshUser, password: cfg.sshPassword),
+                hostKeyValidator: .acceptAnything(),
+                reconnect: .never,
+                algorithms: .all
+            )
+            _ = try? await client.executeCommand(cmd)
+            try? await client.close()
+        } catch {
+            throw AgentError(code: 0, message: "Không vào được router qua SSH: \(error.localizedDescription). Kiểm tra router đã bật SSH (trong mạng nhà), tên và mật khẩu.")
         }
     }
 

@@ -66,13 +66,17 @@ final class AppModel: ObservableObject {
     }
 
     func wake() {
-        do {
-            try PC.wake()
-            state = .starting(Date())
-            show("Đã gửi lệnh bật. Windows thường mất 15–40 giây để lên.")
-            start()
-        } catch {
-            show(error.localizedDescription)
+        busy = "Đang gửi lệnh bật…"
+        Task {
+            defer { busy = nil }
+            do {
+                try await PC.wake()
+                state = .starting(Date())
+                show("Đã gửi lệnh bật. Windows thường mất 15–40 giây để lên.")
+                start()
+            } catch {
+                show(error.localizedDescription)
+            }
         }
     }
 
@@ -119,6 +123,11 @@ final class AppModel: ObservableObject {
                 if let mac = r.mac, !mac.isEmpty { c.mac = mac }
                 if let p = r.port { c.port = p }
                 if let ip = r.ip, c.broadcast == "255.255.255.255", let b = Self.guessBroadcast(ip) { c.broadcast = b }
+                #if os(iOS)
+                // iPhone apps can't broadcast: ask the router instead (address = the usual .1 gateway).
+                if c.wakeMethod == .lanBroadcast { c.wakeMethod = .routerSSH }
+                if c.sshHost.isEmpty, let ip = r.ip { let p = ip.split(separator: "."); if p.count == 4 { c.sshHost = "\(p[0]).\(p[1]).\(p[2]).1" } }
+                #endif
                 save(c)
                 completion(nil)
             } catch {
