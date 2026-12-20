@@ -1,0 +1,15 @@
+STARK SMART - CHUONG TRINH PC - HUONG DAN
+
+1. Giai nen toan bo thu muc nay ra mot cho bat ky (vi du Desktop).
+2. Nhap dup "CAI DAT.bat", chon Yes khi Windows hoi quyen Administrator.
+   Chuong trinh se:
+   - chep pcagent.exe vao C:\Program Files\PCRemote
+   - mo tuong lua cong 8765 (chi cho mang noi bo trong nha)
+   - bat Wake-on-LAN cho card mang, tat Fast Startup
+   - tu chay ngam moi khi bat may
+   - hien MA GHEP NOI 6 so (hieu luc 15 phut)
+3. Mo app Stark Smart tren iPhone/Mac (dang dung mang nha), nhap dia chi IP cua PC va ma ghep noi.
+
+Can ma moi: nhap dup "MA GHEP NOI.bat".
+Go cai dat: nhap dup "GO CAI DAT.bat".
+Nhat ky: C:\ProgramData\PCRemote\agent.log
