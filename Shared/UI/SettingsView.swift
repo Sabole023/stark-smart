@@ -63,6 +63,7 @@ struct SettingsView: View {
                     Text("Bật máy từ xa: router mở port UDP (thường là 9) về PC. Điều khiển qua internet (xem trạng thái, Ngủ, Tắt): trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" và router mở port TCP 8765 về PC. Nên dùng tên DDNS vì IP nhà hay đổi.")
                 }
                 #if os(macOS)
+                UpdateSection()
                 Section {
                     Button("Chuyển cài đặt sang iPhone…") { showTransfer = true }
                 } footer: {

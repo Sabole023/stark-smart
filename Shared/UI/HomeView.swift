@@ -5,10 +5,14 @@ struct HomeView: View {
     @EnvironmentObject var model: AppModel
     @State private var confirm: String?
     @State private var showSettings = false
+    @State private var tab = 0  // 0 = PC, 1 = AutoBro
 
     var body: some View {
         ZStack {
             background
+            if tab == 1 && model.config.paired {
+                AutoBroView()
+            } else {
             ScrollView {
                 VStack(spacing: 22) {
                     if !model.occasion.greeting.isEmpty { greeting }
@@ -27,9 +31,20 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity)
             }
             .safeAreaInset(edge: .bottom) { footer }
+            }
         }
         .tint(model.occasion.accent)
         .toolbar {
+            if model.config.paired {
+                ToolbarItem(placement: .principal) {
+                    Picker("", selection: $tab) {
+                        Text("Máy tính").tag(0)
+                        Text("AutoBro").tag(1)
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 200)
+                }
+            }
             ToolbarItemGroup(placement: .primaryAction) {
                 Button { model.refreshNow() } label: {
                     Label("Làm mới", systemImage: "arrow.clockwise")

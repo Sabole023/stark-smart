@@ -121,6 +121,33 @@ final class AgentClient: NSObject, URLSessionDelegate {
         _ = try await request("/api/pending", method: "POST", body: ["op": op, "minutes": minutes])
     }
 
+    // MARK: AutoBro
+
+    func autoStatus() async throws -> AutoStatus {
+        try JSONDecoder().decode(AutoStatus.self, from: await request("/api/autobro/status", timeout: 8))
+    }
+
+    func autoPlan(_ events: [AutoEvent]) async throws {
+        let list: [[String: Any]] = events.map {
+            ["at": $0.at, "label": $0.label, "sleepAfterMin": $0.sleepAfterMin, "endAction": $0.endAction,
+             "wakeLeadMin": $0.wakeLeadMin, "nap": $0.nap]
+        }
+        _ = try await request("/api/autobro/plan", method: "POST", body: ["events": list], timeout: 10)
+    }
+
+    func autoSettings(noPasswordOnWake: Bool) async throws {
+        _ = try await request("/api/autobro/settings", method: "POST", body: ["noPasswordOnWake": noPasswordOnWake])
+    }
+
+    func autoLaunch(_ app: String) async throws {
+        _ = try await request("/api/autobro/launch", method: "POST", body: ["app": app])
+    }
+
+    func reports() async throws -> [AutoReport] {
+        struct R: Codable { var reports: [AutoReport]? }
+        return try JSONDecoder().decode(R.self, from: await request("/api/autobro/reports", timeout: 10)).reports ?? []
+    }
+
     func pair(pin: String, device: String) async throws -> PairResult {
         let data = try await request("/api/pair", method: "POST", body: ["pin": pin, "device": device], auth: false, timeout: 8)
         return try JSONDecoder().decode(PairResult.self, from: data)

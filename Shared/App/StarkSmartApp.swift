@@ -8,7 +8,12 @@ struct StarkSmartApp: App {
     private var root: some View {
         HomeView()
             .environmentObject(model)
-            .onAppear { model.start() }
+            .onAppear {
+                model.start()
+                #if os(macOS)
+                Updater.shared.start()
+                #endif
+            }
             .onOpenURL { url in
                 // starksmart://wake – from the iOS 16 widget
                 if url.host == "wake" { model.wake() }

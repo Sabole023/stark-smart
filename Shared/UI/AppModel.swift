@@ -18,6 +18,18 @@ final class AppModel: ObservableObject {
     @Published var lastChecked: Date?
     @Published var isChecking = false
     @Published var occasion: Occasion = ThemeStore.current
+    // AutoBro
+    @Published var auto = AutoBroSettings.current
+    @Published var autoStatus: AutoStatus?
+    @Published var autoSynced = false
+    @Published var calendarError: String?
+    @Published var calendarVersion = 0
+    @Published var reports: [AutoReport] = AppModel.cachedReports()
+    private var wakeWatch: Task<Void, Never>?
+    private var lastAutoFetch = Date.distantPast
+    #if os(macOS)
+    private var napGuard: NSObjectProtocol?
+    #endif
 
     private var loop: Task<Void, Never>?
     private var fastUntil = Date.distantPast
@@ -25,6 +37,132 @@ final class AppModel: ObservableObject {
     init() {
         state = config.paired ? .checking : .notPaired
         applyTheme()
+        startWakeWatch()
+        Task { await refreshCalendar(force: false) }
+    }
+
+    // MARK: AutoBro
+
+    func setAuto(_ s: AutoBroSettings) {
+        auto = s
+        AutoBroSettings.current = s
+        autoSynced = false
+        updateNapGuard()
+        Task { await pushPlan() }
+    }
+
+    var upcoming: [AutoEvent] { _ = calendarVersion; return ShopeeHunt.events(auto, days: 40) }
+
+    func refreshCalendar(force: Bool) async {
+        calendarError = await SaleCalendar.refresh(force: force)
+        calendarVersion += 1
+        if force { autoSynced = false; await pushPlan() }
+    }
+
+    /// Send the planned slots to the PC (it sets its own wake timers from them).
+    func pushPlan() async {
+        guard config.paired, case .on = state else { return }
+        do {
+            try await AgentClient(config).autoPlan(ShopeeHunt.events(auto, days: 14))
+            autoSynced = true
+            Shared.defaults.set(SaleCalendar.ymd(Date()), forKey: "autobro.pushedDay")
+        } catch {
+            autoSynced = false
+        }
+    }
+
+    func refreshAuto() async {
+        guard config.paired, case .on = state else { return }
+        lastAutoFetch = Date()
+        let client = AgentClient(config)
+        autoStatus = try? await client.autoStatus()
+        if let r = try? await client.reports() { mergeReports(r) }
+    }
+
+    func setNoPassword(_ on: Bool) {
+        Task {
+            do { try await AgentClient(config).autoSettings(noPasswordOnWake: on); show(on ? "PC thức dậy sẽ vào thẳng Windows" : "PC sẽ hỏi mật khẩu khi thức dậy") }
+            catch { show(error.localizedDescription) }
+            await refreshAuto()
+        }
+    }
+
+    func launchOnPC(_ app: String) {
+        Task {
+            do { try await AgentClient(config).autoLaunch(app); show("Đã mở \(app == "chrome" ? "Chrome" : "Claude") trên PC") }
+            catch { show(error.localizedDescription) }
+        }
+    }
+
+    private static func cachedReports() -> [AutoReport] {
+        guard let d = Shared.defaults.data(forKey: "autobro.reports"), let r = try? JSONDecoder().decode([AutoReport].self, from: d) else { return [] }
+        return r
+    }
+
+    private func mergeReports(_ new: [AutoReport]) {
+        var byID: [String: AutoReport] = [:]
+        for r in reports + new { byID[r.id] = r }
+        reports = Array(byID.values.sorted { $0.time > $1.time }.prefix(300))
+        Shared.defaults.set(try? JSONEncoder().encode(reports), forKey: "autobro.reports")
+    }
+
+    /// This Mac's part of AutoBro: ~15 and ~9 minutes before each slot, if the PC doesn't answer, send Wake-on-LAN
+    /// (works from anywhere when the router forwards the UDP port).
+    private func startWakeWatch() {
+        wakeWatch?.cancel()
+        updateNapGuard()
+        wakeWatch = Task { [weak self] in
+            while !Task.isCancelled {
+                await self?.wakeTick()
+                try? await Task.sleep(nanoseconds: 20 * 1_000_000_000)
+            }
+        }
+    }
+
+    private func wakeTick() async {
+        guard auto.enabled, auto.macWakes, config.paired else { return }
+        let now = Date()
+        var fired = Set(Shared.defaults.stringArray(forKey: "autobro.fired") ?? [])
+        let events = ShopeeHunt.events(auto, days: 1, now: now.addingTimeInterval(-30 * 60))
+        for e in events {
+            for lead in e.macLeads {
+                let t = e.date.addingTimeInterval(TimeInterval(-lead * 60))
+                let key = "\(e.at)-\(lead)"
+                guard now >= t, now < t.addingTimeInterval(5 * 60), !fired.contains(key) else { continue }
+                fired.insert(key)
+                Shared.defaults.set(Array(fired.suffix(60)), forKey: "autobro.fired")
+                if await PC.status(timeout: 4) == nil {
+                    do {
+                        try await PC.wake()
+                        state = .starting(Date())
+                        show("AutoBro: đã bật PC cho \(e.label)")
+                        start()
+                    } catch {
+                        show("AutoBro không bật được PC: \(error.localizedDescription)")
+                    }
+                }
+            }
+        }
+        // the day changed: re-send the plan once a day
+        if Shared.defaults.string(forKey: "autobro.pushedDay") != SaleCalendar.ymd(now) {
+            await refreshCalendar(force: false)
+            await pushPlan()
+        }
+    }
+
+    /// Keep macOS from napping the app's timers while AutoBro relies on this Mac (the Mac may still sleep).
+    private func updateNapGuard() {
+        #if os(macOS)
+        if auto.enabled && auto.macWakes {
+            if napGuard == nil {
+                napGuard = ProcessInfo.processInfo.beginActivity(options: [.userInitiatedAllowingIdleSystemSleep],
+                                                                 reason: "AutoBro: bật PC trước giờ săn mã")
+            }
+        } else if let g = napGuard {
+            ProcessInfo.processInfo.endActivity(g)
+            napGuard = nil
+        }
+        #endif
     }
 
     /// Re-pick the mascot (auto by date, or the user's choice) and update the Dock icon.
@@ -82,6 +220,8 @@ final class AppModel: ObservableObject {
         status = st
         if let st {
             state = .on(name: st.name, since: st.sessionStart ?? 0)
+            if auto.enabled && !autoSynced { await pushPlan() }
+            if Date().timeIntervalSince(lastAutoFetch) > 600 { await refreshAuto() }
         } else if case .starting = state {
             // keep "starting" until the PC answers or 2 minutes pass
         } else {
