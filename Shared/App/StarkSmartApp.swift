@@ -18,9 +18,13 @@ struct StarkSmartApp: App {
     var body: some Scene {
         #if os(macOS)
         WindowGroup {
-            root.frame(minWidth: 420, minHeight: 520)
+            root
+                .frame(minWidth: 400, idealWidth: 420, minHeight: 580, idealHeight: 620)
+                .navigationTitle("")
         }
-        .windowResizability(.contentSize)
+        .windowResizability(.contentMinSize)
+        .windowToolbarStyle(.unified(showsTitle: false))
+        .defaultSize(width: 420, height: 620)
         .onChange(of: phase) { p in
             if p == .active { model.start() }
         }
@@ -55,7 +59,10 @@ struct MenuBarContent: View {
     @EnvironmentObject var model: AppModel
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(model.config.paired ? model.config.pcName : "Stark Smart").font(.headline)
+            HStack(spacing: 10) {
+                Image(model.occasion.imageName).resizable().scaledToFit().frame(width: 34, height: 34)
+                Text(model.config.paired ? model.config.pcName : "Stark Smart").font(.headline)
+            }
             switch model.state {
             case .on:
                 Label("Đang bật", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.on)
@@ -77,7 +84,7 @@ struct MenuBarContent: View {
             }
             Divider()
             HStack {
-                Button("Kiểm tra lại") { model.refresh() }
+                Button("Làm mới") { model.refreshNow() }
                 Spacer()
                 Button("Thoát") { NSApplication.shared.terminate(nil) }
             }

@@ -11,6 +11,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                ThemeSection()
                 Section("PC") {
                     LabeledContent("Tên", value: c.pcName)
                     TextField("Địa chỉ PC", text: $c.host).autocorrectionDisabled()
@@ -77,7 +78,7 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Lưu") { model.save(c); dismiss() } }
             }
         }
-        .frame(minWidth: 380, minHeight: 460)
+        .frame(minWidth: 460, minHeight: 560)
         .sheet(isPresented: $showTransfer) { TransferQRSheet(config: c) }
     }
 }

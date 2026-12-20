@@ -16,12 +16,29 @@ final class AppModel: ObservableObject {
     @Published var busy: String?
     @Published var toast: String?
     @Published var lastChecked: Date?
+    @Published var isChecking = false
+    @Published var occasion: Occasion = ThemeStore.current
 
     private var loop: Task<Void, Never>?
     private var fastUntil = Date.distantPast
 
     init() {
         state = config.paired ? .checking : .notPaired
+        applyTheme()
+    }
+
+    /// Re-pick the mascot (auto by date, or the user's choice) and update the Dock icon.
+    func applyTheme() {
+        occasion = ThemeStore.current
+        #if os(macOS)
+        ThemeStore.applyDockIcon(occasion)
+        #endif
+    }
+
+    /// The "Làm mới" button / ⌘R: check right now, then keep checking every 3 s for a minute.
+    func refreshNow() {
+        fastUntil = Date().addingTimeInterval(60)
+        start()
     }
 
     func save(_ c: Config) {
@@ -57,8 +74,11 @@ final class AppModel: ObservableObject {
         guard config.paired else { state = .notPaired; return }
         if case .starting(let since) = state, Date().timeIntervalSince(since) > 120 { state = .off }
         let before = state
+        isChecking = true
         let st = await PC.status(timeout: 3)
+        isChecking = false
         lastChecked = Date()
+        if occasion != ThemeStore.current { applyTheme() } // the date moved into another occasion
         status = st
         if let st {
             state = .on(name: st.name, since: st.sessionStart ?? 0)
