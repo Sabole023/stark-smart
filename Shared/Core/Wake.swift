@@ -19,26 +19,46 @@ enum Wake {
         return [UInt8](repeating: 0xFF, count: 6) + Array([[UInt8]](repeating: bytes, count: 16).joined())
     }
 
-    /// Sends the packet; throws a readable message on failure.
-    static func send(_ cfg: Config = Store.config) async throws {
+    /// Tries every way that is set up: broadcast + straight to the PC (only work inside the home network),
+    /// the router over SSH (also from outside through WireGuard), and an address + port if given.
+    /// Returns a hint when nothing could be confirmed; throws when every way failed.
+    @discardableResult
+    static func send(_ cfg: Config = Store.config) async throws -> String? {
         guard let pkt = magicPacket(mac: cfg.mac) else { throw AgentError(code: 0, message: "Chưa có địa chỉ MAC của PC (ghép nối lại hoặc nhập trong Cài đặt)") }
-        switch cfg.wakeMethod {
-        case .lanBroadcast:
-            let bcast = cfg.broadcast.isEmpty ? "255.255.255.255" : cfg.broadcast
-            var lastError: Error?
-            var sentOne = false
-            do { try sendUDP(pkt, host: bcast, port: 9, broadcast: true); sentOne = true } catch { lastError = error }
-            try? sendUDP(pkt, host: bcast, port: 7, broadcast: true) // some network cards listen on 7
-            // Also straight to the PC's address: works when the router still remembers it (iPhone can't broadcast).
-            if !cfg.host.isEmpty {
-                do { try sendUDP(pkt, host: cfg.host, port: 9, broadcast: false); sentOne = true } catch { if lastError == nil { lastError = error } }
+        var sent = false
+        var errors: [String] = []
+        let bcast = cfg.broadcast.isEmpty ? "255.255.255.255" : cfg.broadcast
+        do { try sendUDP(pkt, host: bcast, port: 9, broadcast: true); sent = true } catch { errors.append(error.localizedDescription) }
+        try? sendUDP(pkt, host: bcast, port: 7, broadcast: true) // some network cards listen on 7
+        if !cfg.host.isEmpty { // works while the router still remembers the PC (iPhone can't broadcast)
+            if (try? sendUDP(pkt, host: cfg.host, port: 9, broadcast: false)) != nil { sent = true }
+        }
+        if !cfg.wakeHost.isEmpty {
+            do { try sendUDP(pkt, host: cfg.wakeHost, port: UInt16(clamping: cfg.wakePort), broadcast: false); sent = true }
+            catch { errors.append(error.localizedDescription) }
+        }
+        if !cfg.sshHost.isEmpty && !cfg.sshUser.isEmpty {
+            do {
+                try await withTimeout(8) { try await viaRouter(cfg) }
+                return nil // the router confirmed it: the most reliable way
+            } catch {
+                if !sent { throw AgentError(code: 0, message: "Không vào được router (\(cfg.sshHost)). Nếu đang ở ngoài nhà, bật WireGuard về nhà rồi bấm lại.") }
+                return "Đã gửi lệnh trong mạng hiện tại, nhưng không vào được router. Nếu đang ở ngoài nhà, bật WireGuard rồi bấm lại."
             }
-            if !sentOne, let lastError { throw lastError }
-        case .routerSSH:
-            try await viaRouter(cfg)
-        case .udpHost:
-            guard !cfg.wakeHost.isEmpty else { throw AgentError(code: 0, message: "Chưa nhập địa chỉ bật máy từ xa") }
-            try sendUDP(pkt, host: cfg.wakeHost, port: UInt16(clamping: cfg.wakePort), broadcast: false)
+        }
+        if !sent { throw AgentError(code: 0, message: errors.first ?? "Không gửi được lệnh bật") }
+        return nil
+    }
+
+    private static func withTimeout(_ seconds: Double, _ op: @escaping @Sendable () async throws -> Void) async throws {
+        try await withThrowingTaskGroup(of: Void.self) { g in
+            g.addTask { try await op() }
+            g.addTask {
+                try await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+                throw AgentError(code: -1, message: "Hết thời gian chờ router")
+            }
+            try await g.next()
+            g.cancelAll()
         }
     }
 

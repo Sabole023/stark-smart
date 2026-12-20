@@ -15,29 +15,33 @@ struct SettingsView: View {
                     TextField("MAC (AA:BB:CC:DD:EE:FF)", text: $c.mac).autocorrectionDisabled()
                 }
                 Section {
-                    Picker("Cách gửi", selection: $c.wakeMethod) {
-                        ForEach(WakeMethod.allCases) { Text($0.title).tag($0) }
-                    }
-                    switch c.wakeMethod {
-                    case .lanBroadcast:
-                        TextField("Địa chỉ broadcast", text: $c.broadcast).autocorrectionDisabled()
-                    case .udpHost:
-                        TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
-                        TextField("Port UDP", value: $c.wakePort, format: .number)
-                    case .routerSSH:
-                        TextField("Địa chỉ router (vd 192.168.50.1)", text: $c.sshHost).autocorrectionDisabled()
-                        TextField("Port SSH", value: $c.sshPort, format: .number)
-                        TextField("Tên đăng nhập router", text: $c.sshUser).autocorrectionDisabled()
-                            #if os(iOS)
-                            .textInputAutocapitalization(.never)
-                            #endif
-                        SecureField("Mật khẩu router", text: $c.sshPassword)
-                        TextField("Lệnh bật máy", text: $c.sshCommand).autocorrectionDisabled().font(.footnote.monospaced())
-                    }
+                    TextField("Địa chỉ broadcast", text: $c.broadcast).autocorrectionDisabled()
                 } header: {
-                    Text("Bật máy (Wake-on-LAN)")
+                    Text("Bật máy trong mạng nhà")
                 } footer: {
-                    Text("Mac trong mạng nhà: broadcast. iPhone: \"Nhờ router (SSH)\" (router ASUS: bật SSH trong mạng nội bộ ở Quản trị → Hệ thống). Ở ngoài nhà: bật app WireGuard về nhà rồi dùng cách này, hoặc dùng địa chỉ + port đã mở trên router.")
+                    Text("Mac gửi broadcast; iPhone gửi thẳng tới IP của PC. Chỉ chạy khi đang ở cùng mạng với PC.")
+                }
+                Section {
+                    TextField("Địa chỉ router (vd 192.168.50.1)", text: $c.sshHost).autocorrectionDisabled()
+                    TextField("Port SSH", value: $c.sshPort, format: .number)
+                    TextField("Tên đăng nhập router", text: $c.sshUser).autocorrectionDisabled()
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        #endif
+                    SecureField("Mật khẩu router", text: $c.sshPassword)
+                    TextField("Lệnh bật máy", text: $c.sshCommand).autocorrectionDisabled().font(.footnote.monospaced())
+                } header: {
+                    Text("Nhờ router (SSH) · chắc chắn nhất")
+                } footer: {
+                    Text("Router ASUS: bật SSH ở Quản trị → Hệ thống (chỉ trong mạng nội bộ). Ở ngoài nhà (4G/5G, Wi-Fi khác): bật app WireGuard về nhà rồi bấm Bật PC.")
+                }
+                Section {
+                    TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
+                    TextField("Port UDP", value: $c.wakePort, format: .number)
+                } header: {
+                    Text("Địa chỉ + port (tuỳ chọn)")
+                } footer: {
+                    Text("Chỉ dùng khi router mở sẵn một port UDP trỏ tới PC. Để trống nếu không có.")
                 }
                 Section {
                     Button("Huỷ ghép nối", role: .destructive) { model.unpair(); dismiss() }

@@ -11,9 +11,11 @@ enum PC {
         return st
     }
 
-    static func wake() async throws {
-        try await Wake.send()
+    @discardableResult
+    static func wake() async throws -> String? {
+        let hint = try await Wake.send()
         Store.lastSeen = LastSeen(on: false, at: Date())
+        return hint
     }
 
     static func power(_ action: String) async throws {
