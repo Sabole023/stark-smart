@@ -71,6 +71,9 @@ func main() {
 		err = cmdPair()
 	case "status":
 		err = cmdStatus()
+	case "internet": // internet on|off – allow control from outside the home network
+		initLog(true)
+		err = cmdInternet(len(os.Args) > 2 && strings.EqualFold(os.Args[2], "on"))
 	case "probe-idle": // started by the agent on the user's desktop
 		os.Exit(probeIdle())
 	case "monitor-off": // started by the agent on the user's desktop
@@ -81,6 +84,7 @@ func main() {
 		fmt.Println("  pcagent install    Cài đặt (cần quyền Administrator)")
 		fmt.Println("  pcagent pair       Tạo mã ghép nối mới cho điện thoại")
 		fmt.Println("  pcagent status     Kiểm tra agent có đang chạy không")
+		fmt.Println("  pcagent internet on|off  Cho phép / chặn điều khiển từ ngoài mạng nhà")
 		fmt.Println("  pcagent uninstall  Gỡ cài đặt")
 		fmt.Println("  pcagent run        Chạy agent (Task Scheduler gọi lệnh này)")
 	}
@@ -282,7 +286,7 @@ func cmdInstall() error {
 	step("Mở tường lửa cổng " + fmt.Sprint(c.Port) + " (chỉ cho mạng nhà + VPN)")
 	_, _ = run("netsh", "advfirewall", "firewall", "delete", "rule", "name="+fwRuleName)
 	if out, err := run("netsh", "advfirewall", "firewall", "add", "rule", "name="+fwRuleName, "dir=in", "action=allow",
-		"protocol=TCP", fmt.Sprintf("localport=%d", c.Port), "remoteip="+strings.Join(c.AllowedNets, ","), "profile=any",
+		"protocol=TCP", fmt.Sprintf("localport=%d", c.Port), "remoteip="+firewallRemote(c), "profile=any",
 		"program="+exe, "enable=yes"); err != nil {
 		return fmt.Errorf("tường lửa: %v %s", err, out)
 	}
@@ -392,5 +396,36 @@ func cmdUninstall() error {
 	_ = os.RemoveAll(installDir())
 	_ = os.RemoveAll(dataDir())
 	fmt.Println("Đã gỡ Stark Smart (chương trình PC). (Cài đặt Wake-on-LAN của card mạng được giữ nguyên.)")
+	return nil
+}
+
+// cmdInternet turns remote (internet) access on or off: config + Windows firewall rule.
+func cmdInternet(on bool) error {
+	if !isAdmin() {
+		return fmt.Errorf("cần chạy bằng quyền Administrator")
+	}
+	c, err := ensureConfig()
+	if err != nil {
+		return err
+	}
+	c.AllowInternet = on
+	if err := saveConfig(c); err != nil {
+		return err
+	}
+	exe, _ := os.Executable()
+	_, _ = run("netsh", "advfirewall", "firewall", "delete", "rule", "name="+fwRuleName)
+	if out, err := run("netsh", "advfirewall", "firewall", "add", "rule", "name="+fwRuleName, "dir=in", "action=allow",
+		"protocol=TCP", fmt.Sprintf("localport=%d", c.Port), "remoteip="+firewallRemote(c), "profile=any",
+		"program="+exe, "enable=yes"); err != nil {
+		return fmt.Errorf("tường lửa: %v %s", err, out)
+	}
+	if on {
+		fmt.Println("ĐÃ BẬT điều khiển từ xa qua internet.")
+		fmt.Printf("Trên router, mở (chuyển tiếp) cổng TCP %d về IP của máy này.\n", c.Port)
+		fmt.Println("Ghép nối vẫn chỉ làm được trong mạng nhà; mọi lệnh từ ngoài đều cần mã truy cập.")
+	} else {
+		fmt.Println("ĐÃ TẮT: chỉ điều khiển được trong mạng nhà.")
+	}
+	logf("Điều khiển qua internet: %v", on)
 	return nil
 }

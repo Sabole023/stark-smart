@@ -30,6 +30,51 @@ func errJSON(w http.ResponseWriter, code int, msg string) {
 	writeJSON(w, code, map[string]string{"error": msg})
 }
 
+// Failed token attempts from outside the home network: 10 failures within 15 minutes block that address for 30 minutes.
+var (
+	failMu sync.Mutex
+	fails  = map[string][]time.Time{}
+	blocks = map[string]time.Time{}
+)
+
+func remoteIP(r *http.Request) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return r.RemoteAddr
+	}
+	return host
+}
+
+func remoteBlocked(r *http.Request) bool {
+	failMu.Lock()
+	defer failMu.Unlock()
+	until, ok := blocks[remoteIP(r)]
+	return ok && time.Now().Before(until)
+}
+
+func remoteFailed(r *http.Request) {
+	failMu.Lock()
+	defer failMu.Unlock()
+	ip := remoteIP(r)
+	now := time.Now()
+	var keep []time.Time
+	for _, t := range fails[ip] {
+		if now.Sub(t) < 15*time.Minute {
+			keep = append(keep, t)
+		}
+	}
+	keep = append(keep, now)
+	fails[ip] = keep
+	if len(keep) >= 10 {
+		blocks[ip] = now.Add(30 * time.Minute)
+		delete(fails, ip)
+		logf("Chặn %s 30 phút vì thử sai mã quá nhiều", ip)
+	}
+	if len(fails) > 1000 { // keep memory bounded
+		fails = map[string][]time.Time{}
+	}
+}
+
 func remoteAllowed(r *http.Request, c *Config) bool {
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
@@ -57,10 +102,18 @@ func (s *server) guard(auth bool, h func(http.ResponseWriter, *http.Request, *Co
 			errJSON(w, 500, "config lỗi")
 			return
 		}
-		if !remoteAllowed(r, c) {
-			logf("Từ chối kết nối từ %s", r.RemoteAddr)
-			errJSON(w, 403, "không được phép")
-			return
+		home := remoteAllowed(r, c)
+		if !home {
+			// From the internet: only when turned on, never pairing, always with the token.
+			if !c.AllowInternet || !auth {
+				logf("Từ chối kết nối từ %s", r.RemoteAddr)
+				errJSON(w, 403, "không được phép")
+				return
+			}
+			if remoteBlocked(r) {
+				errJSON(w, 429, "thử sai quá nhiều, thử lại sau")
+				return
+			}
 		}
 		// Everything except ping goes over TLS; plain HTTP only gets an "update the app" answer.
 		if r.TLS == nil && r.URL.Path != "/api/ping" {
@@ -70,6 +123,9 @@ func (s *server) guard(auth bool, h func(http.ResponseWriter, *http.Request, *Co
 		if auth {
 			got := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
 			if subtle.ConstantTimeCompare([]byte(got), []byte(c.Token)) != 1 {
+				if !home {
+					remoteFailed(r)
+				}
 				time.Sleep(300 * time.Millisecond)
 				errJSON(w, 401, "sai mã truy cập")
 				return

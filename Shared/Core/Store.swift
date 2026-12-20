@@ -47,6 +47,8 @@ struct Config: Codable, Equatable {
     var sshUser = ""
     var sshPassword = ""
     var sshCommand = "ether-wake -b -i br0 {MAC}"
+    var remoteControl = false  // also reach the agent at wakeHost:remotePort (router forwards TCP) when away
+    var remotePort = 8765
     var wgConf = ""          // WireGuard client file text: lets the app reach home from anywhere (in-app tunnel)
     var paired: Bool { !token.isEmpty && !host.isEmpty }
 
@@ -56,6 +58,9 @@ struct Config: Codable, Equatable {
         let p = host.split(separator: ".")
         return p.count == 4 ? "\(p[0]).\(p[1]).\(p[2]).1" : ""
     }
+    /// Public address of home (IP / DDNS) to reach the agent from outside, or nil.
+    var remoteHost: String? { remoteControl && !wakeHost.isEmpty ? wakeHost : nil }
+
     var routerReady: Bool { !routerHost.isEmpty && !sshUser.isEmpty && !sshPassword.isEmpty }
 
     init() {}
@@ -79,6 +84,8 @@ struct Config: Codable, Equatable {
         x.sshPassword = (try? c.decode(String.self, forKey: .sshPassword)) ?? x.sshPassword
         x.sshCommand = (try? c.decode(String.self, forKey: .sshCommand)) ?? x.sshCommand
         x.wgConf = (try? c.decode(String.self, forKey: .wgConf)) ?? x.wgConf
+        x.remoteControl = (try? c.decode(Bool.self, forKey: .remoteControl)) ?? x.remoteControl
+        x.remotePort = (try? c.decode(Int.self, forKey: .remotePort)) ?? x.remotePort
         self = x
     }
 }

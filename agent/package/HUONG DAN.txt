@@ -13,3 +13,15 @@ STARK SMART - CHUONG TRINH PC - HUONG DAN
 Can ma moi: nhap dup "MA GHEP NOI.bat".
 Go cai dat: nhap dup "GO CAI DAT.bat".
 Nhat ky: C:\ProgramData\PCRemote\agent.log
+
+DIEU KHIEN TU XA (khi Mac/iPhone o ngoai: 5G, mang cong ty...)
+- Bat may: mo (chuyen tiep) cong UDP 9 tren router ve IP cua PC.
+- Xem trang thai / Ngu / Tat tu xa:
+  1. Nhap dup "BAT DIEU KHIEN TU XA.bat" (chon Yes).
+  2. Tren router mo (chuyen tiep) cong TCP 8765 ve IP cua PC.
+  3. Trong app Stark Smart: Cai dat -> "Dia chi + port": nhap IP cong cong / ten DDNS,
+     bat "Dieu khien qua internet".
+- Ghep noi van chi lam duoc trong mang nha. Moi lenh tu ngoai deu can ma truy cap;
+  thu sai 10 lan thi dia chi do bi chan 30 phut.
+- Tat lai: nhap dup "TAT DIEU KHIEN TU XA.bat".
+- Nen dat IP co dinh cho PC tren router (DHCP reservation) va bat DDNS.

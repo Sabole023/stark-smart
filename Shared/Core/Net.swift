@@ -5,7 +5,15 @@ import Starkwg
 enum Net {
     /// Which way worked last: when we just reached home through the tunnel, try that first next time.
     enum Route {
-        private static let key = "route.tunnelUntil", homeKey = "route.homeUntil"
+        private static let key = "route.tunnelUntil", homeKey = "route.homeUntil", remoteKey = "route.remoteUntil"
+        /// The public address (router port forward) worked a moment ago.
+        static var preferRemote: Bool {
+            (Shared.defaults.object(forKey: remoteKey) as? Date).map { $0 > Date() } ?? false
+        }
+        static func worked(remote: Bool) {
+            Shared.defaults.set(remote ? Date().addingTimeInterval(15 * 60) : Date.distantPast, forKey: remoteKey)
+            if remote { Shared.defaults.set(Date.distantPast, forKey: homeKey) }
+        }
         /// We reached home through the tunnel a moment ago (we're away): try that first.
         static var preferTunnel: Bool {
             (Shared.defaults.object(forKey: key) as? Date).map { $0 > Date() } ?? false

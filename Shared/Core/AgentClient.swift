@@ -38,28 +38,43 @@ final class AgentClient: NSObject, URLSessionDelegate {
         }
     }
 
+    /// Ways to reach the agent: the PC's home address, the public address (router forwards the port),
+    /// and the in-app WireGuard tunnel.
+    private enum Way { case direct, remote, tunnel }
+
     private func request(_ path: String, method: String = "GET", body: [String: Any]? = nil,
                          auth: Bool = true, timeout: TimeInterval = 6) async throws -> Data {
         let bodyData = try body.map { try JSONSerialization.data(withJSONObject: $0) }
-        guard !cfg.wgConf.isEmpty else {
-            return try await direct(path, method: method, body: bodyData, auth: auth, timeout: timeout)
+        var ways: [Way] = [.direct]
+        if auth, cfg.remoteHost != nil { ways.append(.remote) }  // pairing only works at home
+        if !cfg.wgConf.isEmpty { ways.append(.tunnel) }
+        if ways.count == 1 {
+            return try await direct(path, host: cfg.host, port: cfg.port, method: method, body: bodyData, auth: auth, timeout: timeout)
         }
-        // With WireGuard set up: try the way that worked last, then the other one.
-        let order: [Bool] = Net.Route.preferTunnel ? [true, false] : [false, true]
+        // Try the way that worked last first.
+        if Net.Route.preferRemote, let i = ways.firstIndex(of: .remote) { ways.insert(ways.remove(at: i), at: 0) }
+        if Net.Route.preferTunnel, let i = ways.firstIndex(of: .tunnel) { ways.insert(ways.remove(at: i), at: 0) }
         var firstError: Error?
-        for tunnel in order {
+        for way in ways {
             do {
-                let data = tunnel
-                    ? try await viaTunnel(path, method: method, body: bodyData, auth: auth, timeout: max(timeout, 8))
-                    : try await direct(path, method: method, body: bodyData, auth: auth, timeout: min(timeout, 3))
-                Net.Route.worked(tunnel: tunnel)
+                let data: Data
+                switch way {
+                case .direct:
+                    data = try await direct(path, host: cfg.host, port: cfg.port, method: method, body: bodyData, auth: auth, timeout: min(timeout, 3))
+                case .remote:
+                    data = try await direct(path, host: cfg.remoteHost ?? "", port: cfg.remotePort, method: method, body: bodyData, auth: auth, timeout: max(timeout, 6))
+                case .tunnel:
+                    data = try await viaTunnel(path, method: method, body: bodyData, auth: auth, timeout: max(timeout, 8))
+                }
+                Net.Route.worked(tunnel: way == .tunnel)
+                Net.Route.worked(remote: way == .remote)
                 return data
             } catch let e as AgentError where e.code >= 400 {
-                throw e // the PC answered: no point trying the other way
+                throw e // the PC answered: no point trying another way
             } catch {
                 if firstError == nil { firstError = error }
-                // The network answered "nobody there": at home directly, or through the tunnel → the PC is off.
-                if Net.isOffline(error) && (tunnel || Net.Route.atHome) { throw error }
+                // The network answered "nobody there" (at home, or through the router/tunnel) → the PC is off.
+                if Net.isOffline(error) && (way != .direct || Net.Route.atHome) { throw error }
             }
         }
         throw firstError ?? AgentError(code: 0, message: "Không kết nối được PC")
@@ -72,8 +87,8 @@ final class AgentClient: NSObject, URLSessionDelegate {
         }
     }
 
-    private func direct(_ path: String, method: String, body: Data?, auth: Bool, timeout: TimeInterval) async throws -> Data {
-        guard let url = URL(string: "https://\(cfg.host):\(cfg.port)\(path)") else { throw AgentError(code: 0, message: "Địa chỉ PC không hợp lệ") }
+    private func direct(_ path: String, host: String, port: Int, method: String, body: Data?, auth: Bool, timeout: TimeInterval) async throws -> Data {
+        guard let url = URL(string: "https://\(host):\(port)\(path)") else { throw AgentError(code: 0, message: "Địa chỉ PC không hợp lệ") }
         var r = URLRequest(url: url, timeoutInterval: timeout)
         r.httpMethod = method
         if auth { r.setValue("Bearer \(cfg.token)", forHTTPHeaderField: "Authorization") }

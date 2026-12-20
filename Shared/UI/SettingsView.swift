@@ -52,11 +52,15 @@ struct SettingsView: View {
                 WireGuardSection(conf: $c.wgConf, config: c)
                 Section {
                     TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
-                    TextField("Port UDP", value: $c.wakePort, format: .number)
+                    TextField("Port UDP bật máy", value: $c.wakePort, format: .number)
+                    Toggle("Điều khiển qua internet", isOn: $c.remoteControl)
+                    if c.remoteControl {
+                        TextField("Port TCP của PC", value: $c.remotePort, format: .number)
+                    }
                 } header: {
                     Text("Địa chỉ + port (tuỳ chọn)")
                 } footer: {
-                    Text("Chỉ dùng khi router mở sẵn một port UDP trỏ tới PC. Để trống nếu không có.")
+                    Text("Bật máy từ xa: router mở port UDP (thường là 9) về PC. Điều khiển qua internet (xem trạng thái, Ngủ, Tắt): trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" và router mở port TCP 8765 về PC. Nên dùng tên DDNS vì IP nhà hay đổi.")
                 }
                 #if os(macOS)
                 Section {

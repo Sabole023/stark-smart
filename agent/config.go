@@ -8,6 +8,7 @@ import (
 	"math/big"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 )
@@ -29,6 +30,17 @@ type Config struct {
 	// Secret ntfy.sh topic used to push alerts/reports to the phone (and wake intents back).
 	NtfyTopic        string `json:"ntfyTopic"`
 	NoPasswordOnWake bool   `json:"noPasswordOnWake,omitempty"`
+	// AllowInternet: also accept connections from outside the home network (router forwards the port).
+	// Pairing still only works from the home network, and every request needs the token.
+	AllowInternet bool `json:"allowInternet,omitempty"`
+}
+
+// firewallRemote is the "remoteip" of the Windows firewall rule.
+func firewallRemote(c *Config) string {
+	if c.AllowInternet {
+		return "any"
+	}
+	return strings.Join(c.AllowedNets, ",")
 }
 
 var cfgMu sync.Mutex
