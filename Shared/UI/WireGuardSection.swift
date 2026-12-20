@@ -42,7 +42,7 @@ struct WireGuardSection: View {
         }
         #if os(iOS)
         .sheet(isPresented: $scanning) {
-            QRScanner { text in scanning = false; use(text) }
+            QRScanner(accept: { $0.contains("PrivateKey") }) { text in scanning = false; use(text) }
                 .ignoresSafeArea()
         }
         #endif
@@ -82,6 +82,7 @@ struct WireGuardSection: View {
 #if os(iOS)
 /// Camera QR reader (VisionKit). Calls back once with the first QR text it sees.
 struct QRScanner: UIViewControllerRepresentable {
+    var accept: (String) -> Bool = { _ in true }
     let found: (String) -> Void
 
     func makeUIViewController(context: Context) -> DataScannerViewController {
@@ -94,17 +95,18 @@ struct QRScanner: UIViewControllerRepresentable {
 
     func updateUIViewController(_ vc: DataScannerViewController, context: Context) {}
 
-    func makeCoordinator() -> Coordinator { Coordinator(found: found) }
+    func makeCoordinator() -> Coordinator { Coordinator(accept: accept, found: found) }
 
     final class Coordinator: NSObject, DataScannerViewControllerDelegate {
+        let accept: (String) -> Bool
         let found: (String) -> Void
         var done = false
-        init(found: @escaping (String) -> Void) { self.found = found }
+        init(accept: @escaping (String) -> Bool, found: @escaping (String) -> Void) { self.accept = accept; self.found = found }
 
         func dataScanner(_ dataScanner: DataScannerViewController, didAdd addedItems: [RecognizedItem], allItems: [RecognizedItem]) {
             guard !done else { return }
             for item in addedItems {
-                if case .barcode(let b) = item, let text = b.payloadStringValue, text.contains("PrivateKey") {
+                if case .barcode(let b) = item, let text = b.payloadStringValue, accept(text) {
                     done = true
                     dataScanner.stopScanning()
                     found(text)

@@ -6,6 +6,7 @@ struct SettingsView: View {
     @State private var c = Store.config
     @State private var routerMsg: String?
     @State private var routerTesting = false
+    @State private var showTransfer = false
 
     var body: some View {
         NavigationStack {
@@ -56,6 +57,13 @@ struct SettingsView: View {
                 } footer: {
                     Text("Chỉ dùng khi router mở sẵn một port UDP trỏ tới PC. Để trống nếu không có.")
                 }
+                #if os(macOS)
+                Section {
+                    Button("Chuyển cài đặt sang iPhone…") { showTransfer = true }
+                } footer: {
+                    Text("Hiện 1 mã QR: iPhone quét là xong hết (ghép nối, router, WireGuard), không phải nhập lại.")
+                }
+                #endif
                 Section {
                     Button("Huỷ ghép nối", role: .destructive) { model.unpair(); dismiss() }
                 } footer: {
@@ -70,5 +78,6 @@ struct SettingsView: View {
             }
         }
         .frame(minWidth: 380, minHeight: 460)
+        .sheet(isPresented: $showTransfer) { TransferQRSheet(config: c) }
     }
 }
