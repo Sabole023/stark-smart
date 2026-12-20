@@ -1,0 +1,533 @@
+{
+ "updatedAt": "2026-12-20T11:55:00+07:00",
+ "from": "2026-12-01",
+ "to": "2027-01-31",
+ "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần.",
+ "days": [
+  {
+   "date": "2026-12-01",
+   "kind": "big",
+   "label": "Đầu Tháng",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã giảm giá theo khung giờ",
+     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    },
+    {
+     "title": "VIP: Deal siêu rẻ từ 29.000đ",
+     "desc": "Dành cho ShopeeVIP"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    },
+    {
+     "title": "VIP: Mua 3 giảm 35%",
+     "desc": "Khung giờ 12h–15h"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ],
+   "vip": [
+    {
+     "title": "VIP: Mua 3 giảm 35%",
+     "desc": "Khung giờ 12h–15h"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "normal",
+   "label": "Thành Viên",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Sale hội thành viên",
+     "desc": "Mã dành cho thành viên"
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP độc quyền giảm 50%",
+     "desc": "Tối đa 500k, đơn từ 0đ; chỉ dùng trong ngày, số lượng có hạn (thường hết trong vài giờ đầu)"
+    },
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    },
+    {
+     "title": "VIP: Deal siêu rẻ từ 29.000đ",
+     "desc": "Dành cho ShopeeVIP"
+    }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    0
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "normal",
+   "label": "Ưu đãi",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Ưu đãi trong ngày",
+     "desc": ""
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP độc quyền giảm 50%",
+     "desc": "Tối đa 500k, đơn từ 0đ; chỉ dùng trong ngày, số lượng có hạn (thường hết trong vài giờ đầu)"
+    },
+    {
+     "title": "VIP: Deal siêu rẻ từ 29.000đ",
+     "desc": "Dành cho ShopeeVIP"
+    }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    0
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "big",
+   "label": "Sale to 12.12",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã giảm giá theo khung giờ",
+     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP độc quyền giảm 50%",
+     "desc": "Tối đa 500k, đơn từ 0đ; chỉ dùng trong ngày, số lượng có hạn (thường hết trong vài giờ đầu)"
+    },
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    },
+    {
+     "title": "VIP: Deal siêu rẻ từ 29.000đ",
+     "desc": "Dành cho ShopeeVIP"
+    }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    0
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "normal",
+   "label": "ShopeeVIP",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [],
+   "vip": [
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "big",
+   "label": "Giữa Tháng",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã giảm giá theo khung giờ",
+     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP độc quyền giảm 50%",
+     "desc": "Tối đa 500k, đơn từ 0đ; chỉ dùng trong ngày, số lượng có hạn (thường hết trong vài giờ đầu)"
+    },
+    {
+     "title": "VIP: Deal siêu rẻ từ 29.000đ",
+     "desc": "Dành cho ShopeeVIP"
+    }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    0
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ],
+   "vip": [
+    {
+     "title": "VIP: Mua 3 giảm 35%",
+     "desc": "Khung giờ 12h–15h"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "normal",
+   "label": "ShopeeVIP",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [],
+   "vip": [
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "normal",
+   "label": "Thành Viên",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã 50% ShopeeVIP",
+     "desc": "Mã lưu banner"
+    },
+    {
+     "title": "Hoàn xu đến 800K",
+     "desc": "Xem chi tiết trên Shopee"
+    },
+    {
+     "title": "Mã Shopee giảm đến 4,5 triệu",
+     "desc": "Mã 24%, 23%, 20% + áp kèm Hoàn xu"
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP độc quyền giảm 50%",
+     "desc": "Tối đa 500k, đơn từ 0đ; chỉ dùng trong ngày, số lượng có hạn (thường hết trong vài giờ đầu)"
+    },
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    },
+    {
+     "title": "VIP: Deal siêu rẻ từ 29.000đ",
+     "desc": "Dành cho ShopeeVIP"
+    }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    0
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ],
+   "vip": [
+    {
+     "title": "VIP: Mua 3 giảm 35%",
+     "desc": "Khung giờ 12h–15h"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "normal",
+   "label": "ShopeeVIP",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [],
+   "vip": [
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "big",
+   "label": "Cuối Tháng",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã giảm giá theo khung giờ",
+     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+    }
+   ],
+   "vip": [
+    {
+     "title": "Mã VIP độc quyền giảm 50%",
+     "desc": "Tối đa 500k, đơn từ 0đ; chỉ dùng trong ngày, số lượng có hạn (thường hết trong vài giờ đầu)"
+    },
+    {
+     "title": "Mã VIP 35–50% trên Livestream",
+     "desc": "Nhận khi xem Shopee Live"
+    },
+    {
+     "title": "VIP: Deal siêu rẻ từ 29.000đ",
+     "desc": "Dành cho ShopeeVIP"
+    }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    0
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ],
+   "vip": [
+    {
+     "title": "VIP: Mua 3 giảm 35%",
+     "desc": "Khung giờ 12h–15h"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "big",
+   "label": "1.1 Năm Mới",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã giảm giá theo khung giờ",
+     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "normal",
+   "label": "Thành Viên",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Sale hội thành viên",
+     "desc": "Mã dành cho thành viên"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "kind": "big",
+   "label": "Giữa Tháng",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã giảm giá theo khung giờ",
+     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "kind": "normal",
+   "label": "Thành Viên",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Sale hội thành viên",
+     "desc": "Mã dành cho thành viên"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "kind": "big",
+   "label": "Cuối Tháng",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Mã giảm giá theo khung giờ",
+     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "kind": "normal",
+   "label": "Siêu Rẻ",
+   "hours": [
+    0,
+    12,
+    21
+   ],
+   "deals": [
+    {
+     "title": "Deal Siêu Rẻ",
+     "desc": "Deal giá sốc trong ngày"
+    }
+   ]
+  }
+ ],
+ "vipMonth": "2026-12",
+ "vipSource": "Trang Gói ShopeeVIP (Lịch săn ưu đãi tháng 12), đọc 20/12/2026"
+}
