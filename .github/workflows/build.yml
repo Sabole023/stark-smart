@@ -1,0 +1,68 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: brew install xcodegen ldid
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iPhone app (unsigned, for SideStore)
+        run: |
+          set -o pipefail
+          xcodebuild -project StarkSmart.xcodeproj -scheme StarkSmart -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION=0.1.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | xcbeautify || \
+          xcodebuild -project StarkSmart.xcodeproj -scheme StarkSmart -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION=0.1.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package .ipa (fake-signed with entitlements; SideStore re-signs it)
+        run: |
+          APP=build/Build/Products/Release-iphoneos/StarkSmart.app
+          ldid -SiOS/Widget.entitlements "$APP/PlugIns/StarkSmartWidget.appex/StarkSmartWidget"
+          ldid -SiOS/StarkSmart.entitlements "$APP/StarkSmart"
+          mkdir -p out Payload
+          cp -R "$APP" Payload/
+          zip -qr out/StarkSmart.ipa Payload
+
+      - name: Build Mac app (signed to run locally)
+        run: |
+          set -o pipefail
+          xcodebuild -project StarkSmart.xcodeproj -scheme StarkSmartMac -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build \
+            MARKETING_VERSION=0.1.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" build
+          ditto -c -k --keepParent "build/Build/Products/Release/Stark Smart.app" out/StarkSmart-Mac.zip
+
+      - name: SideStore source
+        run: |
+          python3 tools/make_source.py "0.1.${{ github.run_number }}" out/StarkSmart.ipa > out/source.json
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: Stark Smart 0.1.${{ github.run_number }}
+          body: |
+            ${{ github.event.head_commit.message }}
+
+            - **StarkSmart.ipa**: cài lên iPhone bằng SideStore.
+            - **StarkSmart-Mac.zip**: giải nén, kéo "Stark Smart" vào Applications.
+            - **source.json**: nguồn cập nhật cho SideStore.
+          files: out/*

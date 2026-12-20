@@ -1,0 +1,161 @@
+import Foundation
+import SwiftUI
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
+
+enum PCState: Equatable {
+    case notPaired, checking, on(name: String, since: Int64), off, starting(Date)
+}
+
+@MainActor
+final class AppModel: ObservableObject {
+    @Published var config = Store.config
+    @Published var state: PCState = .checking
+    @Published var status: AgentStatus?
+    @Published var busy: String?
+    @Published var toast: String?
+    @Published var lastChecked: Date?
+
+    private var loop: Task<Void, Never>?
+
+    init() {
+        state = config.paired ? .checking : .notPaired
+    }
+
+    func save(_ c: Config) {
+        config = c
+        Store.config = c
+        reloadWidgets()
+        refresh()
+    }
+
+    /// Check now, then every 5 minutes (every 3 s for a while after a command).
+    func start() {
+        loop?.cancel()
+        loop = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                await self.check()
+                let fast: Bool = {
+                    if case .starting = self.state { return true }
+                    return (self.status?.schedule?.pendingAt ?? 0) > 0
+                }()
+                try? await Task.sleep(nanoseconds: (fast ? 3 : 300) * 1_000_000_000)
+            }
+        }
+    }
+
+    func stop() { loop?.cancel() }
+    func refresh() { start() }
+
+    private func check() async {
+        guard config.paired else { state = .notPaired; return }
+        if case .starting(let since) = state, Date().timeIntervalSince(since) > 120 { state = .off }
+        let st = await PC.status()
+        lastChecked = Date()
+        status = st
+        if let st {
+            state = .on(name: st.name, since: st.sessionStart ?? 0)
+        } else if case .starting = state {
+            // keep "starting" until the PC answers or 2 minutes pass
+        } else {
+            state = .off
+        }
+        reloadWidgets()
+    }
+
+    func wake() {
+        do {
+            try PC.wake()
+            state = .starting(Date())
+            show("Đã gửi lệnh bật. Windows thường mất 15–40 giây để lên.")
+            start()
+        } catch {
+            show(error.localizedDescription)
+        }
+    }
+
+    func power(_ action: String) {
+        busy = "Đang gửi lệnh…"
+        Task {
+            defer { busy = nil }
+            do {
+                try await PC.power(action)
+                state = action == "restart" ? .starting(Date()) : .off
+                show(["sleep": "Đã cho PC ngủ", "shutdown": "PC đang tắt", "restart": "PC đang khởi động lại"][action] ?? "Đã gửi lệnh")
+                start()
+            } catch {
+                show(error.localizedDescription)
+            }
+        }
+    }
+
+    func answerPending(_ op: String) {
+        Task {
+            do { try await AgentClient(config).pending(op); show(op == "cancel" ? "Giữ PC bật lần này" : op == "now" ? "PC sẽ ngủ ngay" : "Đã hoãn 15 phút") }
+            catch { show(error.localizedDescription) }
+            start()
+        }
+    }
+
+    /// Pair with the PC using the 6-digit code shown by "MA GHEP NOI.bat".
+    func pair(host: String, pin: String, completion: @escaping (String?) -> Void) {
+        var c = config
+        c.host = host.trimmingCharacters(in: .whitespaces)
+        c.token = ""
+        c.certPin = ""
+        Task {
+            do {
+                let client = AgentClient(c, pin: "")
+                let r = try await client.pair(pin: pin.trimmingCharacters(in: .whitespaces), device: deviceName())
+                if let want = r.certSha256?.lowercased(), !want.isEmpty, want != client.seenPin {
+                    completion("Chứng chỉ của PC không khớp. Hãy thử lại trong mạng nhà.")
+                    return
+                }
+                c.token = r.token
+                c.certPin = client.seenPin
+                c.pcName = r.name
+                if let mac = r.mac, !mac.isEmpty { c.mac = mac }
+                if let p = r.port { c.port = p }
+                if let ip = r.ip, c.broadcast == "255.255.255.255", let b = Self.guessBroadcast(ip) { c.broadcast = b }
+                save(c)
+                completion(nil)
+            } catch {
+                completion(error.localizedDescription)
+            }
+        }
+    }
+
+    private static func guessBroadcast(_ ip: String) -> String? {
+        let p = ip.split(separator: ".")
+        guard p.count == 4 else { return nil }
+        return "\(p[0]).\(p[1]).\(p[2]).255"
+    }
+
+    func unpair() {
+        var c = config
+        c.token = ""; c.certPin = ""
+        save(c)
+        state = .notPaired
+    }
+
+    func show(_ s: String) {
+        toast = s
+        Task { try? await Task.sleep(nanoseconds: 3_500_000_000); if toast == s { toast = nil } }
+    }
+
+    private func reloadWidgets() {
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
+    }
+
+    private func deviceName() -> String {
+        #if os(iOS)
+        return "Stark Smart (iPhone)"
+        #else
+        return "Stark Smart (Mac)"
+        #endif
+    }
+}

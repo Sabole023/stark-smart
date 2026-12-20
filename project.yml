@@ -1,0 +1,123 @@
+name: StarkSmart
+options:
+  bundleIdPrefix: vn.stark
+  deploymentTarget:
+    iOS: "16.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  # ---------------- iPhone / iPad
+  StarkSmart:
+    type: application
+    platform: iOS
+    sources: [Shared]
+    resources: []
+    dependencies:
+      - target: StarkSmartWidget
+    info:
+      path: iOS/Info.plist
+      properties:
+        CFBundleDisplayName: Stark Smart
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocalNetworkUsageDescription: Stark Smart cần mạng nội bộ để nói chuyện với PC và gửi lệnh bật máy.
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        CFBundleURLTypes:
+          - CFBundleURLName: vn.stark.smart
+            CFBundleURLSchemes: [starksmart]
+    entitlements:
+      path: iOS/StarkSmart.entitlements
+      properties:
+        com.apple.security.application-groups: [group.vn.stark.smart]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.stark.smart
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  StarkSmartWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared/Core
+    info:
+      path: iOS/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Stark Smart
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+    entitlements:
+      path: iOS/Widget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.vn.stark.smart]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.stark.smart.widget
+        TARGETED_DEVICE_FAMILY: "1,2"
+  # ---------------- Mac
+  StarkSmartMac:
+    type: application
+    platform: macOS
+    sources: [Shared]
+    dependencies:
+      - target: StarkSmartMacWidget
+    info:
+      path: macOS/Info.plist
+      properties:
+        CFBundleDisplayName: Stark Smart
+        CFBundleName: Stark Smart
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        NSLocalNetworkUsageDescription: Stark Smart cần mạng nội bộ để nói chuyện với PC và gửi lệnh bật máy.
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        CFBundleURLTypes:
+          - CFBundleURLName: vn.stark.smart.mac
+            CFBundleURLSchemes: [starksmart]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.stark.smart.mac
+        PRODUCT_NAME: Stark Smart
+        ENABLE_HARDENED_RUNTIME: NO
+  StarkSmartMacWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Widget
+      - Shared/Core
+    info:
+      path: macOS/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Stark Smart
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: macOS/Widget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        # read the Mac app's settings (the app itself is not sandboxed)
+        com.apple.security.temporary-exception.shared-preference.read-only: [vn.stark.smart.mac]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.stark.smart.mac.widget
+schemes:
+  StarkSmart:
+    build: { targets: { StarkSmart: all } }
+  StarkSmartMac:
+    build: { targets: { StarkSmartMac: all } }
