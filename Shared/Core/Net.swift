@@ -1,0 +1,60 @@
+import Foundation
+import Starkwg
+
+/// Router SSH and agent HTTPS, straight or through the WireGuard tunnel that runs inside the app.
+enum Net {
+    /// Which way worked last: when we just reached home through the tunnel, try that first next time.
+    enum Route {
+        private static let key = "route.tunnelUntil"
+        static var preferTunnel: Bool {
+            (Shared.defaults.object(forKey: key) as? Date).map { $0 > Date() } ?? false
+        }
+        static func worked(tunnel: Bool) {
+            Shared.defaults.set(tunnel ? Date().addingTimeInterval(15 * 60) : Date.distantPast, forKey: key)
+        }
+    }
+
+    static func ssh(_ cfg: Config, command: String, tunnel: Bool, timeout: Int) async throws -> String {
+        let conf = tunnel ? cfg.wgConf : ""
+        return try await Task.detached(priority: .userInitiated) {
+            var err: NSError?
+            let out = StarkwgSSH(conf, cfg.sshHost, cfg.sshPort, cfg.sshUser, cfg.sshPassword, command, timeout, &err)
+            if let err { throw AgentError(code: 0, message: err.localizedDescription) }
+            return out
+        }.value
+    }
+
+    /// One HTTPS request to the agent through the tunnel. Returns (status code, body).
+    static func https(_ cfg: Config, method: String, path: String, auth: Bool, pin: String,
+                      body: Data?, timeout: Int) async throws -> (Int, Data) {
+        let url = "https://\(cfg.host):\(cfg.port)\(path)"
+        let text = body.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+        let token = auth ? cfg.token : ""
+        let out: String = try await Task.detached(priority: .userInitiated) {
+            var err: NSError?
+            let r = StarkwgHTTPS(cfg.wgConf, method, url, token, pin, text, timeout, &err)
+            if let err { throw AgentError(code: 0, message: err.localizedDescription) }
+            return r
+        }.value
+        guard let nl = out.firstIndex(of: "\n"), let code = Int(out[..<nl]) else { throw AgentError(code: 0, message: "Trả lời lạ từ PC") }
+        return (code, Data(out[out.index(after: nl)...].utf8))
+    }
+
+    static func closeTunnel() { StarkwgClose() }
+
+    /// Short, key-free description of a WireGuard file for the settings screen.
+    static func describe(_ conf: String) -> String? {
+        var endpoint = "", address = ""
+        for raw in conf.split(whereSeparator: \.isNewline) {
+            let parts = raw.split(separator: "=", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+            guard parts.count == 2 else { continue }
+            switch parts[0].lowercased() {
+            case "endpoint": endpoint = parts[1]
+            case "address": address = parts[1]
+            default: break
+            }
+        }
+        guard conf.lowercased().contains("privatekey"), !endpoint.isEmpty else { return nil }
+        return "\(address) → \(endpoint)"
+    }
+}

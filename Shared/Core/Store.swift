@@ -47,6 +47,7 @@ struct Config: Codable, Equatable {
     var sshUser = ""
     var sshPassword = ""
     var sshCommand = "ether-wake -b -i br0 {MAC}"
+    var wgConf = ""          // WireGuard client file text: lets the app reach home from anywhere (in-app tunnel)
     var paired: Bool { !token.isEmpty && !host.isEmpty }
 
     init() {}
@@ -69,6 +70,7 @@ struct Config: Codable, Equatable {
         x.sshUser = (try? c.decode(String.self, forKey: .sshUser)) ?? x.sshUser
         x.sshPassword = (try? c.decode(String.self, forKey: .sshPassword)) ?? x.sshPassword
         x.sshCommand = (try? c.decode(String.self, forKey: .sshCommand)) ?? x.sshCommand
+        x.wgConf = (try? c.decode(String.self, forKey: .wgConf)) ?? x.wgConf
         self = x
     }
 }

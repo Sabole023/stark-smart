@@ -40,20 +40,54 @@ final class AgentClient: NSObject, URLSessionDelegate {
 
     private func request(_ path: String, method: String = "GET", body: [String: Any]? = nil,
                          auth: Bool = true, timeout: TimeInterval = 6) async throws -> Data {
+        let bodyData = try body.map { try JSONSerialization.data(withJSONObject: $0) }
+        guard !cfg.wgConf.isEmpty else {
+            return try await direct(path, method: method, body: bodyData, auth: auth, timeout: timeout)
+        }
+        // With WireGuard set up: try the way that worked last, then the other one.
+        let order: [Bool] = Net.Route.preferTunnel ? [true, false] : [false, true]
+        var firstError: Error?
+        for tunnel in order {
+            do {
+                let data = tunnel
+                    ? try await viaTunnel(path, method: method, body: bodyData, auth: auth, timeout: max(timeout, 8))
+                    : try await direct(path, method: method, body: bodyData, auth: auth, timeout: min(timeout, 3))
+                Net.Route.worked(tunnel: tunnel)
+                return data
+            } catch let e as AgentError where e.code >= 400 {
+                throw e // the PC answered: no point trying the other way
+            } catch {
+                if firstError == nil { firstError = error }
+            }
+        }
+        throw firstError ?? AgentError(code: 0, message: "Không kết nối được PC")
+    }
+
+    private func check(_ code: Int, _ data: Data) throws {
+        guard (200..<300).contains(code) else {
+            let msg = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String
+            throw AgentError(code: code, message: msg ?? "Lỗi HTTP \(code)")
+        }
+    }
+
+    private func direct(_ path: String, method: String, body: Data?, auth: Bool, timeout: TimeInterval) async throws -> Data {
         guard let url = URL(string: "https://\(cfg.host):\(cfg.port)\(path)") else { throw AgentError(code: 0, message: "Địa chỉ PC không hợp lệ") }
         var r = URLRequest(url: url, timeoutInterval: timeout)
         r.httpMethod = method
         if auth { r.setValue("Bearer \(cfg.token)", forHTTPHeaderField: "Authorization") }
         if let body {
-            r.httpBody = try JSONSerialization.data(withJSONObject: body)
+            r.httpBody = body
             r.setValue("application/json", forHTTPHeaderField: "Content-Type")
         }
         let (data, resp) = try await session.data(for: r)
-        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-        guard (200..<300).contains(code) else {
-            let msg = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String
-            throw AgentError(code: code, message: msg ?? "Lỗi HTTP \(code)")
-        }
+        try check((resp as? HTTPURLResponse)?.statusCode ?? 0, data)
+        return data
+    }
+
+    private func viaTunnel(_ path: String, method: String, body: Data?, auth: Bool, timeout: TimeInterval) async throws -> Data {
+        let (code, data) = try await Net.https(cfg, method: method, path: path, auth: auth, pin: expectedPin,
+                                               body: body, timeout: Int(timeout))
+        try check(code, data)
         return data
     }
 

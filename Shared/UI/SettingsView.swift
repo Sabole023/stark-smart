@@ -33,8 +33,9 @@ struct SettingsView: View {
                 } header: {
                     Text("Nhờ router (SSH) · chắc chắn nhất")
                 } footer: {
-                    Text("Router ASUS: bật SSH ở Quản trị → Hệ thống (chỉ trong mạng nội bộ). Ở ngoài nhà (4G/5G, Wi-Fi khác): bật app WireGuard về nhà rồi bấm Bật PC.")
+                    Text("Router ASUS: bật SSH ở Quản trị → Hệ thống (chỉ trong mạng nội bộ).")
                 }
+                WireGuardSection(conf: $c.wgConf, config: c)
                 Section {
                     TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
                     TextField("Port UDP", value: $c.wakePort, format: .number)

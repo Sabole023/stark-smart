@@ -1,5 +1,4 @@
 import Foundation
-import Citadel
 #if canImport(Darwin)
 import Darwin
 #endif
@@ -38,50 +37,27 @@ enum Wake {
             catch { errors.append(error.localizedDescription) }
         }
         if !cfg.sshHost.isEmpty && !cfg.sshUser.isEmpty {
-            do {
-                try await withTimeout(8) { try await viaRouter(cfg) }
-                return nil // the router confirmed it: the most reliable way
-            } catch {
-                if !sent { throw AgentError(code: 0, message: "Không vào được router (\(cfg.sshHost)). Nếu đang ở ngoài nhà, bật WireGuard về nhà rồi bấm lại.") }
-                return "Đã gửi lệnh trong mạng hiện tại, nhưng không vào được router. Nếu đang ở ngoài nhà, bật WireGuard rồi bấm lại."
+            let cmd = cfg.sshCommand.replacingOccurrences(of: "{MAC}", with: cfg.mac.uppercased())
+            let hasWG = !cfg.wgConf.isEmpty
+            let order: [Bool] = hasWG ? (Net.Route.preferTunnel ? [true, false] : [false, true]) : [false]
+            var lastError = ""
+            for tunnel in order {
+                do {
+                    _ = try await Net.ssh(cfg, command: cmd, tunnel: tunnel, timeout: tunnel ? 15 : 3)
+                    Net.Route.worked(tunnel: tunnel)
+                    return nil // the router confirmed it: the most reliable way
+                } catch {
+                    lastError = error.localizedDescription
+                }
             }
+            let hint = hasWG
+                ? "Không vào được router (\(lastError))."
+                : "Không vào được router. Ở ngoài nhà: nhập cấu hình WireGuard trong Cài đặt để bật từ mọi nơi."
+            if !sent { throw AgentError(code: 0, message: hint) }
+            return "Đã gửi lệnh trong mạng hiện tại. " + hint
         }
         if !sent { throw AgentError(code: 0, message: errors.first ?? "Không gửi được lệnh bật") }
         return nil
-    }
-
-    private static func withTimeout(_ seconds: Double, _ op: @escaping @Sendable () async throws -> Void) async throws {
-        try await withThrowingTaskGroup(of: Void.self) { g in
-            g.addTask { try await op() }
-            g.addTask {
-                try await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
-                throw AgentError(code: -1, message: "Hết thời gian chờ router")
-            }
-            try await g.next()
-            g.cancelAll()
-        }
-    }
-
-    /// Logs in to the router over SSH and runs its wake command (ASUS: ether-wake -b -i br0 MAC).
-    static func viaRouter(_ cfg: Config) async throws {
-        guard !cfg.sshHost.isEmpty, !cfg.sshUser.isEmpty else {
-            throw AgentError(code: 0, message: "Chưa nhập router SSH (địa chỉ, tên đăng nhập) trong Cài đặt")
-        }
-        let cmd = cfg.sshCommand.replacingOccurrences(of: "{MAC}", with: cfg.mac.uppercased())
-        do {
-            let client = try await SSHClient.connect(
-                host: cfg.sshHost,
-                port: cfg.sshPort,
-                authenticationMethod: .passwordBased(username: cfg.sshUser, password: cfg.sshPassword),
-                hostKeyValidator: .acceptAnything(),
-                reconnect: .never,
-                algorithms: .all
-            )
-            _ = try? await client.executeCommand(cmd)
-            try? await client.close()
-        } catch {
-            throw AgentError(code: 0, message: "Không vào được router qua SSH: \(error.localizedDescription). Kiểm tra router đã bật SSH (trong mạng nhà), tên và mật khẩu.")
-        }
     }
 
     private static func sendUDP(_ data: [UInt8], host: String, port: UInt16, broadcast: Bool) throws {

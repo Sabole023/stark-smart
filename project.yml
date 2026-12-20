@@ -5,10 +5,6 @@ options:
     iOS: "16.0"
     macOS: "14.0"
   createIntermediateGroups: true
-packages:
-  Citadel:
-    url: https://github.com/orlandos-nl/Citadel.git
-    exactVersion: 0.10.1   # newer versions need iOS 17; the friend's iPhone X stays on iOS 16
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -26,7 +22,9 @@ targets:
     resources: []
     dependencies:
       - target: StarkSmartWidget
-      - package: Citadel
+      - framework: Frameworks/Starkwg.xcframework   # Go core: router SSH + in-app WireGuard (built by CI)
+        embed: false
+      - sdk: libresolv.tbd
     info:
       path: iOS/Info.plist
       properties:
@@ -36,6 +34,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSLocalNetworkUsageDescription: Stark Smart cần mạng nội bộ để nói chuyện với PC và gửi lệnh bật máy.
+        NSCameraUsageDescription: Quét mã QR WireGuard trên trang quản trị router.
         NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
         CFBundleURLTypes:
           - CFBundleURLName: vn.stark.smart
@@ -53,7 +52,9 @@ targets:
     type: app-extension
     platform: iOS
     dependencies:
-      - package: Citadel
+      - framework: Frameworks/Starkwg.xcframework   # Go core: router SSH + in-app WireGuard (built by CI)
+        embed: false
+      - sdk: libresolv.tbd
     sources:
       - Widget
       - Shared/Core
@@ -81,7 +82,9 @@ targets:
     sources: [Shared]
     dependencies:
       - target: StarkSmartMacWidget
-      - package: Citadel
+      - framework: Frameworks/Starkwg.xcframework   # Go core: router SSH + in-app WireGuard (built by CI)
+        embed: false
+      - sdk: libresolv.tbd
     info:
       path: macOS/Info.plist
       properties:
@@ -104,7 +107,9 @@ targets:
     type: app-extension
     platform: macOS
     dependencies:
-      - package: Citadel
+      - framework: Frameworks/Starkwg.xcframework   # Go core: router SSH + in-app WireGuard (built by CI)
+        embed: false
+      - sdk: libresolv.tbd
     sources:
       - Widget
       - Shared/Core
