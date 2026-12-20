@@ -4,6 +4,8 @@ struct SettingsView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var c = Store.config
+    @State private var routerMsg: String?
+    @State private var routerTesting = false
 
     var body: some View {
         NavigationStack {
@@ -30,6 +32,15 @@ struct SettingsView: View {
                         #endif
                     SecureField("Mật khẩu router", text: $c.sshPassword)
                     TextField("Lệnh bật máy", text: $c.sshCommand).autocorrectionDisabled().font(.footnote.monospaced())
+                    Button(routerTesting ? "Đang thử…" : "Thử đăng nhập router") {
+                        routerTesting = true; routerMsg = nil
+                        let cfg = c
+                        Task {
+                            do { routerMsg = try await PC.testRouter(cfg) } catch { routerMsg = error.localizedDescription }
+                            routerTesting = false
+                        }
+                    }.disabled(routerTesting)
+                    if let routerMsg { Text(routerMsg).font(.footnote).foregroundStyle(.secondary) }
                 } header: {
                     Text("Nhờ router (SSH) · chắc chắn nhất")
                 } footer: {
