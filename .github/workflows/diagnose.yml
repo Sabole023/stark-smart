@@ -44,7 +44,10 @@ jobs:
         run: |
           cd out
           echo "=== ps ==="; cat ps1.txt ps2.txt
-          echo "=== sample1 main thread ==="; awk '/Call graph:/,/Total number in stack/' sample1.txt | head -220
+          echo "=== app + scene frames (count) ==="
+          grep -oE "[A-Za-z_.<>]*(MenuBarExtra|StatusItem|StatusBar|ColorScheme|Appearance|WindowController|SceneBridge|Toolbar|Titlebar|SafeArea|WindowLevel|setLevel|objectWillChange|ObservableObject|Published|preferredColorScheme|isInserted)[A-Za-z_.<>]*" sample1.txt | sort | uniq -c | sort -rn | head -60
+          grep -E "in Stark Smart\)" sample1.txt | sed -E 's/^[ +!:|]*//' | cut -c1-170 | sort | uniq -c | sort -rn | head -40
+          echo "=== sample1 top of stack ==="; awk '/Sort by top of stack/,0' sample1.txt | head -40
           echo "=== sample2 heaviest ==="; awk '/Sort by top of stack/,0' sample2.txt | head -60
           echo "=== log ==="; tail -60 log.txt
       - name: Push screenshots to diag branch
