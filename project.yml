@@ -35,7 +35,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSLocalNetworkUsageDescription: Stark Smart cần mạng nội bộ để nói chuyện với PC và gửi lệnh bật máy.
         NSCameraUsageDescription: Quét mã QR WireGuard trên trang quản trị router.
-        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
         CFBundleURLTypes:
           - CFBundleURLName: vn.stark.smart
             CFBundleURLSchemes: [starksmart]
@@ -66,7 +66,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
-        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
     entitlements:
       path: iOS/Widget.entitlements
       properties:
@@ -94,7 +94,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
         NSLocalNetworkUsageDescription: Stark Smart cần mạng nội bộ để nói chuyện với PC và gửi lệnh bật máy.
-        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
         CFBundleURLTypes:
           - CFBundleURLName: vn.stark.smart.mac
             CFBundleURLSchemes: [starksmart]
