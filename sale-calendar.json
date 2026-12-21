@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-20T11:55:00+07:00",
+ "updatedAt": "2026-12-21T08:45:00+07:00",
  "from": "2026-12-01",
  "to": "2027-01-31",
- "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần.",
+ "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026",
  "days": [
   {
    "date": "2026-12-01",
@@ -317,12 +317,28 @@
     {
      "title": "Deal Siêu Rẻ",
      "desc": "Deal giá sốc trong ngày"
+    },
+    {
+     "title": "Mã 30% tối đa 100K Shopee Siêu Rẻ",
+     "desc": "Khi mua từ 3 sản phẩm"
+    },
+    {
+     "title": "Mã 33% tối đa 70K Shopee Siêu Rẻ",
+     "desc": "Khi mua từ 3 sản phẩm"
+    },
+    {
+     "title": "Mã Siêu Rẻ giảm 25% tối đa 70K",
+     "desc": ""
+    },
+    {
+     "title": "Deal Flashsale 1K, 9K, 29K",
+     "desc": "8 khung giờ, bắt đầu 0h"
     }
    ],
    "vip": [
     {
      "title": "VIP: Mua 3 giảm 35%",
-     "desc": "Khung giờ 12h–15h"
+     "desc": "Mã ShopeeVIP giảm 35% tối đa 150K, hiệu lực 12h–15h; thêm lượt 12:00, 12:30, 13:00, 13:30, 14:00, 14:30, 14:45 (theo Nô Tì)"
     }
    ]
   },
@@ -361,7 +377,7 @@
    "vip": [
     {
      "title": "Mã VIP độc quyền giảm 50%",
-     "desc": "Tối đa 500k, đơn từ 0đ; chỉ dùng trong ngày, số lượng có hạn (thường hết trong vài giờ đầu)"
+     "desc": "Tối đa 500k, đơn từ 0đ; mã lưu ở banner, mở 6 khung giờ: 0h, 9h, 12h, 15h, 18h, 20h (theo Nô Tì); số lượng có hạn"
     },
     {
      "title": "Mã VIP 35–50% trên Livestream",
@@ -370,11 +386,20 @@
     {
      "title": "VIP: Deal siêu rẻ từ 29.000đ",
      "desc": "Dành cho ShopeeVIP"
+    },
+    {
+     "title": "Deal SVIP đồng giá",
+     "desc": "29k lúc 0h, 99k lúc 12h, 119k–299k lúc 15h, 399k lúc 19h (theo Nô Tì)"
     }
    ],
    "vipBig": true,
    "vipHours": [
-    0
+    0,
+    9,
+    12,
+    15,
+    18,
+    20
    ]
   },
   {
@@ -390,12 +415,28 @@
     {
      "title": "Deal Siêu Rẻ",
      "desc": "Deal giá sốc trong ngày"
+    },
+    {
+     "title": "Mã 30% tối đa 100K Shopee Siêu Rẻ",
+     "desc": "Khi mua từ 3 sản phẩm"
+    },
+    {
+     "title": "Mã 33% tối đa 70K Shopee Siêu Rẻ",
+     "desc": "Khi mua từ 3 sản phẩm"
+    },
+    {
+     "title": "Mã Siêu Rẻ giảm 25% tối đa 70K",
+     "desc": ""
+    },
+    {
+     "title": "Deal Flashsale 1K, 9K, 29K",
+     "desc": "8 khung giờ, bắt đầu 0h"
     }
    ],
    "vip": [
     {
      "title": "VIP: Mua 3 giảm 35%",
-     "desc": "Khung giờ 12h–15h"
+     "desc": "Mã ShopeeVIP giảm 35% tối đa 150K, hiệu lực 12h–15h; thêm lượt 12:00, 12:30, 13:00, 13:30, 14:00, 14:30, 14:45 (theo Nô Tì)"
     }
    ]
   },
@@ -529,5 +570,40 @@
   }
  ],
  "vipMonth": "2026-12",
- "vipSource": "Trang Gói ShopeeVIP (Lịch săn ưu đãi tháng 12), đọc 20/12/2026"
+ "vipSource": "Trang Gói ShopeeVIP (Lịch săn ưu đãi tháng 12), đọc 20/12/2026",
+ "daily": [
+  {
+   "title": "Mã 25% ShopeeVIP tối đa 200K/0Đ",
+   "desc": "Mã lưu banner; thêm lượt 0h, 9h, 12h, 15h, 18h, 20h"
+  },
+  {
+   "title": "Mã Xtra giảm 25% (tối đa 100K, đơn 100K), 20%",
+   "desc": "Thêm lượt 0h, 9h, 12h, 18h hằng ngày"
+  },
+  {
+   "title": "Mã Shopee Bách Hoá 28% tối đa 100K",
+   "desc": "Đơn từ 300K; thêm lượt 0h, 9h, 12h, 15h, 18h"
+  },
+  {
+   "title": "Mã Facebook 24% tối đa 200K",
+   "desc": "Đơn từ 50K, ngành thời trang; thêm lượt 0h, 9h, 15h, 20h"
+  },
+  {
+   "title": "Mã 30% tối đa 200K Thời Trang",
+   "desc": "Từ 16–27/12"
+  },
+  {
+   "title": "Deal Flash Sale 9K, 29K, 99K",
+   "desc": ""
+  },
+  {
+   "title": "Voucher Shopee Hàng Việt",
+   "desc": "Giảm 25%, 28%"
+  },
+  {
+   "title": "Hoàn xu 5% Shopee",
+   "desc": "Ngành thời trang, sức khoẻ, làm đẹp"
+  }
+ ],
+ "dailySource": "Nô Tì (Voucher hằng ngày, Theo dõi Voucher), đọc 21/12/2026"
 }
