@@ -44,21 +44,30 @@ enum SaleCalendar {
         return s >= a && s <= b
     }
 
-    /// Download at most once a day (or when forced). Returns an error message or nil.
-    static func refresh(force: Bool = false) async -> String? {
-        let today = ymd(Date())
-        if !force, Shared.defaults.string(forKey: dayKey) == today, !file.days.isEmpty { return nil }
+    /// Background check window: sáng (8h–12h, before the 9h vouchers), trưa (from 13h), chiều (from 16h); nil at night.
+    private static func window(_ h: Int) -> Int? {
+        switch h { case 8...12: return 0; case 13...15: return 1; case 16...23: return 2; default: return nil }
+    }
+
+    /// Download a few times a day (sáng ≤9h, trưa ≥13h, chiều ≥16h) or when forced (app opened / ⌘R).
+    /// Returns an error message (or nil) and whether the calendar actually changed.
+    static func refresh(force: Bool = false) async -> (error: String?, changed: Bool) {
+        let now = Date()
+        let w = window(Calendar.current.component(.hour, from: now))
+        let slotKey = "\(ymd(now))#\(w ?? -1)"
+        if !force, !file.days.isEmpty, w == nil || Shared.defaults.string(forKey: dayKey) == slotKey { return (nil, false) }
         do {
             var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
             req.setValue("StarkSmart", forHTTPHeaderField: "User-Agent")
             let (data, resp) = try await URLSession.shared.data(for: req)
-            guard (resp as? HTTPURLResponse)?.statusCode == 200 else { return "Không tải được lịch sale" }
+            guard (resp as? HTTPURLResponse)?.statusCode == 200 else { return ("Không tải được lịch sale", false) }
             _ = try JSONDecoder().decode(SaleCalendarFile.self, from: data)
+            let changed = data != Shared.defaults.data(forKey: key)
             Shared.defaults.set(data, forKey: key)
-            Shared.defaults.set(today, forKey: dayKey)
-            return nil
+            Shared.defaults.set(slotKey, forKey: dayKey)
+            return (nil, changed)
         } catch {
-            return "Không tải được lịch sale: \(error.localizedDescription)"
+            return ("Không tải được lịch sale: \(error.localizedDescription)", false)
         }
     }
 
@@ -77,7 +86,7 @@ enum SaleCalendar {
 struct AutoBroSettings: Codable, Equatable {
     var enabled = false
     var night = true          // include the 0h slot (PC wakes ~23:35)
-    var nightEnd = "sleep"    // after the 0h slot: "sleep" (PC can wake itself next time) or "shutdown"
+    var nightEnd = "shutdown" // after the 0h slot: "shutdown" (default, like Stark Link) or "sleep"; daytime slots always sleep
     var vip = false           // the user has ShopeeVIP
     var sleepAfter = 20       // minutes; PC sleeps if Claude doesn't report
     var macWakes = true       // this Mac sends Wake-on-LAN before each slot when the PC is off
@@ -108,7 +117,6 @@ struct AutoEvent: Codable, Hashable, Identifiable {
 }
 
 enum ShopeeHunt {
-    static let runTimes = [(11, 50), (20, 50), (23, 50)]
     private static var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = .current; return c }
 
     static func ruleSaleDay(_ d: Date) -> Bool {
@@ -136,22 +144,24 @@ enum ShopeeHunt {
         guard s.enabled else { return [] }
         var out: [AutoEvent] = []
         let start = cal.startOfDay(for: now)
-        for i in 0...days {
-            guard let day = cal.date(byAdding: .day, value: i, to: start) else { continue }
-            for (h, m) in runTimes {
-                if h == 23 && !s.night { continue }
-                guard let run = cal.date(bySettingHour: h, minute: m, second: 0, of: day), run > now,
-                      let target = cal.date(byAdding: .minute, value: 10, to: run) else { continue }
-                guard isSaleDay(target, s) else { continue }
-                let th = cal.component(.hour, from: target)
-                if let hrs = huntHours(target, s), !hrs.contains(th) { continue }
-                let vipTag = s.vip && !(SaleCalendar.day(target)?.vip ?? []).isEmpty ? " · VIP" : ""
-                let label = String(format: "Shopee %dh %02d/%02d", th, cal.component(.day, from: target), cal.component(.month, from: target)) + vipTag
+        for i in 0...(days + 1) {
+            guard let day = cal.date(byAdding: .day, value: i, to: start), isSaleDay(day, s) else { continue }
+            // Every voucher hour listed for the day (e.g. 0h, 9h, 12h, 15h, 18h, 20h, 21h); Claude runs 10 minutes before.
+            let hours = Array(Set((huntHours(day, s) ?? [0, 12, 21]).filter { (0...23).contains($0) })).sorted()
+            let vipTag = s.vip && !(SaleCalendar.day(day)?.vip ?? []).isEmpty ? " · VIP" : ""
+            for h in hours {
+                if h == 0 && !s.night { continue }
+                guard let target = cal.date(bySettingHour: h, minute: 0, second: 0, of: day),
+                      let run = cal.date(byAdding: .minute, value: -10, to: target), run > now,
+                      run <= cal.date(byAdding: .day, value: days + 1, to: start)! else { continue }
+                let label = String(format: "Shopee %dh %02d/%02d", h, cal.component(.day, from: day), cal.component(.month, from: day)) + vipTag
                 let at = Int64(run.timeIntervalSince1970)
-                if th == 0 {
+                if h == 0 {
+                    // 0h: the PC wakes ~23:35, naps until 23:45, claims at 0h, then shuts down (or sleeps, per setting).
                     out.append(AutoEvent(at: at, label: label, sleepAfterMin: s.sleepAfter, endAction: s.nightEnd, wakeLeadMin: 5, nap: true))
                 } else {
-                    out.append(AutoEvent(at: at, label: label, sleepAfterMin: s.sleepAfter))
+                    // Daytime hours: always Sleep afterwards, never shut down (the next hour needs the PC again).
+                    out.append(AutoEvent(at: at, label: label, sleepAfterMin: s.sleepAfter, endAction: "sleep"))
                 }
             }
         }

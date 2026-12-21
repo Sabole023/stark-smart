@@ -38,7 +38,7 @@ final class AppModel: ObservableObject {
         state = config.paired ? .checking : .notPaired
         applyTheme()
         startWakeWatch()
-        Task { await refreshCalendar(force: false) }
+        Task { await refreshCalendar(force: true) }
     }
 
     // MARK: AutoBro
@@ -54,9 +54,11 @@ final class AppModel: ObservableObject {
     var upcoming: [AutoEvent] { _ = calendarVersion; return ShopeeHunt.events(auto, days: 40) }
 
     func refreshCalendar(force: Bool) async {
-        calendarError = await SaleCalendar.refresh(force: force)
+        let r = await SaleCalendar.refresh(force: force)
+        calendarError = r.error
         calendarVersion += 1
-        if force { autoSynced = false; await pushPlan() }
+        // New sale days/hours: the PC needs the new slots (its wake timers + Claude's "is there a slot?").
+        if force || r.changed { autoSynced = false; await pushPlan() }
     }
 
     /// Send the planned slots to the PC (it sets its own wake timers from them).
@@ -134,6 +136,7 @@ final class AppModel: ObservableObject {
                 if await PC.status(timeout: 4) == nil {
                     do {
                         try await PC.wake()
+                        autoSynced = false // send the newest plan as soon as the PC answers
                         state = .starting(Date())
                         show("AutoBro: đã bật PC cho \(e.label)")
                         start()
@@ -143,9 +146,10 @@ final class AppModel: ObservableObject {
                 }
             }
         }
+        // a few calendar checks a day (sáng ≤9h, trưa ≥13h, chiều ≥16h); a changed calendar is pushed to the PC
+        await refreshCalendar(force: false)
         // the day changed: re-send the plan once a day
         if Shared.defaults.string(forKey: "autobro.pushedDay") != SaleCalendar.ymd(now) {
-            await refreshCalendar(force: false)
             await pushPlan()
         }
     }
