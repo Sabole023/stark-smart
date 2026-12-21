@@ -1,8 +1,12 @@
 import SwiftUI
+#if os(macOS)
+import ServiceManagement
+#endif
 
-struct SettingsView: View {
+/// Cài đặt chung: PC connection, waking, remote access, appearance, unpairing.
+struct GeneralSettingsView: View {
     @EnvironmentObject var model: AppModel
-    @Environment(\.dismiss) private var dismiss
+    let close: () -> Void
     @State private var c = Store.config
     @State private var routerMsg: String?
     @State private var routerTesting = false
@@ -12,8 +16,15 @@ struct SettingsView: View {
     @State private var remoteTesting = false
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
             Form {
+                Section {
+                    Picker("Giao diện", selection: $model.appearance) {
+                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                    }
+                } header: {
+                    TipTitle(title: "Giao diện", tip: "Sáng, Tối, hoặc tự đổi theo macOS. Công tắc ☀️/🌙 ở góc dưới cũng đổi nhanh được.")
+                }
                 Section {
                     LabeledContent("Tên", value: c.pcName)
                     TextField("Địa chỉ PC", text: $c.host).autocorrectionDisabled()
@@ -77,7 +88,7 @@ struct SettingsView: View {
                 Section {
                     Button("Huỷ ghép nối", role: .destructive) { confirmUnpair = true }
                         .confirmationDialog("Huỷ ghép nối với PC?", isPresented: $confirmUnpair, titleVisibility: .visible) {
-                            Button("Huỷ ghép nối", role: .destructive) { model.unpair(); dismiss() }
+                            Button("Huỷ ghép nối", role: .destructive) { model.unpair(); close() }
                             Button("Giữ nguyên", role: .cancel) {}
                         } message: {
                             Text("Muốn ghép nối lại phải ở cùng mạng Wi-Fi với PC (ở nhà) và chạy MA GHEP NOI.bat trên PC. Ở ngoài không ghép lại được.")
@@ -85,13 +96,264 @@ struct SettingsView: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("Cài đặt")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Đóng") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Lưu") { model.save(c); dismiss() } }
+            .scrollContentBackground(.hidden)
+            if c != model.config {
+                HStack {
+                    Button("Bỏ thay đổi") { c = model.config }.glassButton()
+                    Spacer()
+                    Button("Lưu thay đổi") { model.save(c); model.show("Đã lưu cài đặt ✓") }.glassButton(prominent: true)
+                }
+                .padding(.horizontal, 18).padding(.vertical, 10)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .frame(minWidth: 460, minHeight: 560)
+        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: c != model.config)
+        .onAppear { c = model.config }
         .sheet(isPresented: $showTransfer) { TransferQRSheet(config: c) }
+    }
+}
+
+
+// MARK: - Cài đặt (mockup)
+
+/// The Cài đặt screen inside the main window: a list of rows, some opening their own page.
+struct SettingsScreen: View {
+    @EnvironmentObject var model: AppModel
+    let close: () -> Void
+    @State private var page: Page = .root
+
+    enum Page { case root, general, notifications, menubar }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            header.padding(.horizontal, 18)
+            Group {
+                switch page {
+                case .root: ScrollView { root.padding(.horizontal, 18).padding(.bottom, 12) }
+                case .general: GeneralSettingsView(close: close)
+                case .notifications: ScrollView { NotificationSettings().padding(.horizontal, 18).padding(.bottom, 12) }
+                case .menubar: ScrollView { MenuBarSettings().padding(.horizontal, 18).padding(.bottom, 12) }
+                }
+            }
+            .transition(.opacity)
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: page)
+    }
+
+    private var title: String {
+        switch page {
+        case .root: "Cài đặt"
+        case .general: "Cài đặt chung"
+        case .notifications: "Thông báo"
+        case .menubar: "Menu Bar & Widget"
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 10) {
+            Button { if page == .root { close() } else { page = .root } } label: {
+                Image(systemName: "chevron.left").font(.system(size: 15, weight: .bold))
+                    .frame(width: 30, height: 30).contentShape(Rectangle())
+            }
+            .buttonStyle(BubbleButtonStyle())
+            .foregroundStyle(.secondary)
+            Image(systemName: page == .root ? "gearshape.fill" : "slider.horizontal.3")
+                .font(.system(size: 20, weight: .semibold)).foregroundStyle(Brand.action)
+            Text(title).font(.title3.weight(.semibold))
+            Spacer()
+        }
+        .padding(.vertical, 10).padding(.horizontal, 10)
+        .glassSurface(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var root: some View {
+        VStack(spacing: 10) {
+            SettingRow(icon: "gearshape.fill", title: "Cài đặt chung",
+                       subtitle: "Kết nối PC, bật máy từ xa, giao diện, ghép nối") { Chevron() }
+                .rowButton { page = .general }
+            SettingRow(icon: "bell.fill", title: "Thông báo", subtitle: "Quản lý thông báo từ ứng dụng") { Chevron() }
+                .rowButton { page = .notifications }
+            #if os(macOS)
+            SettingRow(icon: "icloud.and.arrow.down.fill", title: "Tự động cập nhật", subtitle: "Tự động cập nhật phiên bản mới (app + chương trình PC)") {
+                AutoUpdateToggle()
+            }
+            SettingRow(icon: "paperplane.fill", title: "Khởi động cùng macOS", subtitle: "Mở Stark Smart khi khởi động máy") {
+                LaunchAtLoginSwitch()
+            }
+            SettingRow(icon: "square.grid.2x2.fill", title: "Menu Bar & Widget", subtitle: "Tuỳ chỉnh tiện ích trên thanh menu") { Chevron() }
+                .rowButton { page = .menubar }
+            #endif
+            VStack(spacing: 0) {
+                SettingRow(icon: "globe", title: "Ngôn ngữ", subtitle: nil, framed: false) {
+                    Menu {
+                        Button("🇻🇳 Tiếng Việt") {}
+                        Text("English (sắp có)")
+                    } label: {
+                        HStack(spacing: 6) { Text("🇻🇳 Tiếng Việt"); Image(systemName: "chevron.right").font(.caption.weight(.bold)) }
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                }
+                Divider().opacity(0.5).padding(.horizontal, 14)
+                VersionRows()
+            }
+            .glassSurface(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+    }
+}
+
+private struct Chevron: View {
+    var body: some View { Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(.secondary) }
+}
+
+/// One row of the Cài đặt list: tinted icon, title + subtitle, trailing control.
+struct SettingRow<Trailing: View>: View {
+    let icon: String
+    let title: String
+    let subtitle: String?
+    var framed = true
+    @ViewBuilder var trailing: Trailing
+
+    var body: some View {
+        let row = HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Brand.action)
+                .frame(width: 34, height: 34)
+                .background(Brand.action.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.callout.weight(.semibold))
+                if let subtitle { Text(subtitle).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+            }
+            Spacer(minLength: 6)
+            trailing
+        }
+        .padding(.horizontal, 14).padding(.vertical, 12)
+        .contentShape(Rectangle())
+        if framed {
+            row.glassSurface(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        } else {
+            row
+        }
+    }
+}
+
+private extension View {
+    /// Whole row tappable with the bubble feel.
+    func rowButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) { self }.buttonStyle(BubbleButtonStyle(cornerRadius: 20))
+    }
+}
+
+/// Phiên bản ứng dụng + chương trình trên PC (with update buttons).
+private struct VersionRows: View {
+    @EnvironmentObject var model: AppModel
+    #if os(macOS)
+    @ObservedObject private var up = Updater.shared
+    #endif
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Image(systemName: "app.badge.checkmark").foregroundStyle(Brand.action).frame(width: 34)
+                Text("Phiên bản ứng dụng").font(.callout)
+                Spacer()
+                Text("v\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")").font(.callout.weight(.semibold))
+                #if os(macOS)
+                Button(up.busy ? "…" : (up.latest != nil ? "Cập nhật" : "Kiểm tra")) {
+                    Task { await up.check(install: up.latest != nil) }
+                }
+                .glassButton()
+                .disabled(up.busy)
+                #endif
+            }
+            #if os(macOS)
+            if let st = up.status { Text(st).font(.caption).foregroundStyle(.secondary).padding(.leading, 46) }
+            #endif
+            HStack {
+                Image(systemName: "desktopcomputer").foregroundStyle(Brand.action).frame(width: 34)
+                Text("Chương trình trên PC").font(.callout)
+                Spacer()
+                Text(model.status.map { "v\($0.version)" } ?? "PC đang tắt").font(.callout.weight(.semibold))
+                Button(model.agentUpdating ? "…" : "Cập nhật") { Task { await model.updateAgentIfNeeded(force: true) } }
+                    .glassButton()
+                    .disabled(model.agentUpdating || model.status == nil)
+            }
+            if let m = model.agentUpdateMsg { Text(m).font(.caption).foregroundStyle(.secondary).padding(.leading, 46) }
+        }
+        .padding(.horizontal, 14).padding(.vertical, 12)
+    }
+}
+
+#if os(macOS)
+private struct AutoUpdateToggle: View {
+    @ObservedObject private var up = Updater.shared
+    var body: some View {
+        Toggle("", isOn: Binding(get: { up.auto }, set: { up.auto = $0 }))
+            .labelsHidden().toggleStyle(.switch).tint(Brand.action)
+    }
+}
+
+private struct LaunchAtLoginSwitch: View {
+    @EnvironmentObject var model: AppModel
+    @State private var on = SMAppService.mainApp.status == .enabled
+    var body: some View {
+        Toggle("", isOn: Binding(get: { on }, set: { v in
+            do {
+                if v { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            } catch {
+                model.show("Không đặt được. Vào Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập để thêm Stark Smart.")
+            }
+            on = SMAppService.mainApp.status == .enabled
+        }))
+        .labelsHidden().toggleStyle(.switch).tint(Brand.action)
+    }
+}
+
+/// Menu Bar & Widget page.
+private struct MenuBarSettings: View {
+    @EnvironmentObject var model: AppModel
+    var body: some View {
+        VStack(spacing: 10) {
+            SettingRow(icon: "menubar.rectangle", title: "Biểu tượng trên thanh menu",
+                       subtitle: "Xem trạng thái PC, Bật / Ngủ / Tắt nhanh mà không cần mở cửa sổ") {
+                Toggle("", isOn: $model.showMenuBar).labelsHidden().toggleStyle(.switch).tint(Brand.action)
+            }
+            SettingRow(icon: "pin.fill", title: "Ghim cửa sổ", subtitle: "Cửa sổ Stark Smart luôn nằm trên các cửa sổ khác") {
+                Toggle("", isOn: $model.pinned).labelsHidden().toggleStyle(.switch).tint(Brand.action)
+            }
+            SettingRow(icon: "square.grid.2x2.fill", title: "Widget",
+                       subtitle: "Chuột phải màn hình nền → Sửa tiện ích → tìm Stark Smart. Widget hiện trạng thái PC và bật máy một chạm.") { EmptyView() }
+        }
+    }
+}
+#else
+private struct MenuBarSettings: View { var body: some View { EmptyView() } }
+#endif
+
+/// Thông báo page: permission + one switch per kind.
+private struct NotificationSettings: View {
+    @State private var allowed = true
+    @State private var values: [Notifier.Kind: Bool] = [:]
+    var body: some View {
+        VStack(spacing: 10) {
+            if !allowed {
+                SettingRow(icon: "bell.badge.fill", title: "Chưa cho phép thông báo",
+                           subtitle: "Bấm Cho phép, hoặc vào Cài đặt hệ thống → Thông báo → Stark Smart") {
+                    Button("Cho phép") { Task { allowed = await Notifier.requestPermission() } }.glassButton(prominent: true)
+                }
+            }
+            ForEach(Notifier.Kind.allCases, id: \.self) { k in
+                SettingRow(icon: k.icon, title: k.title, subtitle: k.detail) {
+                    Toggle("", isOn: Binding(get: { values[k] ?? Notifier.isOn(k) }, set: { v in
+                        values[k] = v
+                        Notifier.set(k, v)
+                        if v { Task { allowed = await Notifier.requestPermission() } }
+                    }))
+                    .labelsHidden().toggleStyle(.switch).tint(Brand.action)
+                }
+            }
+        }
+        .task { allowed = await Notifier.allowed() }
     }
 }

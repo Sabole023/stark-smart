@@ -60,6 +60,9 @@ final class Updater: ObservableObject {
                 status = "Đang dùng bản mới nhất (\(current))"
                 return
             }
+            if latest != v && !install {
+                Notifier.post(.update, title: "Có Stark Smart \(v)", body: "Mở Cài đặt → Phiên bản ứng dụng để cập nhật.")
+            }
             latest = v
             status = "Có bản mới \(v)"
             if install { try await self.install(url, version: v) }

@@ -1,6 +1,9 @@
 import Foundation
 import SwiftUI
 import CryptoKit
+#if os(macOS)
+import AppKit
+#endif
 #if canImport(WidgetKit)
 import WidgetKit
 #endif
@@ -19,6 +22,18 @@ final class AppModel: ObservableObject {
     @Published var lastChecked: Date?
     @Published var isChecking = false
     @Published var occasion: Occasion = ThemeStore.current
+    /// Sáng / Tối / Theo hệ thống (footer switch).
+    @Published var appearance: Appearance = Appearance(rawValue: UserDefaults.standard.string(forKey: "ui.appearance") ?? "") ?? .system {
+        didSet { UserDefaults.standard.set(appearance.rawValue, forKey: "ui.appearance") }
+    }
+    /// Show the menu bar icon.
+    @Published var showMenuBar: Bool = UserDefaults.standard.object(forKey: "ui.menubar") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(showMenuBar, forKey: "ui.menubar") }
+    }
+    /// Keep the main window above other windows (pin button).
+    @Published var pinned: Bool = UserDefaults.standard.bool(forKey: "ui.pinned") {
+        didSet { UserDefaults.standard.set(pinned, forKey: "ui.pinned"); applyPin() }
+    }
     // PC program updates
     @Published var agentLatest: String?
     @Published var agentUpdateMsg: String?
@@ -109,6 +124,13 @@ final class AppModel: ObservableObject {
     }
 
     private func mergeReports(_ new: [AutoReport]) {
+        let known = Set(reports.map(\.id))
+        let recent = Date().timeIntervalSince1970 - 3 * 3600
+        for r in new where !known.contains(r.id) && TimeInterval(r.time) > recent {
+            let saved = (r.items ?? []).filter { $0.status == "ok" }.count
+            Notifier.post(.hunt, title: "AutoBro: \(r.task)",
+                          body: saved > 0 ? "Đã lưu \(saved) mã. \(r.message)" : r.message)
+        }
         var byID: [String: AutoReport] = [:]
         for r in reports + new { byID[r.id] = r }
         reports = Array(byID.values.sorted { $0.time > $1.time }.prefix(300))
@@ -236,7 +258,30 @@ final class AppModel: ObservableObject {
         } else {
             state = .off
         }
-        if Self.kind(before) != Self.kind(state) { reloadWidgets() }
+        if Self.kind(before) != Self.kind(state) {
+            reloadWidgets()
+            notifyPower(from: before, to: state)
+        }
+    }
+
+    private func notifyPower(from a: PCState, to b: PCState) {
+        let name = config.pcName
+        switch (a, b) {
+        case (.off, .on), (.starting, .on):
+            Notifier.post(.power, title: "\(name) đã bật", body: "PC vừa lên và sẵn sàng điều khiển.")
+        case (.on, .off):
+            Notifier.post(.power, title: "\(name) đã tắt", body: "PC vừa tắt hoặc đi ngủ.")
+        default: break
+        }
+    }
+
+    /// Pin: float the main window above others.
+    func applyPin() {
+        #if os(macOS)
+        for w in NSApp.windows where w.isVisible && w.canBecomeMain && !(w.className.contains("MenuBarExtra")) {
+            w.level = pinned ? .floating : .normal
+        }
+        #endif
     }
 
     private static func kind(_ s: PCState) -> Int {

@@ -13,6 +13,7 @@ struct SchedStatus: Decodable {
 struct AgentStatus: Decodable {
     var name: String
     var version: String
+    var os: String?
     var serverTime: Int64?
     var bootTime: Int64?
     var sessionStart: Int64?

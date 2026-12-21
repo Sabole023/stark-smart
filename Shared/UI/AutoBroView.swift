@@ -4,24 +4,25 @@ import ServiceManagement
 import AppKit
 #endif
 
-/// AutoBro: Claude (on the PC) saves Shopee vouchers at sale hours; this app plans the slots,
-/// hands them to the PC and wakes the PC if it is off.
+/// AutoBro (mockup): on/off + next hunt + status, then the hunt options, PC readiness and the Claude task.
 struct AutoBroView: View {
     @EnvironmentObject var model: AppModel
     @State private var showCalendar = false
     @State private var showVouchers = false
     @State private var showTask = false
+    @State private var refreshing = false
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 12) {
-                huntCard
-                macCard
-                pcCard
-                taskCard
+        VStack(spacing: 12) {
+            mainCard
+            optionsCard
+            pcCard
+            HStack(spacing: 10) {
+                Button { showVouchers = true } label: { Label("Voucher đã nhận", systemImage: "ticket.fill").frame(maxWidth: .infinity) }
+                    .glassButton()
+                Button { showTask = true } label: { Label("Tác vụ Claude", systemImage: "sparkles").frame(maxWidth: .infinity) }
+                    .glassButton()
             }
-            .padding(.horizontal, 18).padding(.vertical, 10)
-            .frame(maxWidth: 560).frame(maxWidth: .infinity)
         }
         .sheet(isPresented: $showCalendar) { SaleCalendarView().environmentObject(model) }
         .sheet(isPresented: $showVouchers) { VouchersView().environmentObject(model) }
@@ -31,83 +32,148 @@ struct AutoBroView: View {
     private var s: AutoBroSettings { model.auto }
     private func update(_ f: (inout AutoBroSettings) -> Void) { var x = model.auto; f(&x); model.setAuto(x) }
 
-    private var huntCard: some View {
+    private var mainCard: some View {
         Card {
-            HStack {
-                TipTitle(title: "Săn mã Shopee", systemImage: "tag.fill", tip: "PC săn ở mọi khung giờ có trong lịch sale (chung với Stark Link), vd 9h, 12h, 15h, 18h, 20h. Các khung ban ngày săn xong luôn cho PC ngủ; khung 0h làm theo lựa chọn \"Sau khung 0h\". Nếu Claude không báo xong, PC tự ngủ lại sau thời gian đã chọn.", font: .headline)
-                Spacer()
-                Toggle("", isOn: Binding(get: { s.enabled }, set: { v in update { $0.enabled = v } })).labelsHidden().toggleStyle(.switch)
+            PanelHeader(icon: "calendar", title: "AutoBro") {
+                Toggle("", isOn: Binding(get: { s.enabled }, set: { v in update { $0.enabled = v } }))
+                    .labelsHidden().toggleStyle(.switch).tint(Brand.action)
             }
-            let next = model.upcoming.first
-            Text(!s.enabled ? "Đang tắt" : next.map { "Tiếp theo: \($0.label) · PC dậy lúc \(($0.date.addingTimeInterval(-15 * 60)).formatted(date: .omitted, time: .shortened))" } ?? "Chưa có ngày sale lớn sắp tới")
-                .font(.callout).foregroundStyle(s.enabled && next != nil ? Color.accentColor : .secondary)
-            if s.enabled {
-                Toggle("🌙 Khung 0h (PC dậy lúc 23:35)", isOn: Binding(get: { s.night }, set: { v in update { $0.night = v } }))
-                Toggle("👑 Tôi có ShopeeVIP (săn thêm mã VIP)", isOn: Binding(get: { s.vip }, set: { v in update { $0.vip = v } }))
-                Picker("Sau khung 0h", selection: Binding(get: { s.nightEnd }, set: { v in update { $0.nightEnd = v } })) {
-                    Text("Tắt hẳn").tag("shutdown")
-                    Text("Cho PC ngủ").tag("sleep")
-                }
-                Picker("PC tự ngủ nếu Claude không báo", selection: Binding(get: { s.sleepAfter }, set: { v in update { $0.sleepAfter = v } })) {
-                    Text("20 phút").tag(20); Text("40 phút").tag(40); Text("Để PC bật").tag(0)
-                }
-                HStack(spacing: 6) {
-                    Image(systemName: model.autoSynced ? "checkmark.circle.fill" : "clock")
-                    Text(model.autoSynced ? "PC đã nhận lịch" : "Gửi lịch cho PC khi PC bật")
-                }
-                .font(.caption).foregroundStyle(model.autoSynced ? Theme.on : .secondary)
-            }
-            HStack {
-                Button { showCalendar = true } label: { Label("Lịch sale", systemImage: "calendar") }
-                Button { showVouchers = true } label: { Label("Voucher đã nhận", systemImage: "ticket") }
-            }
-            .glassButton()
+            Text("Tự động săn sale theo lịch, không bỏ lỡ ưu đãi!")
+                .font(.callout).foregroundStyle(.secondary)
+            nextHunt
+            statusPanel
         }
     }
 
-    private var macCard: some View {
-        Card {
-            TipTitle(title: "Mac bật PC giùm", systemImage: "laptopcomputer", tip: "Trước mỗi khung săn, nếu PC đang tắt thì Mac gửi lệnh bật. Mac phải đang thức (không gập máy) thì mới gửi được. PC đang Ngủ thì tự dậy đúng giờ, không cần Mac – nên chọn \"Cho PC ngủ\" thay vì tắt hẳn.", font: .headline)
-            Toggle("Bật PC trước mỗi khung săn", isOn: Binding(get: { s.macWakes }, set: { v in update { $0.macWakes = v } }))
-            #if os(macOS)
-            LaunchAtLoginToggle()
-            #endif
+    private var nextHunt: some View {
+        let next = s.enabled ? model.upcoming.first : nil
+        let target = next.map { $0.date.addingTimeInterval(10 * 60) }
+        return HStack(spacing: 12) {
+            Image(systemName: "calendar.badge.clock")
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(Brand.gradient)
+                .frame(width: 46)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Săn sale tiếp theo").font(.caption).foregroundStyle(.secondary)
+                Text(target.map { $0.formatted(date: .omitted, time: .shortened) } ?? (s.enabled ? "Chưa có" : "Đang tắt"))
+                    .font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+                if let target, let next {
+                    Text(Self.dayText(target)).font(.caption).foregroundStyle(.secondary)
+                    Text(next.label).font(.caption2.weight(.medium)).foregroundStyle(Brand.violet).lineLimit(1)
+                } else {
+                    Text(s.enabled ? "Chưa có ngày sale lớn sắp tới" : "Bật AutoBro để săn tự động")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 4)
+            Divider().frame(height: 54)
+            Button { showCalendar = true } label: {
+                Label("Xem lịch", systemImage: "play.fill").labelStyle(.titleAndIcon)
+            }
+            .glassButton()
         }
+        .padding(14)
+        .innerPanel()
+    }
+
+    static func dayText(_ d: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "vi_VN")
+        f.dateFormat = "dd/MM/yyyy (EEEE)"
+        return f.string(from: d).replacingOccurrences(of: "(t", with: "(T")
+    }
+
+    private var statusPanel: some View {
+        HStack(spacing: 12) {
+            StatusDot(color: statusColor, pulsing: s.enabled && model.autoSynced)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Trạng thái").font(.caption).foregroundStyle(.secondary)
+                Text(statusText).font(.callout.weight(.medium)).lineLimit(2)
+                if let r = model.reports.first {
+                    Text("Lần gần nhất: \(r.task) · \(Date(timeIntervalSince1970: TimeInterval(r.time)).formatted(date: .abbreviated, time: .shortened))")
+                        .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+            Button {
+                refreshing = true
+                Task {
+                    await model.refreshCalendar(force: true)
+                    await model.refreshAuto()
+                    refreshing = false
+                }
+            } label: {
+                Image(systemName: "arrow.triangle.2.circlepath")
+                    .font(.system(size: 17, weight: .semibold))
+                    .rotationEffect(.degrees(refreshing ? 360 : 0))
+                    .animation(refreshing ? .linear(duration: 0.9).repeatForever(autoreverses: false) : .default, value: refreshing)
+            }
+            .buttonStyle(BubbleButtonStyle())
+            .foregroundStyle(.secondary)
+            .help("Tải lại lịch sale và trạng thái PC")
+        }
+        .padding(14)
+        .innerPanel()
+    }
+
+    private var statusColor: Color {
+        guard s.enabled else { return Theme.off }
+        return model.autoSynced ? Theme.on : Theme.starting
+    }
+
+    private var statusText: String {
+        guard s.enabled else { return "Đang tắt săn tự động" }
+        if model.upcoming.isEmpty { return "Chưa có khung săn nào sắp tới" }
+        return model.autoSynced ? "PC đã nhận lịch · đang chờ đến giờ săn…" : "Đang chờ PC bật để gửi lịch…"
+    }
+
+    private var optionsCard: some View {
+        Card {
+            PanelHeader(icon: "slider.horizontal.3", title: "Tuỳ chọn săn",
+                        tip: "PC săn ở mọi khung giờ có trong lịch sale (chung với Stark Link), vd 9h, 12h, 15h, 18h, 20h. Khung ban ngày săn xong luôn cho PC ngủ; khung 0h làm theo lựa chọn \"Sau khung 0h\". Mac bật PC giùm: trước mỗi khung, nếu PC đang tắt thì Mac gửi lệnh bật (Mac phải đang thức).")
+            Toggle("🌙 Khung 0h (PC dậy lúc 23:35)", isOn: Binding(get: { s.night }, set: { v in update { $0.night = v } }))
+            Toggle("👑 Tôi có ShopeeVIP", isOn: Binding(get: { s.vip }, set: { v in update { $0.vip = v } }))
+            Toggle("💻 Mac bật PC trước giờ săn", isOn: Binding(get: { s.macWakes }, set: { v in update { $0.macWakes = v } }))
+            Picker("Sau khung 0h", selection: Binding(get: { s.nightEnd }, set: { v in update { $0.nightEnd = v } })) {
+                Text("Tắt hẳn").tag("shutdown")
+                Text("Cho PC ngủ").tag("sleep")
+            }
+            Picker("PC tự ngủ nếu Claude không báo", selection: Binding(get: { s.sleepAfter }, set: { v in update { $0.sleepAfter = v } })) {
+                Text("20 phút").tag(20); Text("40 phút").tag(40); Text("Để PC bật").tag(0)
+            }
+        }
+        .toggleStyle(.switch)
+        .tint(Brand.action)
+        .disabled(!s.enabled)
+        .opacity(s.enabled ? 1 : 0.55)
     }
 
     private var pcCard: some View {
         Card {
-            HStack {
-                Label("PC sẵn sàng?", systemImage: "desktopcomputer").font(.headline)
-                Spacer()
-                Button { Task { await model.refreshAuto() } } label: { Image(systemName: "arrow.clockwise") }.buttonStyle(.borderless)
+            PanelHeader(icon: "checklist", title: "PC sẵn sàng?") {
+                Button { Task { await model.refreshAuto() } } label: { Image(systemName: "arrow.clockwise") }
+                    .buttonStyle(BubbleButtonStyle()).foregroundStyle(.secondary)
             }
             if case .on = model.state, let st = model.autoStatus {
                 row("Đã đăng nhập Windows", (st.user ?? "").isEmpty == false)
-                HStack { row("Chrome đang mở", st.chrome == true); Spacer(); if st.chrome != true { Button("Mở") { model.launchOnPC("chrome") } } }
-                HStack { row("Claude đang mở", st.claude == true); Spacer(); if st.claude != true { Button("Mở") { model.launchOnPC("claude") } } }
+                HStack { row("Chrome đang mở", st.chrome == true); Spacer(); if st.chrome != true { Button("Mở") { model.launchOnPC("chrome") }.glassButton() } }
+                HStack { row("Claude đang mở", st.claude == true); Spacer(); if st.claude != true { Button("Mở") { model.launchOnPC("claude") }.glassButton() } }
                 Toggle(isOn: Binding(get: { st.noPasswordOnWake == true }, set: { model.setNoPassword($0) })) {
                     HStack(spacing: 6) {
                         Text("Thức dậy vào thẳng Windows")
                         InfoTip("Không hỏi mật khẩu khi PC thức dậy từ Ngủ. Bật từ tắt hẳn: cần Autologon trên PC để Windows tự đăng nhập (bạn tự nhập mật khẩu Windows vào Autologon).")
                     }
                 }
+                .toggleStyle(.switch).tint(Brand.action)
             } else {
-                Text("Bật PC để xem PC đã sẵn sàng chưa.").font(.callout).foregroundStyle(.secondary)
+                Text("Bật PC để xem PC đã sẵn sàng săn chưa (Chrome, Claude, đăng nhập Windows).")
+                    .font(.callout).foregroundStyle(.secondary)
             }
         }
     }
 
     private func row(_ t: String, _ ok: Bool) -> some View {
         Label(t, systemImage: ok ? "checkmark.circle.fill" : "xmark.circle").foregroundStyle(ok ? Theme.on : .secondary)
-    }
-
-    private var taskCard: some View {
-        Card {
-            TipTitle(title: "Tác vụ Claude trên PC", systemImage: "sparkles", tip: "Người bấm lưu mã là Claude chạy trên PC (Chrome đã đăng nhập Shopee). Tạo một tác vụ theo lịch trong app Claude trên PC (tài khoản Claude của bạn) với nội dung có sẵn, chạy mỗi ngày lúc 8:50, 11:50, 14:50, 17:50, 18:50, 19:50, 20:50, 23:50 (trước các giờ Shopee hay tung mã; giờ nào không có khung săn thì tác vụ tự dừng ngay).", font: .headline)
-            Button { showTask = true } label: { Label("Xem và sao chép nội dung tác vụ", systemImage: "doc.on.doc") }
-                .glassButton()
-        }
     }
 }
 

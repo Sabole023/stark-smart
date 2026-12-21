@@ -103,6 +103,7 @@ func cmdRun() error {
 	}
 	logf("Stark Smart (chương trình PC) %s khởi động", appVersion)
 	cleanupOldExe()
+	go osName() // read the Windows version once, off the request path
 	stats.start()
 	sched.start()
 	auto.start()

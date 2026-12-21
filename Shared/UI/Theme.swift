@@ -16,6 +16,18 @@ enum Brand {
     static let lilac = Color(red: 0.855, green: 0.604, blue: 0.992)    // #DA9AFD
     static let mist = Color(red: 0.953, green: 0.945, blue: 1.0)       // #F3F1FF
     static let gradient = LinearGradient(colors: [blue, indigo, violet], startPoint: .topLeading, endPoint: .bottomTrailing)
+    /// The bright blue of selected tabs and switches in the mockup.
+    static let action = Color(red: 0.30, green: 0.49, blue: 1.0)      // #4D7DFF
+    static let pill = LinearGradient(colors: [Color(red: 0.30, green: 0.53, blue: 1.0), Color(red: 0.36, green: 0.36, blue: 0.96)],
+                                     startPoint: .leading, endPoint: .trailing)
+}
+
+/// Sáng / Tối / Theo hệ thống (footer switch + Cài đặt chung).
+enum Appearance: String, CaseIterable, Identifiable {
+    case system, light, dark
+    var id: String { rawValue }
+    var title: String { switch self { case .system: "Theo hệ thống"; case .light: "Sáng"; case .dark: "Tối" } }
+    var scheme: ColorScheme? { switch self { case .system: nil; case .light: .light; case .dark: .dark } }
 }
 
 enum Theme {
@@ -25,19 +37,137 @@ enum Theme {
     static let accent = Color("AccentColor")
 }
 
-/// Soft navy/lavender backdrop with two blurred light pools, like the waves in the logo.
+/// Window backdrop: deep navy (dark) or misty lavender (light) with two soft light pools, like the logo's waves.
 struct BrandBackground: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         let dark = scheme == .dark
         ZStack {
-            (dark ? Brand.night : Brand.mist)
-            Circle().fill(Brand.blue.opacity(dark ? 0.30 : 0.28)).frame(width: 420, height: 420)
-                .blur(radius: 100).offset(x: -170, y: -250)
-            Circle().fill(Brand.violet.opacity(dark ? 0.32 : 0.22)).frame(width: 380, height: 380)
-                .blur(radius: 100).offset(x: 180, y: 260)
+            LinearGradient(colors: dark ? [Color(red: 0.17, green: 0.18, blue: 0.37), Color(red: 0.11, green: 0.12, blue: 0.26)]
+                                        : [Color(red: 0.95, green: 0.95, blue: 1.0), Color(red: 0.87, green: 0.89, blue: 0.98)],
+                           startPoint: .top, endPoint: .bottom)
+            Circle().fill(Brand.blue.opacity(dark ? 0.20 : 0.30)).frame(width: 360, height: 360)
+                .blur(radius: 110).offset(x: -150, y: -260)
+            Circle().fill(Brand.violet.opacity(dark ? 0.22 : 0.22)).frame(width: 340, height: 340)
+                .blur(radius: 110).offset(x: 160, y: 300)
         }
         .ignoresSafeArea()
+    }
+}
+
+/// Frosted panel of the mockup: translucent navy on dark, milky white on light, hairline edge.
+private struct PanelBackground<S: Shape>: ViewModifier {
+    let shape: S
+    let inner: Bool
+    @Environment(\.colorScheme) private var scheme
+    func body(content: Content) -> some View {
+        let dark = scheme == .dark
+        content
+            .background {
+                ZStack {
+                    shape.fill(.ultraThinMaterial)
+                    shape.fill(dark ? Color(red: 0.24, green: 0.25, blue: 0.47).opacity(inner ? 0.55 : 0.62)
+                                    : Color.white.opacity(inner ? 0.62 : 0.72))
+                }
+                .shadow(color: (dark ? Color.black : Brand.indigo).opacity(inner ? 0 : (dark ? 0.18 : 0.08)), radius: 12, y: 6)
+            }
+            .overlay(shape.stroke(dark ? Color.white.opacity(0.08) : Color.white.opacity(0.9), lineWidth: 1))
+    }
+}
+
+/// Sun ⇄ moon switch from the mockup's footer.
+struct ThemeSwitch: View {
+    @Binding var appearance: Appearance
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        let dark = scheme == .dark
+        Button {
+            appearance = dark ? .light : .dark
+        } label: {
+            ZStack(alignment: dark ? .trailing : .leading) {
+                Capsule().fill(dark ? Color(red: 0.13, green: 0.14, blue: 0.30) : Color.white.opacity(0.9))
+                    .overlay(Capsule().stroke(dark ? Color.white.opacity(0.1) : Brand.indigo.opacity(0.12)))
+                HStack {
+                    Image(systemName: "sun.max.fill").foregroundStyle(.orange)
+                    Spacer()
+                    Image(systemName: "moon.fill").foregroundStyle(dark ? .white : Brand.indigo.opacity(0.6))
+                }
+                .font(.system(size: 13, weight: .semibold))
+                .padding(.horizontal, 10)
+                Circle()
+                    .fill(dark ? AnyShapeStyle(Brand.pill) : AnyShapeStyle(Color.white))
+                    .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
+                    .padding(3)
+                    .frame(width: 34)
+                    .overlay(Image(systemName: dark ? "moon.fill" : "sun.max.fill")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(dark ? .white : .orange))
+            }
+            .frame(width: 84, height: 34)
+            .animation(.spring(response: 0.35, dampingFraction: 0.7), value: dark)
+        }
+        .buttonStyle(BubbleButtonStyle())
+        .help(dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối")
+    }
+}
+
+/// UpBro | AutoBro tabs: a frosted track with a sliding blue pill.
+struct PillTabs: View {
+    @Binding var selection: Int
+    let items: [(title: String, icon: String)]
+    @Namespace private var ns
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(items.indices, id: \.self) { i in
+                let on = selection == i
+                Button {
+                    withAnimation(.spring(response: 0.38, dampingFraction: 0.75)) { selection = i }
+                } label: {
+                    Label(items[i].title, systemImage: items[i].icon)
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(on ? Color.white : Color.secondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background {
+                            if on {
+                                Capsule().fill(Brand.pill)
+                                    .shadow(color: Brand.action.opacity(0.45), radius: 10, y: 4)
+                                    .matchedGeometryEffect(id: "pill", in: ns)
+                            }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(BubbleButtonStyle())
+            }
+        }
+        .padding(4)
+        .glassSurface(Capsule())
+    }
+}
+
+/// Card title row: icon + title + optional trailing control.
+struct PanelHeader<Trailing: View>: View {
+    let icon: String
+    let title: String
+    var tip: String? = nil
+    @ViewBuilder var trailing: Trailing
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Brand.action)
+                .frame(width: 24)
+            Text(title).font(.headline)
+            if let tip { InfoTip(tip) }
+            Spacer(minLength: 0)
+            trailing
+        }
+    }
+}
+
+extension PanelHeader where Trailing == EmptyView {
+    init(icon: String, title: String, tip: String? = nil) {
+        self.init(icon: icon, title: title, tip: tip) { EmptyView() }
     }
 }
 
@@ -86,7 +216,7 @@ private struct PillLabel<L: View>: View {
             .font(.callout.weight(.medium))
             .foregroundStyle(prominent ? Color.white : Color.primary)
             .padding(.horizontal, 14).padding(.vertical, 8)
-            .background { if prominent { Capsule().fill(Brand.gradient) } }
+            .background { if prominent { Capsule().fill(Brand.pill) } }
             .glassSurface(Capsule(), interactive: true)
             .contentShape(Capsule())
     }
@@ -171,24 +301,21 @@ struct Card<Content: View>: View {
     @ViewBuilder var content: Content
     var body: some View {
         VStack(alignment: .leading, spacing: 12) { content }
-            .padding(18)
+            .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .glassSurface(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }
 
 extension View {
-    /// Liquid Glass on macOS 26 / iOS 26 (built with Xcode 26); frosted material with a hairline edge before that.
-    @ViewBuilder func glassSurface<S: Shape>(_ shape: S, interactive: Bool = false) -> some View {
-        #if compiler(>=6.2)
-        if #available(macOS 26.0, iOS 26.0, *) {
-            self.glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
-        } else {
-            self.background(.regularMaterial, in: shape).overlay(shape.stroke(.primary.opacity(0.07)))
-        }
-        #else
-        self.background(.regularMaterial, in: shape).overlay(shape.stroke(.primary.opacity(0.07)))
-        #endif
+    /// The mockup's frosted panel (kept under the old name so every screen uses it).
+    func glassSurface<S: Shape>(_ shape: S, interactive: Bool = false) -> some View {
+        modifier(PanelBackground(shape: shape, inner: false))
+    }
+
+    /// A panel inside a panel (slightly lighter, no shadow).
+    func innerPanel(_ radius: CGFloat = 18) -> some View {
+        modifier(PanelBackground(shape: RoundedRectangle(cornerRadius: radius, style: .continuous), inner: true))
     }
 
     /// Glass pill buttons with the water-bubble press.

@@ -8,6 +8,7 @@ struct StarkSmartApp: App {
     private var root: some View {
         HomeView()
             .environmentObject(model)
+            .preferredColorScheme(model.appearance.scheme)
             .onAppear {
                 model.start()
                 #if os(macOS)
@@ -24,17 +25,19 @@ struct StarkSmartApp: App {
         #if os(macOS)
         WindowGroup {
             root
-                .frame(minWidth: 400, idealWidth: 430, minHeight: 520, idealHeight: 560)
-                .navigationTitle("")
+                .frame(minWidth: 360, idealWidth: 380, minHeight: 640, idealHeight: 760)
+                .navigationTitle("Stark Smart")
+                .onAppear { DispatchQueue.main.async { model.applyPin() } }
         }
+        .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentMinSize)
-        .windowToolbarStyle(.unified(showsTitle: false))
-        .defaultSize(width: 430, height: 560)
+        .defaultSize(width: 380, height: 760)
         .onChange(of: phase) { p in
             if p == .active { model.start() }
         }
-        MenuBarExtra {
+        MenuBarExtra(isInserted: $model.showMenuBar) {
             MenuBarContent().environmentObject(model)
+                .preferredColorScheme(model.appearance.scheme)
         } label: {
             Image(systemName: menuIcon)
         }

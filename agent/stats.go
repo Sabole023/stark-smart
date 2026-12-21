@@ -220,6 +220,7 @@ func (ls *liveStats) tick() {
 type statusResp struct {
 	Name         string         `json:"name"`
 	Version      string         `json:"version"`
+	OS           string         `json:"os,omitempty"`
 	ServerTime   int64          `json:"serverTime"`
 	BootTime     int64          `json:"bootTime"`
 	SessionStart int64          `json:"sessionStart"`
@@ -249,6 +250,7 @@ func (ls *liveStats) status(name string) statusResp {
 	r := statusResp{
 		Name:       name,
 		Version:    appVersion,
+		OS:         osName(),
 		ServerTime: now.Unix(),
 		BootTime:   now.Add(-up).Unix(),
 		UptimeSec:  int64(up.Seconds()),
