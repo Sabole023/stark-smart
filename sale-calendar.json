@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T13:59:00+07:00",
+ "updatedAt": "2026-12-21T17:32:00+07:00",
  "from": "2026-12-01",
  "to": "2027-01-31",
  "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026; lịch sale tuần 21/12/2026: Nô Tì, trang ShopeeVIP, Shopee Blog (Lịch sale Tết 2027, 19/12/2026)",
@@ -309,9 +309,7 @@
    "kind": "normal",
    "label": "Siêu Rẻ",
    "hours": [
-    0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -340,6 +338,12 @@
      "title": "VIP: Mua 3 giảm 35%",
      "desc": "Mã ShopeeVIP giảm 35% tối đa 150K, hiệu lực 12h–15h; thêm lượt 12:00, 12:30, 13:00, 13:30, 14:00, 14:30, 14:45 (theo Nô Tì)"
     }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    12,
+    13,
+    14
    ]
   },
   {
@@ -365,8 +369,7 @@
    "label": "Cuối Tháng",
    "hours": [
     0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -407,9 +410,7 @@
    "kind": "normal",
    "label": "Siêu Rẻ",
    "hours": [
-    0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -438,6 +439,12 @@
      "title": "VIP: Mua 3 giảm 35%",
      "desc": "Mã ShopeeVIP giảm 35% tối đa 150K, hiệu lực 12h–15h; thêm lượt 12:00, 12:30, 13:00, 13:30, 14:00, 14:30, 14:45 (theo Nô Tì)"
     }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    12,
+    13,
+    14
    ]
   },
   {
@@ -446,8 +453,7 @@
    "label": "1.1 Năm Mới",
    "hours": [
     0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -475,9 +481,7 @@
    "kind": "normal",
    "label": "Siêu Rẻ",
    "hours": [
-    0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -506,6 +510,12 @@
      "title": "VIP: Mua 3 giảm 35%",
      "desc": "Mã ShopeeVIP giảm 35% tối đa 150K, hiệu lực 12h–15h; 7 khung giờ thêm lượt từ 12:00 (theo Nô Tì)"
     }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    12,
+    13,
+    14
    ]
   },
   {
@@ -529,9 +539,7 @@
    "kind": "normal",
    "label": "Siêu Rẻ",
    "hours": [
-    0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -560,6 +568,12 @@
      "title": "VIP: Mua 3 giảm 35%",
      "desc": "Mã ShopeeVIP giảm 35% tối đa 150K, hiệu lực 12h–15h; 7 khung giờ thêm lượt từ 12:00 (theo Nô Tì)"
     }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    12,
+    13,
+    14
    ]
   },
   {
@@ -568,8 +582,7 @@
    "label": "Giữa Tháng",
    "hours": [
     0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -588,8 +601,7 @@
    "label": "Thành Viên",
    "hours": [
     0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -634,6 +646,13 @@
      "title": "Deal SVIP đồng giá",
      "desc": "29k lúc 0h, 99k lúc 12h, 119k và 299k lúc 15h, 399k lúc 19h (theo Nô Tì)"
     }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    0,
+    12,
+    13,
+    14
    ]
   },
   {
@@ -642,8 +661,7 @@
    "label": "Cuối Tháng",
    "hours": [
     0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -667,9 +685,7 @@
    "kind": "normal",
    "label": "Siêu Rẻ",
    "hours": [
-    0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -698,6 +714,12 @@
      "title": "VIP: Mua 3 giảm 35%",
      "desc": "Mã ShopeeVIP giảm 35% tối đa 150K, hiệu lực 12h–15h; 7 khung giờ thêm lượt từ 12:00 (theo Nô Tì)"
     }
+   ],
+   "vipBig": true,
+   "vipHours": [
+    12,
+    13,
+    14
    ]
   },
   {
@@ -722,8 +744,7 @@
    "label": "Khai Xuân",
    "hours": [
     0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
@@ -738,8 +759,7 @@
    "label": "25.2 Tết Sale",
    "hours": [
     0,
-    12,
-    21
+    12
    ],
    "deals": [
     {
