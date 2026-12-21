@@ -7,6 +7,7 @@ struct SettingsView: View {
     @State private var routerMsg: String?
     @State private var routerTesting = false
     @State private var showTransfer = false
+    @State private var confirmUnpair = false
 
     var body: some View {
         NavigationStack {
@@ -71,7 +72,13 @@ struct SettingsView: View {
                 }
                 #endif
                 Section {
-                    Button("Huỷ ghép nối", role: .destructive) { model.unpair(); dismiss() }
+                    Button("Huỷ ghép nối", role: .destructive) { confirmUnpair = true }
+                        .confirmationDialog("Huỷ ghép nối với PC?", isPresented: $confirmUnpair, titleVisibility: .visible) {
+                            Button("Huỷ ghép nối", role: .destructive) { model.unpair(); dismiss() }
+                            Button("Giữ nguyên", role: .cancel) {}
+                        } message: {
+                            Text("Muốn ghép nối lại phải ở cùng mạng Wi-Fi với PC (ở nhà) và chạy MA GHEP NOI.bat trên PC. Ở ngoài không ghép lại được.")
+                        }
                 } footer: {
                     Text("Stark Smart \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") · cảnh báo tức thì: dùng app ntfy")
                 }
