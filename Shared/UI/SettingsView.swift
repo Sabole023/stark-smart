@@ -28,7 +28,7 @@ struct GeneralSettingsView: View {
                 Section {
                     LabeledContent("Tên", value: c.pcName)
                     TextField("Địa chỉ PC", text: $c.host).autocorrectionDisabled()
-                    TextField("Port", value: $c.port, format: .number)
+                    TextField("Port", value: $c.port, format: .number.grouping(.never))
                     TextField("MAC (AA:BB:CC:DD:EE:FF)", text: $c.mac).autocorrectionDisabled()
                 } header: {
                     TipTitle(title: "PC", tip: "Địa chỉ PC là IP trong nhà của PC (vd 192.168.1.20), port 8765. MAC tự điền khi ghép nối. Muốn nhận cảnh báo tức thì trên điện thoại: dùng app ntfy.")
@@ -40,10 +40,10 @@ struct GeneralSettingsView: View {
                 }
                 Section {
                     TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
-                    TextField("Port UDP bật máy", value: $c.wakePort, format: .number)
+                    TextField("Port UDP bật máy", value: $c.wakePort, format: .number.grouping(.never))
                     Toggle("Điều khiển qua internet", isOn: $c.remoteControl)
                     if c.remoteControl {
-                        TextField("Port TCP của PC", value: $c.remotePort, format: .number)
+                        TextField("Port TCP của PC", value: $c.remotePort, format: .number.grouping(.never))
                     }
                     Button(remoteTesting ? "Đang thử…" : "Thử kết nối từ ngoài") {
                         remoteTesting = true; remoteMsg = nil
@@ -56,7 +56,7 @@ struct GeneralSettingsView: View {
                 }
                 Section {
                     TextField("Địa chỉ router (để trống = \(c.routerHost.isEmpty ? "192.168.50.1" : c.routerHost))", text: $c.sshHost).autocorrectionDisabled()
-                    TextField("Port SSH", value: $c.sshPort, format: .number)
+                    TextField("Port SSH", value: $c.sshPort, format: .number.grouping(.never))
                     TextField("Tên đăng nhập router", text: $c.sshUser).autocorrectionDisabled()
                         #if os(iOS)
                         .textInputAutocapitalization(.never)
