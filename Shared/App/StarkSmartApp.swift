@@ -35,7 +35,7 @@ struct StarkSmartApp: App {
         .onChange(of: phase) { p in
             if p == .active { model.start() }
         }
-        MenuBarExtra(isInserted: $model.showMenuBar) {
+        MenuBarExtra(isInserted: menuBarShown) {
             MenuBarContent().environmentObject(model)
                 .preferredColorScheme(model.appearance.scheme)
         } label: {
@@ -51,6 +51,12 @@ struct StarkSmartApp: App {
     }
 
     #if os(macOS)
+    /// macOS writes this binding back on every scene update (same value). Writing a @Published property
+    /// re-renders the scenes, which writes it again → endless loop (100% CPU on macOS 26). Only pass real changes.
+    private var menuBarShown: Binding<Bool> {
+        Binding(get: { model.showMenuBar }, set: { v in if v != model.showMenuBar { model.showMenuBar = v } })
+    }
+
     private var menuIcon: String {
         switch model.state {
         case .on: return "desktopcomputer"

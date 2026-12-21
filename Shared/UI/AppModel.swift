@@ -32,7 +32,7 @@ final class AppModel: ObservableObject {
     }
     /// Keep the main window above other windows (pin button).
     @Published var pinned: Bool = UserDefaults.standard.bool(forKey: "ui.pinned") {
-        didSet { UserDefaults.standard.set(pinned, forKey: "ui.pinned"); applyPin() }
+        didSet { if pinned != oldValue { UserDefaults.standard.set(pinned, forKey: "ui.pinned"); applyPin() } }
     }
     // PC program updates
     @Published var agentLatest: String?
@@ -239,7 +239,7 @@ final class AppModel: ObservableObject {
     func refresh() { start() }
 
     private func check() async {
-        guard config.paired else { state = .notPaired; return }
+        guard config.paired else { if state != .notPaired { state = .notPaired }; return }
         if case .starting(let since) = state, Date().timeIntervalSince(since) > 120 { state = .off }
         let before = state
         isChecking = true
