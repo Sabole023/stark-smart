@@ -1,5 +1,9 @@
 import Foundation
+import Network
 import Starkwg
+#if canImport(Darwin)
+import Darwin
+#endif
 
 /// Router SSH and agent HTTPS, straight or through the WireGuard tunnel that runs inside the app.
 enum Net {
@@ -25,6 +29,57 @@ enum Net {
         static func worked(tunnel: Bool) {
             Shared.defaults.set(tunnel ? Date().addingTimeInterval(15 * 60) : Date.distantPast, forKey: key)
             Shared.defaults.set(tunnel ? Date.distantPast : Date().addingTimeInterval(10 * 60), forKey: homeKey)
+        }
+        /// The Mac changed network (Wi-Fi ⇄ 4G hotspot, another Wi-Fi…): forget which way worked.
+        static func reset() {
+            for k in [key, homeKey, remoteKey] { Shared.defaults.set(Date.distantPast, forKey: k) }
+        }
+    }
+
+    /// True when one of this Mac's IPv4 addresses is in the same /24 as `host` (e.g. 192.168.1.x).
+    /// On a 4G hotspot (172.20.10.x) or a company network with another range, we're clearly not at home.
+    static func onSameSubnet(as host: String) -> Bool {
+        let parts = host.split(separator: ".")
+        guard parts.count == 4, parts.allSatisfy({ Int($0) != nil }) else { return true } // a name: can't tell, assume yes
+        let prefix = parts.prefix(3).joined(separator: ".") + "."
+        var ifaddr: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&ifaddr) == 0, let first = ifaddr else { return true }
+        defer { freeifaddrs(ifaddr) }
+        var p: UnsafeMutablePointer<ifaddrs>? = first
+        while let cur = p {
+            if let sa = cur.pointee.ifa_addr, sa.pointee.sa_family == UInt8(AF_INET) {
+                var buf = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+                if getnameinfo(sa, socklen_t(sa.pointee.sa_len), &buf, socklen_t(buf.count), nil, 0, NI_NUMERICHOST) == 0 {
+                    let ip = String(cString: buf)
+                    if ip.hasPrefix(prefix) { return true }
+                }
+            }
+            p = cur.pointee.ifa_next
+        }
+        return false
+    }
+
+    /// Watches the Mac's network; calls back (on the main queue) when it changes.
+    @MainActor final class PathWatch {
+        static let shared = PathWatch()
+        private let monitor = NWPathMonitor()
+        private var last: String?
+        var onChange: (@MainActor () -> Void)?
+
+        func start() {
+            monitor.pathUpdateHandler = { [weak self] path in
+                // Interfaces + status identify "which network" well enough (Wi-Fi vs hotspot vs Ethernet).
+                let sig = "\(path.status)|" + path.availableInterfaces.map { "\($0.name)" }.joined(separator: ",")
+                Task { @MainActor in
+                    guard let self else { return }
+                    if let last = self.last, last != sig {
+                        Route.reset()
+                        self.onChange?()
+                    }
+                    self.last = sig
+                }
+            }
+            monitor.start(queue: DispatchQueue(label: "starksmart.path"))
         }
     }
 

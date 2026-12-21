@@ -185,6 +185,7 @@ struct UpBroScreen: View {
                     HStack(spacing: 7) {
                         StatusDot(color: stateColor, pulsing: isOn || isStarting)
                         stateText.font(.callout.weight(.semibold)).foregroundStyle(stateColor)
+                            .transaction { $0.animation = nil }
                     }
                     Label { uptimeText } icon: { Image(systemName: "clock") }
                     Label(connectionText, systemImage: "wifi")
@@ -302,6 +303,7 @@ private struct ControlButton: View {
                 }
                 .frame(height: 60)
                 Text(title)
+                    .transaction { $0.animation = nil }
                     .font(.caption.weight(.medium))
                     .foregroundStyle(enabled ? .primary : .secondary)
                     .multilineTextAlignment(.center)

@@ -78,7 +78,8 @@ final class AgentClient: NSObject, URLSessionDelegate {
             } catch {
                 if firstError == nil { firstError = error }
                 // The network answered "nobody there" (at home, or through the router/tunnel) → the PC is off.
-                if Net.isOffline(error) && (way != .direct || Net.Route.atHome) { throw error }
+                // "At home" only counts while this Mac is still on the PC's subnet (not just switched to 4G).
+                if Net.isOffline(error) && (way != .direct || (Net.Route.atHome && Net.onSameSubnet(as: cfg.host))) { throw error }
             }
         }
         throw firstError ?? AgentError(code: 0, message: "Không kết nối được PC")

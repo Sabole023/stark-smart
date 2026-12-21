@@ -57,6 +57,11 @@ final class AppModel: ObservableObject {
     private var fastUntil = Date.distantPast
 
     init() {
+        Net.PathWatch.shared.onChange = { [weak self] in
+            // Wi-Fi ⇄ 4G etc.: re-check right away through whichever way works now.
+            self?.refreshNow()
+        }
+        Net.PathWatch.shared.start()
         state = config.paired ? .checking : .notPaired
         applyTheme()
         startWakeWatch()
