@@ -10,6 +10,7 @@ struct StarkSmartApp: App {
             .environmentObject(model)
             .preferredColorScheme(model.appearance.scheme)
             .onAppear {
+                Notifier.setup()
                 model.start()
                 #if os(macOS)
                 Updater.shared.start()

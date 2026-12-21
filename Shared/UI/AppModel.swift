@@ -409,6 +409,7 @@ final class AppModel: ObservableObject {
             try await AgentClient(config).updateAgent(exe, sha256: sum)
             agentUpdateMsg = "Đã cập nhật chương trình trên PC lên \(info.version) ✓ (PC tự khởi động lại chương trình)"
             show("Đã cập nhật chương trình trên PC lên \(info.version)")
+            Notifier.post(.update, title: "Đã cập nhật chương trình trên PC", body: "\(config.pcName) đang chạy Stark Smart cho PC bản \(info.version).")
             autoSynced = false // the restarted program gets the plan again
         } catch {
             agentUpdateMsg = "Chưa cập nhật được PC: \(error.localizedDescription)"

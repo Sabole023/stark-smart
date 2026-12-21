@@ -19,7 +19,7 @@ enum Notifier {
             switch self {
             case .power: "Báo khi PC vừa bật lên hoặc vừa tắt / ngủ"
             case .hunt: "Báo số mã AutoBro vừa lưu được"
-            case .update: "Báo khi có phiên bản Stark Smart mới"
+            case .update: "Báo khi có bản Stark Smart mới và khi đã cập nhật xong (app + PC)"
             }
         }
         var icon: String {
@@ -28,6 +28,23 @@ enum Notifier {
             case .hunt: "tag.fill"
             case .update: "arrow.down.circle.fill"
             }
+        }
+    }
+
+    /// Show notifications even while Stark Smart is the frontmost app (macOS/iOS hide them by default).
+    static func setup() {
+        UNUserNotificationCenter.current().delegate = Foreground.shared
+        Task { // ask once, so update / PC notices can show up without visiting Cài đặt first
+            let st = await UNUserNotificationCenter.current().notificationSettings()
+            if st.authorizationStatus == .notDetermined { _ = await requestPermission() }
+        }
+    }
+
+    private final class Foreground: NSObject, UNUserNotificationCenterDelegate {
+        static let shared = Foreground()
+        func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+            completionHandler([.banner, .list, .sound])
         }
     }
 

@@ -10,7 +10,9 @@ final class Updater: ObservableObject {
     @Published var latest: String?
     @Published var status: String?
     @Published var busy = false
+    @Published var notes: String?          // first line of the release notes ("có gì mới")
     private var loop: Task<Void, Never>?
+    private var wakeObs: NSObjectProtocol?
 
     let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
 
@@ -19,17 +21,37 @@ final class Updater: ObservableObject {
         set { UserDefaults.standard.set(newValue, forKey: "update.auto"); objectWillChange.send() }
     }
 
-    /// Check shortly after launch, then every 6 hours.
+    /// Check shortly after launch, then every 3 hours and each time the Mac wakes up.
     func start() {
         guard loop == nil else { return }
+        announceInstalled()
         loop = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 20 * 1_000_000_000)
             while !Task.isCancelled {
                 guard let self else { return }
                 await self.check(install: self.auto)
-                try? await Task.sleep(nanoseconds: 6 * 3600 * 1_000_000_000)
+                try? await Task.sleep(nanoseconds: 3 * 3600 * 1_000_000_000)
             }
         }
+        wakeObs = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 15 * 1_000_000_000) // let the network come back
+                guard let self else { return }
+                await self.check(install: self.auto)
+            }
+        }
+    }
+
+    /// After an update (automatic or by hand) the new version says hello once, with what's new.
+    private func announceInstalled() {
+        let d = UserDefaults.standard
+        let last = d.string(forKey: "update.lastRun")
+        d.set(current, forKey: "update.lastRun")
+        // No record yet: first launch ever, or the first launch after updating from a version that didn't keep one.
+        guard last.map({ Self.newer(current, than: $0) }) ?? Store.config.paired else { return }
+        let what = d.string(forKey: "update.notes.\(current)")
+        Notifier.post(.update, title: "Đã cập nhật Stark Smart lên \(current) ✨",
+                      body: what.map { "Có gì mới: \($0)" } ?? "Bạn đang dùng bản mới nhất.")
     }
 
     static func newer(_ a: String, than b: String) -> Bool {
@@ -51,17 +73,24 @@ final class Updater: ObservableObject {
             req.setValue("StarkSmart", forHTTPHeaderField: "User-Agent")
             let (data, _) = try await URLSession.shared.data(for: req)
             struct Asset: Decodable { let name: String; let browser_download_url: String }
-            struct Rel: Decodable { let tag_name: String; let assets: [Asset] }
+            struct Rel: Decodable { let tag_name: String; let assets: [Asset]; let body: String? }
             let rel = try JSONDecoder().decode(Rel.self, from: data)
             let v = rel.tag_name.trimmingCharacters(in: CharacterSet(charactersIn: "v"))
             guard Self.newer(v, than: current),
                   let a = rel.assets.first(where: { $0.name == "StarkSmart-Mac.zip" }), let url = URL(string: a.browser_download_url) else {
                 latest = nil
+                notes = nil
                 status = "Đang dùng bản mới nhất (\(current))"
                 return
             }
-            if latest != v && !install {
-                Notifier.post(.update, title: "Có Stark Smart \(v)", body: "Mở Cài đặt → Phiên bản ứng dụng để cập nhật.")
+            let what = Self.headline(rel.body)
+            notes = what
+            if let what { UserDefaults.standard.set(what, forKey: "update.notes.\(v)") }
+            // Tell once per version (auto-install tells after the restart instead).
+            if !install && UserDefaults.standard.string(forKey: "update.notified") != v {
+                UserDefaults.standard.set(v, forKey: "update.notified")
+                Notifier.post(.update, title: "Có Stark Smart \(v) 🎉",
+                              body: (what.map { "Có gì mới: \($0)\n" } ?? "") + "Mở app → bấm \"Cập nhật\" ở đầu màn hình.")
             }
             latest = v
             status = "Có bản mới \(v)"
@@ -70,6 +99,17 @@ final class Updater: ObservableObject {
             status = "Không kiểm tra được cập nhật: \(error.localizedDescription)"
         }
     }
+
+    /// First line of the release notes (the commit message), without the "Mac:" prefix.
+    static func headline(_ body: String?) -> String? {
+        guard var line = body?.split(separator: "\n").map({ $0.trimmingCharacters(in: .whitespaces) }).first(where: { !$0.isEmpty }) else { return nil }
+        for p in ["Mac + PC:", "Mac:", "PC:"] where line.hasPrefix(p) { line = String(line.dropFirst(p.count)).trimmingCharacters(in: .whitespaces) }
+        if let cut = line.range(of: " (") { line = String(line[..<cut.lowerBound]) } // drop technical notes in brackets
+        guard !line.isEmpty else { return nil }
+        return line.prefix(1).uppercased() + line.dropFirst()
+    }
+
+    func installNow() { Task { await check(install: true) } }
 
     private func install(_ url: URL, version: String) async throws {
         let app = Bundle.main.bundleURL
@@ -112,6 +152,30 @@ final class Updater: ObservableObject {
         try p.run()
         p.waitUntilExit()
         if p.terminationStatus != 0 { throw AgentError(code: 0, message: "Giải nén bản cập nhật bị lỗi") }
+    }
+}
+
+/// "Có bản mới" banner at the top of the main window.
+struct UpdateBanner: View {
+    @ObservedObject var up = Updater.shared
+    var body: some View {
+        if let v = up.latest {
+            HStack(spacing: 10) {
+                Image(systemName: "sparkles").font(.title3).foregroundStyle(Brand.action)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Có Stark Smart \(v)").font(.callout.weight(.semibold))
+                    Text(up.busy ? (up.status ?? "Đang cập nhật…") : (up.notes ?? "Bản mới đã sẵn sàng"))
+                        .font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                }
+                Spacer(minLength: 4)
+                Button(up.busy ? "Đang cài…" : "Cập nhật") { up.installNow() }
+                    .glassButton(prominent: true)
+                    .disabled(up.busy)
+            }
+            .padding(12)
+            .glassSurface(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .transition(.move(edge: .top).combined(with: .opacity))
+        }
     }
 }
 

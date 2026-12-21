@@ -22,6 +22,9 @@ struct HomeView: View {
                         .transition(.move(edge: .trailing).combined(with: .opacity))
                 } else {
                     VStack(spacing: 12) {
+                        #if os(macOS)
+                        UpdateBanner().padding(.horizontal, 18)
+                        #endif
                         if model.config.paired {
                             PillTabs(selection: $tab, items: [("UpBro", "desktopcomputer"), ("AutoBro", "calendar")])
                                 .padding(.horizontal, 18)
