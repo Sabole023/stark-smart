@@ -1,0 +1,394 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-21 06:35:22.825 A  Stark Smart[1056:1913] (libsystem_info.dylib) Retrieve User by ID
+2026-12-21 06:35:22.829 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0x1058e9eb0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-21 06:35:22.829 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0x1058ea130] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.agent
+2026-12-21 06:35:22.831 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0x1058eee00] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.launchservicesd
+2026-12-21 06:35:22.832 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050000] activating connection: mach=true listener=false peer=false name=com.apple.pasteboard.1
+2026-12-21 06:35:22.832 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050140] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@Uv3
+2026-12-21 06:35:22.835 Df Stark Smart[1056:1913] [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) No windows open yet
+2026-12-21 06:35:22.835 A  Stark Smart[1056:1913] (TCC) TCCAccessRequest() IPC
+2026-12-21 06:35:22.835 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] activating connection: mach=true listener=false peer=false name=com.apple.tccd.system
+2026-12-21 06:35:22.840 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] invalidated after the last release of the connection object
+2026-12-21 06:35:22.841 Df Stark Smart[1056:1913] [com.apple.SkyLight:default] server port 0x00004003, session port 0x00004003
+2026-12-21 06:35:22.847 Df Stark Smart[1056:1913] [com.apple.SkyLight:default] New connection 0x33f03 main
+2026-12-21 06:35:22.849 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] CHECKIN: pid=1056
+2026-12-21 06:35:22.853 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] CHECKEDIN: pid=1056 asn=0x0-0x23023 foreground=1
+2026-12-21 06:35:22.853 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-21 06:35:22.853 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] Connection returned listener port: 0x5103
+2026-12-21 06:35:22.855 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] FRONTLOGGING: version 1
+2026-12-21 06:35:22.855 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] Registered, pid=1056 ASN=0x0,0x23023
+2026-12-21 06:35:22.855 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b0503c0] activating connection: mach=true listener=false peer=false name=com.apple.analyticsd
+2026-12-21 06:35:22.856 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] Connection returned listener port: 0x5103
+2026-12-21 06:35:22.857 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] BringForward: pid=1056 asn=0x0-0x23023 bringForward=1 foreground=1 uiElement=0 launchedByLS=1 modifiersCount=1 allDisabled=1
+2026-12-21 06:35:22.857 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] BringFrontModifier: pid=1056 asn=0x0-0x23023 Modifier 0 hideAfter=0 hideOthers=0 dontMakeFrontmost=0 mouseDown=0/0 seed=0/0
+2026-12-21 06:35:22.857 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] BringForward: pid=1056 asn=0x0-0x23023
+2026-12-21 06:35:22.857 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] SetFrontProcess: asn=0x0-0x23023 options=0
+2026-12-21 06:35:22.858 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4acdc000] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0xb4b050280.peer[127].0xb4acdc000
+2026-12-21 06:35:22.865 Df Stark Smart[1056:1913] [com.apple.AppKit:Appearance] Current system appearance, (HLTB: 1), (SLS: 0)
+2026-12-21 06:35:22.873 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-21 06:35:22.874 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) Could not get size of EAN data (IOConnectCallScalarMethod kAppleNVMeEANGetSize returned 0xE00002E2)
+2026-12-21 06:35:22.874 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) Failed to copy 'aptk' from EAN
+2026-12-21 06:35:22.874 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) Failed to copy APTicket properties. Falling back to default policy.
+2026-12-21 06:35:22.874 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) Creating default MGSysConfigPolicy
+2026-12-21 06:35:22.874 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) CFDictionaryRef copySyscfgDictionary(void) enumeration of <private> failed.
+2026-12-21 06:35:22.874 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) Failed to find key <private>
+2026-12-21 06:35:22.876 Df Stark Smart[1056:1913] [com.apple.AppKit:Appearance] Current system appearance, (HLTB: 1), (SLS: 0)
+2026-12-21 06:35:22.877 Df Stark Smart[1056:1913] [com.apple.AppKit:Appearance] Post-registration system appearance: (HLTB: 1)
+2026-12-21 06:35:22.879 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050500] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-21 06:35:22.886 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] FBSWorkspace: endpoint monitoring is disabled.
+2026-12-21 06:35:22.886 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] FBSWorkspace: default shell endpoint is disabled.
+2026-12-21 06:35:22.886 Df Stark Smart[1056:1913] [com.apple.runningboard:connection] Initializing connection
+2026-12-21 06:35:22.886 Df Stark Smart[1056:1913] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-21 06:35:22.886 Df Stark Smart[1056:191f] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-21 06:35:22.886 Df Stark Smart[1056:191f] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-21 06:35:22.886 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b050640] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-21 06:35:22.887 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] Connection returned listener port: 0x5103
+2026-12-21 06:35:22.888 A  Stark Smart[1056:1932] (RunningBoardServices) didChangeInheritances
+2026-12-21 06:35:22.889 Df Stark Smart[1056:191f] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-21 06:35:22.889 Df Stark Smart[1056:191f] [com.apple.runningboard:connection] Identity resolved as app<application.vn.stark.smart.mac.3094008.3094013(501)>
+2026-12-21 06:35:22.891 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] Connection returned listener port: 0x5103
+2026-12-21 06:35:22.912 A  Stark Smart[1056:1931] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:22.913 Df Stark Smart[1056:1913] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-21 06:35:22.913 Df Stark Smart[1056:1913] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-21 06:35:22.913 Df Stark Smart[1056:1913] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-21 06:35:22.913 Df Stark Smart[1056:1913] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-21 06:35:23.008 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-21 06:35:23.011 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) couldn't load support library
+2026-12-21 06:35:23.011 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) called dummy function!
+2026-12-21 06:35:23.011 Df Stark Smart[1056:1913] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.gms.availability.notification
+2026-12-21 06:35:23.011 Df Stark Smart[1056:1913] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.os-eligibility-domain.change.greymatter
+2026-12-21 06:35:23.011 Df Stark Smart[1056:1913] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.language.changed
+2026-12-21 06:35:23.011 Df Stark Smart[1056:1913] [com.apple.WritingTools:Default] isAvailable value changed: isMDMAllowed = true, gmAvailable (current) = false
+2026-12-21 06:35:23.013 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:23.020 Df Stark Smart[1056:1913] [com.apple.AppKit:Appearance] NSApp cache appearance:
+-NSRequiresAquaSystemAppearance: 0
+-appearance: (null)
+-effectiveAppearance: <NSCompositeAppearance: 0xb4b044820
+ (
+    "<NSAquaAppearance: 0xb4b044780>",
+    "<NSSystemAppearance: 0xb4b044640>"
+)>
+2026-12-21 06:35:23.024 A  Stark Smart[1056:1932] (AppIntents) appintents:register process
+2026-12-21 06:35:23.024 Df Stark Smart[1056:1932] [com.apple.appintents:Connection] Created a new Process Instance Registry XPC connection (inactive)
+2026-12-21 06:35:23.024 Df Stark Smart[1056:1932] [com.apple.xpc:connection] [0xb4b050b40] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-21 06:35:23.025 Df Stark Smart[1056:1932] [com.apple.appintents:Connection] Activated connection to linkd (ApplicationService)
+2026-12-21 06:35:23.025 Df Stark Smart[1056:1932] [com.apple.xpc:connection] [0xb4b050c80] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-21 06:35:23.026 Df Stark Smart[1056:1932] [com.apple.xpc:connection] [0xb4b050c80] Connection returned listener port: 0x8603
+2026-12-21 06:35:23.032 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:23.032 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:23.041 A  Stark Smart[1056:1920] (libsystem_info.dylib) Membership API: translate identifier
+2026-12-21 06:35:23.051 Df Stark Smart[1056:1931] [com.apple.xpc:connection] [0xb4b051040] activating connection: mach=true listener=false peer=false name=com.apple.dock.fullscreen
+2026-12-21 06:35:23.059 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b051180] activating connection: mach=true listener=false peer=false name=com.apple.fonts
+2026-12-21 06:35:23.076 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b0512c0] activating connection: mach=true listener=false peer=false name=com.apple.appkit.restoration_storage
+2026-12-21 06:35:23.076 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b051400] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.appleevents
+2026-12-21 06:35:23.077 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b050280] Connection returned listener port: 0x5103
+2026-12-21 06:35:23.077 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] SignalReady: pid=1056 asn=0x0-0x23023
+2026-12-21 06:35:23.078 Df Stark Smart[1056:1913] [com.apple.processmanager:front-35286506] SIGNAL: pid=1056 asn=0x0x-0x23023
+2026-12-21 06:35:23.079 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-21 06:35:23.087 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b051680] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
+2026-12-21 06:35:23.097 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b051540] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:23.097 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b0517c0] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-21 06:35:23.097 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b0517c0] Connection returned listener port: 0xf103
+2026-12-21 06:35:23.098 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b051680] invalidated after the last release of the connection object
+2026-12-21 06:35:23.101 Df Stark Smart[1056:1920] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-21 06:35:23.101 Df Stark Smart[1056:1920] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-21 06:35:23.103 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> resuming, timeouts(20.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-21 06:35:23.103 A  Stark Smart[1056:1920] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:23.105 Df Stark Smart[1056:1920] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient init]  on <private>
+2026-12-21 06:35:23.105 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b051680] activating connection: mach=true listener=false peer=false name=com.apple.AppSSO.service-xpc
+2026-12-21 06:35:23.105 Df Stark Smart[1056:1920] [com.apple.AppSSO:SOServiceConnection] <SOServiceConnection: 0xb4b3c6680>: new XPC connection
+2026-12-21 06:35:23.110 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Initializing NSHTTPCookieStorage singleton
+2026-12-21 06:35:23.110 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Initializing CFHTTPCookieStorage singleton
+2026-12-21 06:35:23.110 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Creating default cookie storage with process/bundle identifier
+2026-12-21 06:35:23.111 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] OOM symptoms: checking process 0
+2026-12-21 06:35:23.111 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Initializing AlternativeServices Storage singleton
+2026-12-21 06:35:23.112 Df Stark Smart[1056:1933] [com.apple.xpc:connection] [0xb4b051a40] activating connection: mach=true listener=false peer=false name=com.apple.metadata.mds
+2026-12-21 06:35:23.124 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Connection 0: creating secure tcp or quic connection
+2026-12-21 06:35:23.127 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Connection 1: enabling TLS
+2026-12-21 06:35:23.127 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Connection 1: starting, TC(0x0)
+2026-12-21 06:35:23.127 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1 30644DC1-5318-4B42-AAFC-322339EB1857 Hostname#bb87287e:443 quic-connection, url hash: 01f114ad, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{BB3B2F8C-4E79-40F1-8B77-55585C21D9D8}{(null)}{Y}{2}{0x0} (private), proc: 3ABCACAF-E180-3622-9C15-81C63D9C8A38, delegated upid: 0] start
+2026-12-21 06:35:23.127 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1 Hostname#bb87287e:443 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1 Hostname#bb87287e:443 waiting parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied @0.000s, uuid: D3BEA2C1-846F-4DF5-AD42-192898097BBC
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1 Hostname#bb87287e:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:start_connect @0.000s
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state preparing
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1 Hostname#bb87287e:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:start_child @0.000s
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1.1 Hostname#bb87287e:443 initial path ((null))] event: path:start @0.000s
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1.1 Hostname#bb87287e:443 waiting path (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied @0.000s, uuid: D3BEA2C1-846F-4DF5-AD42-192898097BBC
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1.1 Hostname#bb87287e:443 in_progress transform (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: transform:start @0.000s
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1.1.1 Hostname#bb87287e:443 initial path ((null))] event: path:start @0.000s
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1.1.1 Hostname#bb87287e:443 waiting path (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied @0.000s, uuid: AA3FD534-53C5-436C-B224-8476944F3FF6
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1.1.1 Hostname#bb87287e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: resolver:start_dns @0.000s
+2026-12-21 06:35:23.128 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b051f40] activating connection: mach=true listener=false peer=false name=com.apple.dnssd.service
+2026-12-21 06:35:23.128 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> setting up Connection 1
+2026-12-21 06:35:23.129 Df Stark Smart[1056:191f] [com.apple.network:connection] nw_endpoint_resolver_update [C1.1.1 Hostname#bb87287e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] Adding endpoint handler for IPv4#88a05cf5:443
+2026-12-21 06:35:23.129 Df Stark Smart[1056:191f] [com.apple.network:connection] [C1.1.1 Hostname#bb87287e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: resolver:receive_dns @0.001s
+2026-12-21 06:35:23.129 Df Stark Smart[1056:191f] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 initial path ((null))] event: path:start @0.001s
+2026-12-21 06:35:23.129 Df Stark Smart[1056:191f] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 waiting path (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied @0.002s, uuid: A6278516-5784-4C1A-8802-2C6030A686B7
+2026-12-21 06:35:23.129 Df Stark Smart[1056:191f] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 in_progress channel-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:start_nexus @0.002s
+2026-12-21 06:35:23.129 Df Stark Smart[1056:191f] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 in_progress channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] event: flow:receive_nexus @0.002s
+2026-12-21 06:35:23.130 Df Stark Smart[1056:191f] [com.apple.network:] user_tcp_init_all_block_invoke g_tcp_nw_assert_context is false value -1
+2026-12-21 06:35:23.130 Df Stark Smart[1056:191f] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 in_progress channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] event: flow:start_connect @0.003s
+2026-12-21 06:35:23.130 Df Stark Smart[1056:191f] [com.apple.network:tcp] tcp_output [C1.1.1.1:3] flags=[SEC] seq=2739724531, ack=0, win=65535 state=SYN_SENT rcv_nxt=0, snd_una=2739724531
+2026-12-21 06:35:23.134 Df Stark Smart[1056:1931] [com.apple.xpc:connection] [0xb4b050b40] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-21 06:35:23.134 Df Stark Smart[1056:1931] [com.apple.appintents:Connection] Process Instance Registry XPC connection has been interrupted
+2026-12-21 06:35:23.134 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Garbage collection for alternative services
+2026-12-21 06:35:23.136 Df Stark Smart[1056:1931] [com.apple.appintents:Connection] Created a new Process Instance Registry XPC connection (inactive)
+2026-12-21 06:35:23.136 A  Stark Smart[1056:1931] (AppIntents) appintents:register process
+2026-12-21 06:35:23.136 Df Stark Smart[1056:1931] [com.apple.appintents:Connection] Created a new Process Instance Registry XPC connection (inactive)
+2026-12-21 06:35:23.136 Df Stark Smart[1056:1931] [com.apple.xpc:connection] [0xb4b052300] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-21 06:35:23.136 E  Stark Smart[1056:1932] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-21 06:35:23.136 E  Stark Smart[1056:1932] [com.apple.AppKit:Application] Error registering app with intents framework: Error Domain=NSCocoaErrorDomain Code=4097 UserInfo={NSDebugDescription=<private>}
+2026-12-21 06:35:23.136 Df Stark Smart[1056:1931] [com.apple.appintents:Connection] Activated connection to linkd (ApplicationService)
+2026-12-21 06:35:23.136 Df Stark Smart[1056:1931] [com.apple.xpc:connection] [0xb4b050c80] Connection returned listener port: 0x8603
+2026-12-21 06:35:23.137 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b052300] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-21 06:35:23.138 Df Stark Smart[1056:191f] [com.apple.appintents:Connection] Process Instance Registry XPC connection has been interrupted
+2026-12-21 06:35:23.138 Df Stark Smart[1056:191f] [com.apple.appintents:Connection] Created a new Process Instance Registry XPC connection (inactive)
+2026-12-21 06:35:23.138 A  Stark Smart[1056:191f] (AppIntents) appintents:register process
+2026-12-21 06:35:23.138 Df Stark Smart[1056:191f] [com.apple.appintents:Connection] Created a new Process Instance Registry XPC connection (inactive)
+2026-12-21 06:35:23.138 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b052580] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-21 06:35:23.138 E  Stark Smart[1056:1931] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-21 06:35:23.139 E  Stark Smart[1056:1931] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-21 06:35:23.139 Df Stark Smart[1056:191f] [com.apple.appintents:Connection] Activated connection to linkd (ApplicationService)
+2026-12-21 06:35:23.139 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b050c80] Connection returned listener port: 0x8603
+2026-12-21 06:35:23.140 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b052580] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-21 06:35:23.140 Df Stark Smart[1056:1920] [com.apple.appintents:Connection] Process Instance Registry XPC connection has been interrupted
+2026-12-21 06:35:23.141 Df Stark Smart[1056:1920] [com.apple.appintents:Connection] Created a new Process Instance Registry XPC connection (inactive)
+2026-12-21 06:35:23.141 A  Stark Smart[1056:1920] (AppIntents) appintents:register process
+2026-12-21 06:35:23.141 Df Stark Smart[1056:1920] [com.apple.appintents:Connection] Created a new Process Instance Registry XPC connection (inactive)
+2026-12-21 06:35:23.141 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b052800] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-21 06:35:23.142 E  Stark Smart[1056:191f] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-21 06:35:23.142 E  Stark Smart[1056:191f] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-21 06:35:23.142 Df Stark Smart[1056:1920] [com.apple.appintents:Connection] Activated connection to linkd (ApplicationService)
+2026-12-21 06:35:23.142 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b050c80] Connection returned listener port: 0x8603
+2026-12-21 06:35:23.145 Df Stark Smart[1056:1931] [com.apple.xpc:connection] [0xb4b052800] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-21 06:35:23.145 Df Stark Smart[1056:1931] [com.apple.appintents:Connection] Process Instance Registry XPC connection has been interrupted
+2026-12-21 06:35:23.145 E  Stark Smart[1056:1931] [com.apple.appintents:Connection] Will NOT re-try to establish the connection
+2026-12-21 06:35:23.145 E  Stark Smart[1056:1920] [com.apple.appintents:Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-21 06:35:23.145 E  Stark Smart[1056:1920] [com.apple.appintents:Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-21 06:35:23.151 Df Stark Smart[1056:191f] [com.apple.network:tcp] tcp_input [C1.1.1.1:3] flags=[S.E] seq=719138663, ack=2739724532, win=65535 state=SYN_SENT rcv_nxt=0, snd_una=2739724531
+2026-12-21 06:35:23.151 Df Stark Smart[1056:191f] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#88a05cf5:443 in_progress channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] Transport protocol connected (tcp)
+2026-12-21 06:35:23.151 Df Stark Smart[1056:191f] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 in_progress channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] event: flow:finish_transport @0.023s
+2026-12-21 06:35:23.151 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_session_apply_protocol_options_for_transport_block_invoke(2367) [C1.1.1.1:2][0xb4ad85460] TLS configured [server(0) min_version(0x0303) max_version(0x0304) name(redacted) tickets(false) false_start(false) enforce_ev(false) enforce_ats(false) ats_non_pfs_ciphersuite_allowed(false) cc_mode_enforced(false) ech(false) pqtls(true), pake(false) skip_ats_trust(false)]
+2026-12-21 06:35:23.151 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2806) [C1.1.1.1:2][0xb4ad85460] Client handshake started
+2026-12-21 06:35:23.151 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS client enter_early_data
+2026-12-21 06:35:23.151 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS client read_server_hello
+2026-12-21 06:35:23.170 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client read_hello_retry_request
+2026-12-21 06:35:23.170 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client read_server_hello
+2026-12-21 06:35:23.170 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client read_encrypted_extensions
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client read_certificate_request
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client read_server_certificate
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client read_server_certificate_verify
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async(2249) [C1.1.1.1:2][0xb4ad85460] Performing external trust evaluation
+2026-12-21 06:35:23.171 A  Stark Smart[1056:191f] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.171 A  Stark Smart[1056:191f] (Security) SecKeyCopyAttributes
+2026-12-21 06:35:23.171 A  Stark Smart[1056:191f] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external(2234) [C1.1.1.1:2][0xb4ad85460] Asyncing for external verify block
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.CFNetwork:Default] Connection 1: asked to evaluate TLS Trust
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> auth completion disp=1 cred=0x0
+2026-12-21 06:35:23.171 Df Stark Smart[1056:191f] [com.apple.securityd:trust] (Trust 0xb4b1c6c40) No pending evals, starting
+2026-12-21 06:35:23.172 A  Stark Smart[1056:191f] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2026-12-21 06:35:23.172 Df Stark Smart[1056:191f] [com.apple.securityd:keychain] Enabling System Keychain Always due to platform
+2026-12-21 06:35:23.172 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b052940] activating connection: mach=true listener=false peer=false name=com.apple.trustd.agent
+2026-12-21 06:35:23.172 Df Stark Smart[1056:191f] [com.apple.securityd:trust] (Trust 0xb4b1c6c40) Completed async eval kickoff
+2026-12-21 06:35:23.176 Df Stark Smart[1056:193e] [com.apple.securityd:trust] (Trust 0xb4b1c6c40) trustd returned 4
+2026-12-21 06:35:23.177 Df Stark Smart[1056:193e] [com.apple.CFNetwork:Default] System Trust Evaluation yielded status(0)
+2026-12-21 06:35:23.177 Df Stark Smart[1056:193e] [com.apple.securityd:trust] (Trust 0xb4b1c6ac0) No pending evals, starting
+2026-12-21 06:35:23.177 A  Stark Smart[1056:193e] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2026-12-21 06:35:23.177 Df Stark Smart[1056:193e] [com.apple.securityd:trust] (Trust 0xb4b1c6ac0) Completed async eval kickoff
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.securityd:trust] (Trust 0xb4b1c6ac0) trustd returned 4
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Connection 1: TLS Trust result 0
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external_block_invoke_3(2148) [C1.1.1.1:2][0xb4ad85460] Returning from external verify block with result: true
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_certificate_verify_callback(2430) [C1.1.1.1:2][0xb4ad85460] Certificate verification result: OK
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client read_server_finished
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client send_end_of_early_data
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client send_client_encrypted_extensions
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client send_client_certificate
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client complete_second_flight
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS 1.3 client done
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS client finish_client_handshake
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0xb4ad85460] Client handshake state: TLS client done
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] boringssl_context_info_handler(2812) [C1.1.1.1:2][0xb4ad85460] Client handshake done
+2026-12-21 06:35:23.179 A  Stark Smart[1056:1931] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.179 A  Stark Smart[1056:1931] (Security) SecKeyCopyAttributes
+2026-12-21 06:35:23.179 A  Stark Smart[1056:1931] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:boringssl] nw_protocol_boringssl_signal_connected(895) [C1.1.1.1:2][0xb4ad85460] TLS connected [server(0) version(0x0304) ciphersuite(TLS_AES_128_GCM_SHA256) group(0x001d) signature_alg(0x0403) alpn(h2) resumed(0) offered_ticket(0) in_early_data(0) early_data_accepted(0) false_started(0) ocsp_received(0) sct_received(0) connect_time(28ms) flight_time(19ms) rtt(19ms) write_stalls(0) read_stalls(6) pake(0x0000)]
+2026-12-21 06:35:23.179 A  Stark Smart[1056:193e] (Security) SecTrustReportNetworkingAnalytics
+2026-12-21 06:35:23.179 Df Stark Smart[1056:1931] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#88a05cf5:443 in_progress channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] Output protocol connected (CFNetworkConnection-1925807073)
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 ready channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] event: flow:child_finish_connect @0.052s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1.1.1 Hostname#bb87287e:443 ready resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:child_finish_connect @0.052s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1.1 Hostname#bb87287e:443 ready transform (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:child_finish_connect @0.052s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1.1.1.1 IPv4#88a05cf5:443 ready channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] event: flow:changed_viability @0.052s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1.1.1 Hostname#bb87287e:443 ready resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:changed_viability @0.052s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1.1 Hostname#bb87287e:443 ready transform (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:changed_viability @0.052s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] nw_flow_connected [C1 IPv4#88a05cf5:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] Output protocol connected (endpoint_flow)
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1 IPv4#88a05cf5:443 ready parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:finish_connect @0.052s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state ready
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1 IPv4#88a05cf5:443 ready parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:changed_viability @0.053s
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.network:connection] nw_connection_send_viability_changed_on_nw_queue [C1] viability_changed_handler(true)
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Connection 1: connected successfully
+2026-12-21 06:35:23.180 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Connection 1: TLS handshake complete
+2026-12-21 06:35:23.181 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Connection 1: ready C(N) E(N)
+2026-12-21 06:35:23.181 Df Stark Smart[1056:1931] [com.apple.network:connection] [C1] event: client:connection_reused @0.053s
+2026-12-21 06:35:23.181 Df Stark Smart[1056:1931] [com.apple.network:tcp] nw_protocol_tcp_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-21 06:35:23.181 Df Stark Smart[1056:1931] [com.apple.network:tcp] nw_protocol_tcp_set_connection_idle [C1.1.1.1:3] os_nexus_flow_set_connection_idle returned 0
+2026-12-21 06:35:23.181 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> now using Connection 1
+2026-12-21 06:35:23.181 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Connection 1: received viability advisory(Y)
+2026-12-21 06:35:23.181 Df Stark Smart[1056:1931] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> sent request, body N 0
+2026-12-21 06:35:23.197 A  Stark Smart[1056:1931] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.197 A  Stark Smart[1056:1931] (Security) SecKeyCopyAttributes
+2026-12-21 06:35:23.197 A  Stark Smart[1056:1931] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.197 A  Stark Smart[1056:1931] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.197 A  Stark Smart[1056:1931] (Security) SecKeyCopyAttributes
+2026-12-21 06:35:23.197 A  Stark Smart[1056:1931] (Security) SecKeyCopyPublicBytes
+2026-12-21 06:35:23.213 Df Stark Smart[1056:1931] [com.apple.CoreAnalytics:client] Received configuration update from daemon (initial)
+2026-12-21 06:35:23.222 Df Stark Smart[1056:1913] [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-21 06:35:23.222 Df Stark Smart[1056:1913] [com.apple.AppKit:StateRestoration] -[NSApplication _reopenWindowsAsNecessaryIncludingRestorableState:withFullFidelity:completionHandler:] shouldRestoreState=1 hasPersistentStateToRestore=0 shouldStillRestoreStateAfterPrompting=0
+2026-12-21 06:35:23.222 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b052a80] activating connection: mach=true listener=false peer=false name=com.apple.window_proxies
+2026-12-21 06:35:23.223 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b052a80] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-21 06:35:23.230 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:23.268 Df Stark Smart[1056:1913] [com.apple.BoardServices:XPCErrors] [C:1] Alloc <private>
+2026-12-21 06:35:23.268 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b052f80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:23.310 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> received response, status 200 content K
+2026-12-21 06:35:23.310 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> done using Connection 1
+2026-12-21 06:35:23.310 Df Stark Smart[1056:1920] [com.apple.network:connection] [C1] event: client:connection_idle @0.183s
+2026-12-21 06:35:23.310 Df Stark Smart[1056:1920] [com.apple.network:tcp] nw_protocol_tcp_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-21 06:35:23.310 Df Stark Smart[1056:1920] [com.apple.network:tcp] nw_protocol_tcp_set_connection_idle [C1.1.1.1:3] os_nexus_flow_set_connection_idle returned 0
+2026-12-21 06:35:23.311 Df Stark Smart[1056:1920] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> response ended
+2026-12-21 06:35:23.323 A  Stark Smart[1056:1933] (libsystem_info.dylib) Retrieve Group by ID
+2026-12-21 06:35:23.325 Df Stark Smart[1056:1933] [com.apple.CFNetwork:Summary] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> summary for task success {transaction_duration_ms=215, response_status=200, connection=1, protocol="h2", domain_lookup_duration_ms=1, connect_duration_ms=49, secure_connection_duration_ms=28, private_relay=false, request_start_ms=71, request_duration_ms=0, response_start_ms=200, response_duration_ms=0, request_bytes=149, request_throughput_kbps=13244, response_bytes=13123, response_throughput_kbps=458443, cache_hit=false}
+2026-12-21 06:35:23.325 Df Stark Smart[1056:1933] [com.apple.CFNetwork:Default] Task <3414C1AB-6793-48C7-AAC4-ED73277638D3>.<1> finished successfully
+2026-12-21 06:35:23.335 A  Stark Smart[1056:191f] (RunningBoardServices) didChangeInheritances
+2026-12-21 06:35:23.423 Df Stark Smart[1056:1933] [com.apple.corespotlight:index] (<private>) deleteSearchableItemsWithDomainIdentifiers, protectionClass:(null), domainIdentifiers number:1
+2026-12-21 06:35:23.423 A  Stark Smart[1056:1933] (CoreSpotlight) delete-domains
+2026-12-21 06:35:23.423 Df Stark Smart[1056:1933] [com.apple.corespotlight:index] CSInlineDonation:<private>: Skipping donation (feature flag disabled)
+2026-12-21 06:35:23.423 Df Stark Smart[1056:1933] (CoreSpotlight) sConnectionName: com.apple.spotlight.IndexAgent
+2026-12-21 06:35:23.423 Df Stark Smart[1056:1933] (CoreSpotlight) Start service name com.apple.spotlight.IndexAgent
+2026-12-21 06:35:23.423 Df Stark Smart[1056:1933] [com.apple.xpc:connection] [0xb4b648000] activating connection: mach=true listener=false peer=false name=com.apple.spotlight.IndexAgent
+2026-12-21 06:35:23.484 Df Stark Smart[1056:1920] [com.apple.inputAnalytics.client:IASignalAnalytics] channel:<private> signal:<private> sessionID:<private> timestamp:<private> payload:<private>
+2026-12-21 06:35:23.484 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b649040] activating connection: mach=true listener=false peer=false name=com.apple.inputanalyticsd
+2026-12-21 06:35:23.486 Df Stark Smart[1056:1913] [com.apple.inputmethodkitClient:Client] +[IMKClient subclass]: chose IMKClient_Modern
+2026-12-21 06:35:23.487 Df Stark Smart[1056:1913] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-21 06:35:23.487 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b6492c0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:23.487 E  Stark Smart[1056:1920] [com.apple.BaseBoard:Common] Unable to obtain a task name port right for pid 158: (os/kern) failure (0x5)
+2026-12-21 06:35:23.487 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b649400] activating connection: mach=false listener=false peer=false name=com.apple.TextInputUI.xpc.CursorUIViewService
+2026-12-21 06:35:23.488 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b649400] invalidated after the last release of the connection object
+2026-12-21 06:35:23.488 Df Stark Smart[1056:1913] [com.apple.TextInputUI:CursorUI] -[TUINSCursorUIController scheduleUpdateCursorLocation]
+2026-12-21 06:35:23.488 Df Stark Smart[1056:1913] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) No windows open yet
+2026-12-21 06:35:23.490 Df Stark Smart[1056:1920] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-21 06:35:23.490 Df Stark Smart[1056:1920] [com.apple.xpc:session] [0xb4b662760] Session created.
+2026-12-21 06:35:23.490 Df Stark Smart[1056:1920] [com.apple.xpc:session] [0xb4b662760] Session created from connection [0xb4b649400]
+2026-12-21 06:35:23.490 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b649400] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-21 06:35:23.490 Df Stark Smart[1056:1920] [com.apple.xpc:session] [0xb4b662760] Session activated
+2026-12-21 06:35:23.497 Df Stark Smart[1056:1913] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-21 06:35:23.499 Df Stark Smart[1056:1913] [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.controlcenter.statusitems
+2026-12-21 06:35:23.499 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b649a40] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:23.499 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] FBSWorkspace registering source: <private>
+2026-12-21 06:35:23.500 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <private>
+2026-12-21 06:35:23.500 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0xb4b6bd0e0 <private>> attempting immediate handshake from activate
+2026-12-21 06:35:23.500 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0xb4b6bd0e0 <private>> sent handshake
+2026-12-21 06:35:23.501 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension __NSStatusItemSceneHostSettings__ on FBSSceneSettings
+2026-12-21 06:35:23.501 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension __NSStatusItemSceneClientSettings__ on FBSSceneClientSettings
+2026-12-21 06:35:23.502 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-21 06:35:23.503 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-21 06:35:23.504 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] Requesting scene <FBSScene: 0xb4b6bd360; com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270> from com.apple.controlcenter.statusitems
+2026-12-21 06:35:23.504 A  Stark Smart[1056:1920] (RunningBoardServices) didChangeInheritances
+2026-12-21 06:35:23.505 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-21 06:35:23.506 Df Stark Smart[1056:1920] [com.apple.FrontBoard:Common] Request for <FBSScene: 0xb4b6bd360; com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270> complete!
+2026-12-21 06:35:23.506 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension __NSHostedViewSceneSettings__ on FBSSceneSettings
+2026-12-21 06:35:23.507 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension __NSClientHostedViewSceneSettings__ on FBSSceneClientSettings
+2026-12-21 06:35:23.507 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension __NSStatusItemAuxiliaryViewSceneSettings__ on FBSSceneSettings
+2026-12-21 06:35:23.507 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneExtension] Realizing settings extension __NSClientStatusItemAuxiliaryViewSceneSettings__ on FBSSceneClientSettings
+2026-12-21 06:35:23.508 Df Stark Smart[1056:1913] [com.apple.FrontBoard:Common] Requesting scene <FBSScene: 0xb4b6bd2c0; com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView> from com.apple.controlcenter.statusitems
+2026-12-21 06:35:23.508 Df Stark Smart[1056:1920] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0xb4b6bd0e0 <private>> Reconnecting scene com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270
+2026-12-21 06:35:23.509 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.509 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Dropping transition context because the scene is reconnecting
+2026-12-21 06:35:23.509 Df Stark Smart[1056:1933] [com.apple.FrontBoard:Common] Request for <FBSScene: 0xb4b6bd2c0; com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView> complete!
+2026-12-21 06:35:23.510 Df Stark Smart[1056:1933] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0xb4b6bd0e0 <private>> Reconnecting scene com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView
+2026-12-21 06:35:23.511 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.517 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.544 Df Stark Smart[1056:1913] [com.apple.TextInputUI:CursorUI] -[TUINSCursorUIController scheduleUpdateCursorLocation]
+2026-12-21 06:35:23.630 A  Stark Smart[1056:1933] (RunningBoardServices) didChangeInheritances
+2026-12-21 06:35:23.650 Df Stark Smart[1056:1920] [com.apple.xpc:connection] [0xb4b648140] activating connection: mach=false listener=false peer=false name=com.apple.SafariPlatformSupport.Helper
+2026-12-21 06:35:23.658 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.659 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b649680] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:23.659 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b6483c0] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
+2026-12-21 06:35:23.660 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b648280] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:23.660 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b6483c0] invalidated after the last release of the connection object
+2026-12-21 06:35:23.661 Df Stark Smart[1056:1933] [com.apple.xpc:connection] [0xb4b648500] activating connection: mach=false listener=false peer=false name=com.apple.SafariPlatformSupport.Helper
+2026-12-21 06:35:23.678 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.689 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.691 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.732 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270-Aux[1]-NSStatusItemView] Received action(s) in scene-update: NSSceneFenceAction
+2026-12-21 06:35:23.758 Df Stark Smart[1056:1913] [com.apple.TextInputUI:CursorUI] -[TUINSCursorUIController hideTextInputMenuHUD:] {
+}
+2026-12-21 06:35:23.772 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b6483c0] activating connection: mach=false listener=false peer=false name=com.apple.hiservices-xpcservice
+2026-12-21 06:35:23.902 Df Stark Smart[1056:1913] [com.apple.AppKit:Screen] NSApplication._react(to:) dock
+2026-12-21 06:35:23.902 Df Stark Smart[1056:1913] [com.apple.AppKit:Screen] NSApplication._react(to:) reactions=83
+2026-12-21 06:35:23.911 Df Stark Smart[1056:1913] [com.apple.FrontBoard:SceneClient] [com.apple.controlcenter:617CF04B-4183-4354-81C3-1FD0C6D9C270] Sending action(s) in update: NSSceneFenceAction
+2026-12-21 06:35:23.917 Df Stark Smart[1056:1913] [com.apple.TextInputUI:CursorUI] -[TUINSCursorUIController activate:]_block_invoke: Create CursorUIViewService: TUINSRemoteViewController
+2026-12-21 06:35:23.924 A  Stark Smart[1056:1920] (CoreSpotlight) end-index-batch
+2026-12-21 06:35:23.924 Df Stark Smart[1056:1920] [com.apple.corespotlight:index] *warn* MailCS ======%%% _setMailMessageAttributes skip:1
+2026-12-21 06:35:23.924 A  Stark Smart[1056:1920] (CoreSpotlight) index-items
+2026-12-21 06:35:23.925 Df Stark Smart[1056:1920] [com.apple.corespotlight:index] CSInlineDonation:<private>: Skipping donation (feature flag disabled)
+2026-12-21 06:35:24.156 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b648140] invalidated after the last release of the connection object
+2026-12-21 06:35:24.156 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b648640] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:24.156 Df Stark Smart[1056:191f] [com.apple.xpc:connection] [0xb4b648500] invalidated after the last release of the connection object
+2026-12-21 06:35:24.156 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b648500] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:24.156 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b648c80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:24.156 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b648140] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:24.309 Df Stark Smart[1056:191f] [com.apple.UIIntelligenceSupport:xpc] Received agent launch notification with agent PID: 1064
+2026-12-21 06:35:24.341 Df Stark Smart[1056:1920] [com.apple.UIIntelligenceSupport:client] received request to collect fragments RequestID(1064:1 = 4569845202945)
+2026-12-21 06:35:24.341 Df Stark Smart[1056:1920] [com.apple.UIIntelligenceSupport:collector] created <IntelligenceFragmentCollector: 0x0000000b4b6b92c0> for RequestID(1064:1 = 4569845202945)
+2026-12-21 06:35:24.344 Df Stark Smart[1056:1920] [com.apple.UIIntelligenceSupport:xpc] Connection established with agent PID: 1064
+2026-12-21 06:35:24.345 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b649540] activating connection: mach=true listener=false peer=false name=com.apple.pbs.fetch_services
+2026-12-21 06:35:24.348 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:24.348 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b649540] invalidated after the last release of the connection object
+2026-12-21 06:35:24.364 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-21 06:35:24.364 A  Stark Smart[1056:1913] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-21 06:35:24.369 Df Stark Smart[1056:1913] (libMobileGestalt.dylib) Failed to find key <private>
+2026-12-21 06:35:24.423 Df Stark Smart[1056:1913] [com.apple.sidecar:core] updateDevices(connectedDevices): returning 0 device(s) to caller: (
+)
+2026-12-21 06:35:24.423 Df Stark Smart[1056:1913] [com.apple.sidecar:core] updateDevices: deviceGeneration=0 (prev=0) displayGeneration=0 (prev=0)
+2026-12-21 06:35:24.423 Df Stark Smart[1056:1913] [com.apple.sidecar:core] updateDevices(devices): returning 0 device(s) to caller: (
+)
+2026-12-21 06:35:24.429 Df Stark Smart[1056:1913] [com.apple.sidecar:core] updateDevices: deviceGeneration=0 (prev=0) displayGeneration=0 (prev=0)
+2026-12-21 06:35:24.429 Df Stark Smart[1056:1913] [com.apple.sidecar:core] updateDevices(connectedDevices): returning 0 device(s) to caller: (
+)
+2026-12-21 06:35:24.429 Df Stark Smart[1056:1913] [com.apple.sidecar:core] updateDevices: deviceGeneration=0 (prev=0) displayGeneration=0 (prev=0)
+2026-12-21 06:35:24.429 Df Stark Smart[1056:1913] [com.apple.sidecar:core] updateDevices(devices): returning 0 device(s) to caller: (
+)
+2026-12-21 06:35:24.431 Df Stark Smart[1056:1913] [com.apple.UIIntelligenceSupport:collector] finished <IntelligenceFragmentCollector: 0x0000000b4b6b92c0> for RequestID(1064:1 = 4569845202945); collectors still pending: 0
+2026-12-21 06:35:24.481 Df Stark Smart[1056:1913] [com.apple.BoardServices:XPCErrors] [C:4] Alloc com.apple.backboard.hid-services.xpc
+2026-12-21 06:35:24.481 Df Stark Smart[1056:1913] [com.apple.xpc:connection] [0xb4b648f00] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-21 06:35:24.482 Df Stark Smart[1056:1933] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-21 06:35:24.821 A  Stark Smart[1056:1920] (CoreSpotlight) end-index-batch
+2026-12-21 06:35:24.821 A  Stark Smart[1056:1920] (CoreSpotlight) index-items
+2026-12-21 06:35:24.821 Df Stark Smart[1056:1920] [com.apple.corespotlight:index] CSInlineDonation:<private>: Skipping donation (feature flag disabled)
+2026-12-21 06:35:24.850 Df Stark Smart[1056:1933] [com.apple.network:connection] [C1.1.1 Hostname#bb87287e:443 ready resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied_change @1.722s, uuid: AA3FD534-53C5-436C-B224-8476944F3FF6
+2026-12-21 06:35:24.850 Df Stark Smart[1056:1933] [com.apple.network:connection] [C1.1 Hostname#bb87287e:443 ready transform (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied_change @1.723s, uuid: D3BEA2C1-846F-4DF5-AD42-192898097BBC
+2026-12-21 06:35:24.850 Df Stark Smart[1056:1933] [com.apple.network:connection] [C1 IPv4#88a05cf5:443 ready parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied_change @1.723s, uuid: D3BEA2C1-846F-4DF5-AD42-192898097BBC
+2026-12-21 06:35:24.850 Df Stark Smart[1056:1933] [com.apple.network:connection] [C1.1 Hostname#bb87287e:443 ready transform (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied_change @1.723s, uuid: D3BEA2C1-846F-4DF5-AD42-192898097BBC
+2026-12-21 06:35:24.850 Df Stark Smart[1056:1933] [com.apple.network:connection] [C1 IPv4#88a05cf5:443 ready parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied_change @1.723s, uuid: D3BEA2C1-846F-4DF5-AD42-192898097BBC
+2026-12-21 06:35:24.850 Df Stark Smart[1056:1933] [com.apple.network:connection] [C1 IPv4#88a05cf5:443 ready parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: path:satisfied_change @1.723s, uuid: D3BEA2C1-846F-4DF5-AD42-192898097BBC
+2026-12-21 06:35:24.851 Df Stark Smart[1056:1933] [com.apple.network:connection] nw_endpoint_resolver_update [C2.1 dry-run Hostname#bb87287e:443 in_progress resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] Adding endpoint handler for IPv4#88a05cf5:443
+2026-12-21 06:35:28.048 Df Stark Smart[1056:1913] [com.apple.AppKit:AutomaticTermination] void _updateToReflectAutomaticTerminationState(void) Setting _kLSApplicationWouldBeTerminatedByTALKey=0
+2026-12-21 06:35:34.056 Df Stark Smart[1056:1933] [com.apple.launchservices:db] NotifyToken::RegisterDispatch(user.uid.501.com.apple.LaunchServices.database) fired for session key <private>
+2026-12-21 06:35:34.209 Df Stark Smart[1056:1933] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-21 06:35:37.022 Df Stark Smart[1056:1913] [com.apple.GenerativeModels:availability] Received Availability change darwin notification com.apple.gms.availability.notification, posting new local notification.
+2026-12-21 06:35:37.023 Df Stark Smart[1056:1913] [com.apple.GenerativeModels:availability] Notifying registered clients of availability state change.
+2026-12-21 06:35:44.249 Df Stark Smart[1056:1ca3] [com.apple.CFNetwork:Default] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-21 06:35:44.259 Df Stark Smart[1056:1ca3] [com.apple.network:connection] [C1] event: client:connection_reused @21.132s
+2026-12-21 06:35:44.259 Df Stark Smart[1056:1ca3] [com.apple.network:tcp] nw_protocol_tcp_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-21 06:35:44.259 Df Stark Smart[1056:1ca3] [com.apple.network:tcp] nw_protocol_tcp_set_connection_idle [C1.1.1.1:3] os_nexus_flow_set_connection_idle returned 0
+2026-12-21 06:35:44.259 Df Stark Smart[1056:1ca3] [com.apple.CFNetwork:Default] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> now using Connection 1
+2026-12-21 06:35:44.260 Df Stark Smart[1056:1ca3] [com.apple.CFNetwork:Default] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> sent request, body N 0
+2026-12-21 06:35:44.406 Df Stark Smart[1056:1ca2] [com.apple.CFNetwork:Default] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> received response, status 200 content K
+2026-12-21 06:35:44.406 Df Stark Smart[1056:1ca2] [com.apple.CFNetwork:Default] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> done using Connection 1
+2026-12-21 06:35:44.406 Df Stark Smart[1056:1ca2] [com.apple.network:connection] [C1] event: client:connection_idle @21.279s
+2026-12-21 06:35:44.406 Df Stark Smart[1056:1ca2] [com.apple.network:tcp] nw_protocol_tcp_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-21 06:35:44.406 Df Stark Smart[1056:1ca2] [com.apple.network:tcp] nw_protocol_tcp_set_connection_idle [C1.1.1.1:3] os_nexus_flow_set_connection_idle returned 0
+2026-12-21 06:35:44.407 Df Stark Smart[1056:1ca2] [com.apple.CFNetwork:Default] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> response ended
+2026-12-21 06:35:44.407 Df Stark Smart[1056:1ca3] [com.apple.CFNetwork:Summary] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> summary for task success {transaction_duration_ms=154, response_status=200, connection=1, reused=1, reused_after_ms=20959, request_start_ms=7, request_duration_ms=0, response_start_ms=153, response_duration_ms=1, request_bytes=71, request_throughput_kbps=1959, response_bytes=2935, response_throughput_kbps=22728, cache_hit=false}
+2026-12-21 06:35:44.407 Df Stark Smart[1056:1ca3] [com.apple.CFNetwork:Default] Task <AFB0FF2C-1A47-484A-9A0D-66F6236DCF91>.<2> finished successfully
+2026-12-21 06:35:44.631 Df Stark Smart[1056:1913] [com.apple.GenerativeModels:availability] Received Availability change darwin notification com.apple.gms.availability.notification, posting new local notification.
+2026-12-21 06:35:44.631 Df Stark Smart[1056:1913] [com.apple.GenerativeModels:availability] Notifying registered clients of availability state change.

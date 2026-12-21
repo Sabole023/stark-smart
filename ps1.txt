@@ -1,0 +1,2 @@
+  PID  %CPU %MEM ELAPSED COMMAND
+ 1056   0.0  1.5   00:13 /Users/runner/work/stark-smart/stark-smart/app/Stark Smart.app/Contents/MacOS/Stark Smart
