@@ -8,6 +8,7 @@ final class AgentClient: NSObject, URLSessionDelegate {
     private var expectedPin: String
     /// The certificate hash seen during the last request (used while pairing).
     private(set) var seenPin = ""
+    private var extraHeaders: [String: String] = [:]
 
     init(_ cfg: Config = Store.config, pin: String? = nil) {
         self.cfg = cfg
@@ -43,14 +44,17 @@ final class AgentClient: NSObject, URLSessionDelegate {
     private enum Way { case direct, remote, tunnel }
 
     private func request(_ path: String, method: String = "GET", body: [String: Any]? = nil,
-                         auth: Bool = true, timeout: TimeInterval = 6) async throws -> Data {
-        let bodyData = try body.map { try JSONSerialization.data(withJSONObject: $0) }
+                         auth: Bool = true, timeout: TimeInterval = 6,
+                         raw: Data? = nil, headers: [String: String] = [:]) async throws -> Data {
+        let bodyData = try raw ?? body.map { try JSONSerialization.data(withJSONObject: $0) }
+        extraHeaders = headers
         var ways: [Way] = [.direct]
         if auth, cfg.remoteHost != nil { ways.append(.remote) }  // pairing only works at home
-        if !cfg.wgConf.isEmpty { ways.append(.tunnel) }
+        if !cfg.wgConf.isEmpty && raw == nil { ways.append(.tunnel) }
         if ways.count == 1 {
             return try await direct(path, host: cfg.host, port: cfg.port, method: method, body: bodyData, auth: auth, timeout: timeout)
         }
+        let slow = raw != nil // uploads: give each way the full time
         // Try the way that worked last first.
         if Net.Route.preferRemote, let i = ways.firstIndex(of: .remote) { ways.insert(ways.remove(at: i), at: 0) }
         if Net.Route.preferTunnel, let i = ways.firstIndex(of: .tunnel) { ways.insert(ways.remove(at: i), at: 0) }
@@ -60,7 +64,7 @@ final class AgentClient: NSObject, URLSessionDelegate {
                 let data: Data
                 switch way {
                 case .direct:
-                    data = try await direct(path, host: cfg.host, port: cfg.port, method: method, body: bodyData, auth: auth, timeout: min(timeout, 3))
+                    data = try await direct(path, host: cfg.host, port: cfg.port, method: method, body: bodyData, auth: auth, timeout: slow ? timeout : min(timeout, 3))
                 case .remote:
                     data = try await direct(path, host: cfg.remoteHost ?? "", port: cfg.remotePort, method: method, body: bodyData, auth: auth, timeout: max(timeout, 6))
                 case .tunnel:
@@ -91,10 +95,11 @@ final class AgentClient: NSObject, URLSessionDelegate {
         guard let url = URL(string: "https://\(host):\(port)\(path)") else { throw AgentError(code: 0, message: "Địa chỉ PC không hợp lệ") }
         var r = URLRequest(url: url, timeoutInterval: timeout)
         r.httpMethod = method
+        for (k, v) in extraHeaders { r.setValue(v, forHTTPHeaderField: k) }
         if auth { r.setValue("Bearer \(cfg.token)", forHTTPHeaderField: "Authorization") }
         if let body {
             r.httpBody = body
-            r.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            if r.value(forHTTPHeaderField: "Content-Type") == nil { r.setValue("application/json", forHTTPHeaderField: "Content-Type") }
         }
         let (data, resp) = try await session.data(for: r)
         try check((resp as? HTTPURLResponse)?.statusCode ?? 0, data)
@@ -106,6 +111,12 @@ final class AgentClient: NSObject, URLSessionDelegate {
                                                body: body, timeout: Int(timeout))
         try check(code, data)
         return data
+    }
+
+    /// Send a new pcagent.exe to the PC program; it checks the SHA-256, swaps itself and restarts.
+    func updateAgent(_ exe: Data, sha256: String) async throws {
+        _ = try await request("/api/update", method: "POST", timeout: 120, raw: exe,
+                              headers: ["X-Sha256": sha256, "Content-Type": "application/octet-stream"])
     }
 
     func status(timeout: TimeInterval = 4) async throws -> AgentStatus {

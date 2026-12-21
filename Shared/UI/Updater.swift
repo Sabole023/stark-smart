@@ -114,6 +114,7 @@ final class Updater: ObservableObject {
 
 struct UpdateSection: View {
     @ObservedObject var up = Updater.shared
+    @EnvironmentObject var model: AppModel
     var body: some View {
         Section {
             LabeledContent("Phiên bản", value: up.current)
@@ -125,10 +126,18 @@ struct UpdateSection: View {
                 .disabled(up.busy)
                 if let s = up.status { Text(s).font(.caption).foregroundStyle(.secondary) }
             }
+            LabeledContent("Chương trình trên PC", value: model.status?.version ?? "PC đang tắt")
+            HStack {
+                Button(model.agentUpdating ? "Đang cập nhật PC…" : "Cập nhật PC") {
+                    Task { await model.updateAgentIfNeeded(force: true) }
+                }
+                .disabled(model.agentUpdating || model.status == nil)
+                if let s = model.agentUpdateMsg { Text(s).font(.caption).foregroundStyle(.secondary) }
+            }
         } header: {
             Text("Cập nhật")
         } footer: {
-            Text("App tự kiểm tra bản mới trên GitHub mỗi 6 giờ; bật tự động thì tự tải, cài và mở lại (vài giây).")
+            Text("App tự kiểm tra bản mới trên GitHub mỗi 6 giờ; bật tự động thì tự tải, cài và mở lại (vài giây). Chương trình trên PC cũng được app tự cập nhật mỗi khi PC bật (kể cả khi ở ngoài, nếu đã bật Điều khiển qua internet).")
         }
     }
 }

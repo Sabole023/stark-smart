@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import CryptoKit
 #if canImport(WidgetKit)
 import WidgetKit
 #endif
@@ -18,6 +19,12 @@ final class AppModel: ObservableObject {
     @Published var lastChecked: Date?
     @Published var isChecking = false
     @Published var occasion: Occasion = ThemeStore.current
+    // PC program updates
+    @Published var agentLatest: String?
+    @Published var agentUpdateMsg: String?
+    @Published var agentUpdating = false
+    private var agentChecked = Date.distantPast
+
     // AutoBro
     @Published var auto = AutoBroSettings.current
     @Published var autoStatus: AutoStatus?
@@ -225,6 +232,7 @@ final class AppModel: ObservableObject {
         if let st {
             state = .on(name: st.name, since: st.sessionStart ?? 0)
             if auto.enabled && !autoSynced { await pushPlan() }
+            if Date().timeIntervalSince(agentChecked) > 6 * 3600 { await updateAgentIfNeeded(installed: st.version, force: false) }
             if Date().timeIntervalSince(lastAutoFetch) > 600 { await refreshAuto() }
         } else if case .starting = state {
             // keep "starting" until the PC answers or 2 minutes pass
@@ -318,6 +326,56 @@ final class AppModel: ObservableObject {
         c.token = ""; c.certPin = ""
         save(c)
         state = .notPaired
+    }
+
+    /// Keep the PC program as new as this app: compare with the latest release's pcagent.json, then send pcagent.exe
+    /// to the PC (it checks the SHA-256, swaps itself and restarts). Runs automatically when the PC is on, every ~6 hours.
+    func updateAgentIfNeeded(installed: String? = nil, force: Bool) async {
+        guard !agentUpdating, config.paired else { return }
+        agentChecked = Date()
+        agentUpdating = true
+        defer { agentUpdating = false }
+        do {
+            guard let current = installed ?? status?.version else { agentUpdateMsg = "PC đang tắt"; return }
+            var req = URLRequest(url: URL(string: "https://api.github.com/repos/Sabole023/stark-smart/releases/latest")!)
+            req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+            req.setValue("StarkSmart", forHTTPHeaderField: "User-Agent")
+            let (data, _) = try await URLSession.shared.data(for: req)
+            struct Asset: Decodable { let name: String; let browser_download_url: String }
+            struct Rel: Decodable { let assets: [Asset] }
+            let rel = try JSONDecoder().decode(Rel.self, from: data)
+            guard let infoURL = rel.assets.first(where: { $0.name == "pcagent.json" }).flatMap({ URL(string: $0.browser_download_url) }),
+                  let exeURL = rel.assets.first(where: { $0.name == "pcagent.exe" }).flatMap({ URL(string: $0.browser_download_url) }) else {
+                agentUpdateMsg = "Chương trình trên PC: \(current)"; return
+            }
+            struct Info: Decodable { let version: String; let sha256: String }
+            let info = try JSONDecoder().decode(Info.self, from: try await URLSession.shared.data(from: infoURL).0)
+            agentLatest = info.version
+            guard Self.newer(info.version, than: current) else {
+                agentUpdateMsg = "Chương trình trên PC: \(current) (mới nhất)"; return
+            }
+            agentUpdateMsg = "Đang tải bản PC \(info.version)…"
+            let exe = try await URLSession.shared.data(from: exeURL).0
+            let sum = SHA256.hash(data: exe).map { String(format: "%02x", $0) }.joined()
+            guard sum == info.sha256.lowercased() else { agentUpdateMsg = "Bản PC tải về bị lỗi (mã kiểm tra không khớp), sẽ thử lại sau"; return }
+            agentUpdateMsg = "Đang gửi bản \(info.version) sang PC…"
+            try await AgentClient(config).updateAgent(exe, sha256: sum)
+            agentUpdateMsg = "Đã cập nhật chương trình trên PC lên \(info.version) ✓ (PC tự khởi động lại chương trình)"
+            show("Đã cập nhật chương trình trên PC lên \(info.version)")
+            autoSynced = false // the restarted program gets the plan again
+        } catch {
+            agentUpdateMsg = "Chưa cập nhật được PC: \(error.localizedDescription)"
+            if force { show(agentUpdateMsg ?? "") }
+        }
+    }
+
+    static func newer(_ a: String, than b: String) -> Bool {
+        let x = a.split(separator: ".").map { Int($0) ?? 0 }, y = b.split(separator: ".").map { Int($0) ?? 0 }
+        for i in 0..<max(x.count, y.count) {
+            let p = i < x.count ? x[i] : 0, q = i < y.count ? y[i] : 0
+            if p != q { return p > q }
+        }
+        return false
     }
 
     func show(_ s: String) {

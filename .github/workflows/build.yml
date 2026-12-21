@@ -74,6 +74,10 @@ jobs:
           go vet ./... && go test ./...
           GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o package/pcagent.exe .
           cd package && zip -qr ../../out/StarkSmart-PC-Windows.zip .
+          cp pcagent.exe ../../out/pcagent.exe
+          V=$(grep -oE 'appVersion *= *"[^"]+"' ../config.go | grep -oE '[0-9][0-9.]*')
+          S=$(sha256sum pcagent.exe | cut -d' ' -f1)
+          printf '{"version":"%s","sha256":"%s"}\n' "$V" "$S" > ../../out/pcagent.json
 
       - name: SideStore source
         run: |
@@ -91,4 +95,5 @@ jobs:
             - **StarkSmart-Mac.zip**: giải nén, kéo "Stark Smart" vào Applications.
             - **StarkSmart-PC-Windows.zip**: chương trình cho PC Windows (giải nén, chạy `CAI DAT.bat`).
             - **source.json**: nguồn cập nhật cho SideStore.
+            - **pcagent.exe / pcagent.json**: app Mac tự cập nhật chương trình trên PC từ đây.
           files: out/*
