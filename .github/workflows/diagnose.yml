@@ -8,6 +8,9 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: write
+
 jobs:
   run:
     runs-on: macos-26
@@ -37,7 +40,16 @@ jobs:
           screencapture -x out/shot2.png || true
           log show --last 2m --predicate 'process == "Stark Smart"' --style compact > out/log.txt 2>&1 || true
           ls -la out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: diagnose
-          path: out
+      - name: Show results
+        run: |
+          cd out
+          echo "=== ps ==="; cat ps1.txt ps2.txt
+          echo "=== sample1 main thread ==="; awk '/Call graph:/,/Total number in stack/' sample1.txt | head -220
+          echo "=== sample2 heaviest ==="; awk '/Sort by top of stack/,0' sample2.txt | head -60
+          echo "=== log ==="; tail -60 log.txt
+      - name: Push screenshots to diag branch
+        run: |
+          cd out
+          git init -q -b diag && git config user.email ci@example.com && git config user.name ci
+          git add -A && git commit -qm "diag $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" diag
