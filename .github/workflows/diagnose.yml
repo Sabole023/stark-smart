@@ -1,0 +1,43 @@
+name: Diagnose Mac app
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to test (empty = latest)"
+        required: false
+        default: ""
+
+jobs:
+  run:
+    runs-on: macos-26
+    steps:
+      - name: Download app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.tag }}"
+          if [ -z "$TAG" ]; then gh release download -R ${{ github.repository }} -p StarkSmart-Mac.zip; else gh release download "$TAG" -R ${{ github.repository }} -p StarkSmart-Mac.zip; fi
+          ditto -x -k StarkSmart-Mac.zip app
+          xattr -dr com.apple.quarantine "app/Stark Smart.app" || true
+          sw_vers
+      - name: Launch, sample, screenshot
+        run: |
+          mkdir -p out
+          open "app/Stark Smart.app"
+          sleep 12
+          PID=$(pgrep -x "Stark Smart" | head -1)
+          echo "pid=$PID"
+          ps -o pid,%cpu,%mem,etime,command -p "$PID" | tee out/ps1.txt
+          screencapture -x out/shot1.png || true
+          sample "$PID" 6 -file out/sample1.txt || true
+          sleep 10
+          ps -o pid,%cpu,%mem,etime,command -p "$PID" | tee out/ps2.txt
+          sample "$PID" 4 -file out/sample2.txt || true
+          screencapture -x out/shot2.png || true
+          log show --last 2m --predicate 'process == "Stark Smart"' --style compact > out/log.txt 2>&1 || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagnose
+          path: out
