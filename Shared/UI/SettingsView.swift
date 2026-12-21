@@ -14,7 +14,6 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                ThemeSection()
                 Section {
                     LabeledContent("Tên", value: c.pcName)
                     TextField("Địa chỉ PC", text: $c.host).autocorrectionDisabled()

@@ -14,26 +14,26 @@ struct HomeView: View {
                 AutoBroView()
             } else {
             ScrollView {
-                VStack(spacing: 22) {
-                    if !model.occasion.greeting.isEmpty { greeting }
-                    hero
+                VStack(spacing: 14) {
+                    header
                     if case .notPaired = model.state {
                         PairView()
                     } else {
-                        actions
                         if let s = model.status?.schedule, let at = s.pendingAt, at > 0 { pendingCard(s, at: at) }
+                        actions
+                        infoGrid
                     }
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 18)
-                .padding(.bottom, 12)
-                .frame(maxWidth: 520)
+                .padding(.horizontal, 18)
+                .padding(.top, 10)
+                .padding(.bottom, 10)
+                .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
             }
             .safeAreaInset(edge: .bottom) { footer }
             }
         }
-        .tint(model.occasion.accent)
+        .tint(Theme.accent)
         .toolbar {
             if model.config.paired {
                 ToolbarItem(placement: .principal) {
@@ -84,17 +84,7 @@ struct HomeView: View {
         switch model.state { case .notPaired: 0; case .checking: 1; case .on: 2; case .off: 3; case .starting: 4 }
     }
 
-    private var background: some View {
-        LinearGradient(colors: [model.occasion.accent.opacity(0.22), .clear], startPoint: .top, endPoint: .center)
-            .ignoresSafeArea()
-    }
-
-    private var greeting: some View {
-        Text(model.occasion.greeting)
-            .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 14).padding(.vertical, 6)
-            .background(model.occasion.accent.opacity(0.18), in: Capsule())
-    }
+    private var background: some View { BrandBackground() }
 
     private var stateColor: Color {
         switch model.state {
@@ -114,30 +104,29 @@ struct HomeView: View {
         }
     }
 
-    private var hero: some View {
-        VStack(spacing: 14) {
-            ZStack(alignment: .bottomTrailing) {
-                Image(model.occasion.imageName)
-                    .resizable().interpolation(.high).scaledToFit()
-                    .frame(width: 128, height: 128)
-                    .shadow(color: .black.opacity(0.22), radius: 14, y: 8)
-                if model.config.paired {
-                    Image(systemName: stateSymbol)
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(.white)
-                        .frame(width: 34, height: 34)
-                        .background(stateColor, in: Circle())
-                        .overlay(Circle().stroke(.background, lineWidth: 3))
-                        .offset(x: 6, y: 6)
+    private var header: some View {
+        HStack(spacing: 14) {
+            Image("Logo")
+                .resizable().interpolation(.high).scaledToFit()
+                .frame(width: 62, height: 62)
+                .shadow(color: Brand.violet.opacity(0.45), radius: 12, y: 6)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(model.config.paired ? model.config.pcName : "Stark Smart")
+                    .font(.system(.title2, design: .rounded).weight(.bold))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                HStack(spacing: 7) {
+                    if model.config.paired { StatusDot(color: stateColor, pulsing: isLive) }
+                    statusLine.font(.callout)
                 }
             }
-            VStack(spacing: 4) {
-                Text(model.config.paired ? model.config.pcName : "Stark Smart")
-                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                    .lineLimit(1).minimumScaleFactor(0.6)
-                statusLine
-            }
+            Spacer(minLength: 0)
         }
+        .padding(14)
+        .glassSurface(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private var isLive: Bool {
+        switch model.state { case .on, .starting: true; default: false }
     }
 
     private var isStarting: Bool { if case .starting = model.state { return true }; return false }
@@ -168,51 +157,88 @@ struct HomeView: View {
         switch model.state {
         case .off, .checking:
             Button { model.wake() } label: {
-                Label(model.busy ?? "Bật máy", systemImage: "power")
-                    .font(.title3.weight(.semibold))
-                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+                VStack(spacing: 12) {
+                    PowerDrop(busy: model.busy != nil)
+                    Text(model.busy ?? "Bật máy").font(.headline)
+                        .foregroundStyle(.primary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 18)
+                .contentShape(Rectangle())
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
-            .tint(Theme.on)
+            .buttonStyle(BubbleButtonStyle(ring: true))
             .disabled(model.busy != nil)
             .keyboardShortcut(.defaultAction)
+            .glassSurface(RoundedRectangle(cornerRadius: 24, style: .continuous))
         case .starting:
-            VStack(spacing: 10) {
+            HStack(spacing: 14) {
                 ProgressView().controlSize(.regular)
-                Text("Windows thường lên sau 15–40 giây. App tự kiểm tra mỗi 3 giây.")
-                    .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Đang khởi động Windows").font(.headline)
+                    Text("Thường mất 15–40 giây, app tự kiểm tra mỗi 3 giây.").font(.callout).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
             }
-            .padding(.vertical, 8)
+            .padding(16)
+            .glassSurface(RoundedRectangle(cornerRadius: 24, style: .continuous))
         case .on:
-            HStack(spacing: 12) {
-                tile("Ngủ", "moon.fill", .indigo, "sleep")
-                tile("Khởi động lại", "arrow.clockwise", .orange, "restart")
-                tile("Tắt máy", "power", .red, "shutdown")
+            HStack(spacing: 10) {
+                tile("Ngủ", "moon.fill", Brand.indigo, "sleep")
+                tile("Khởi động lại", "arrow.clockwise", Brand.blue, "restart")
+                tile("Tắt máy", "power", Color(red: 0.93, green: 0.36, blue: 0.55), "shutdown")
             }
         case .notPaired:
             EmptyView()
         }
     }
 
-    /// A Control Center–style square button.
+    /// Four small facts so the window is useful at a glance instead of empty.
+    private var infoGrid: some View {
+        let cols = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+        return LazyVGrid(columns: cols, spacing: 10) {
+            if case .on(_, let since) = model.state {
+                TimelineView(.periodic(from: .now, by: 30)) { ctx in
+                    InfoTile(icon: "clock.fill", title: "Đã bật",
+                             value: since > 0 ? fmtDuration(max(0, Int64(ctx.date.timeIntervalSince1970) - since)) : "—")
+                }
+            } else {
+                InfoTile(icon: "clock.fill", title: "Kiểm tra lúc",
+                         value: model.lastChecked.map { $0.formatted(date: .omitted, time: .shortened) } ?? "—")
+            }
+            InfoTile(icon: "tag.fill", title: "AutoBro", value: nextHunt)
+            InfoTile(icon: "network", title: "IP trong nhà", value: model.status?.ip ?? (model.config.host.isEmpty ? "—" : model.config.host))
+            InfoTile(icon: "globe", title: "Từ xa",
+                     value: model.config.remoteHost != nil ? "Đã bật" : (model.config.wakeHost.isEmpty ? "Chỉ trong nhà" : "Chỉ bật máy"))
+        }
+    }
+
+    private var nextHunt: String {
+        guard model.auto.enabled else { return "Đang tắt" }
+        guard let e = model.upcoming.first else { return "Chưa có lịch" }
+        let cal = Calendar.current
+        let day = cal.isDateInToday(e.date) ? "hôm nay" : (cal.isDateInTomorrow(e.date) ? "mai" : e.date.formatted(.dateTime.day().month(.twoDigits)))
+        return "\(e.date.addingTimeInterval(10 * 60).formatted(date: .omitted, time: .shortened)) \(day)"
+    }
+
+    /// A Control Center–style square button with the water-bubble press.
     private func tile(_ title: String, _ icon: String, _ color: Color, _ action: String) -> some View {
         Button { confirm = action } label: {
-            VStack(spacing: 10) {
+            VStack(spacing: 9) {
                 Image(systemName: icon)
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 44, height: 44)
                     .background(color.gradient, in: Circle())
-                Text(title).font(.callout.weight(.medium)).foregroundStyle(.primary)
+                    .overlay(Circle().fill(LinearGradient(colors: [.white.opacity(0.45), .clear], startPoint: .top, endPoint: .center)).padding(2))
+                    .shadow(color: color.opacity(0.45), radius: 8, y: 4)
+                Text(title).font(.callout.weight(.medium)).foregroundStyle(.primary).lineLimit(1).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
             .glassSurface(RoundedRectangle(cornerRadius: 22, style: .continuous), interactive: true)
             .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(BubbleButtonStyle(cornerRadius: 22))
         .disabled(model.busy != nil)
     }
 
@@ -226,13 +252,12 @@ struct HomeView: View {
             }
             Spacer()
             Button("Làm mới") { model.refreshNow() }
-                .buttonStyle(.borderless)
+                .buttonStyle(BubbleButtonStyle())
                 .disabled(model.isChecking || !model.config.paired)
         }
         .font(.caption)
         .foregroundStyle(.secondary)
-        .padding(.horizontal, 20).padding(.vertical, 10)
-        .background(.bar)
+        .padding(.horizontal, 20).padding(.vertical, 8)
     }
 
     private var confirmTitle: String {
@@ -249,11 +274,74 @@ struct HomeView: View {
             }
             if let why = s.pendingWhy, !why.isEmpty { Text(why).font(.caption).foregroundStyle(.secondary) }
             HStack {
-                Button("Hoãn 15 phút") { model.answerPending("snooze") }
-                Button(verb.capitalized + " ngay") { model.answerPending("now") }
-                Button("Giữ bật") { model.answerPending("cancel") }
+                Button("Hoãn 15 phút") { model.answerPending("snooze") }.glassButton()
+                Button(verb.capitalized + " ngay") { model.answerPending("now") }.glassButton()
+                Button("Giữ bật") { model.answerPending("cancel") }.glassButton(prominent: true)
             }
-            .buttonStyle(.bordered)
+        }
+    }
+}
+
+/// The big power button: a glossy water drop in the logo's colours.
+private struct PowerDrop: View {
+    let busy: Bool
+    var body: some View {
+        ZStack {
+            Circle().fill(Brand.gradient)
+            Circle().fill(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0)], startPoint: .top, endPoint: .center))
+                .padding(5)
+            Circle().strokeBorder(.white.opacity(0.35), lineWidth: 1)
+            if busy {
+                ProgressView().controlSize(.large).tint(.white)
+            } else {
+                Image(systemName: "power").font(.system(size: 40, weight: .semibold)).foregroundStyle(.white)
+            }
+        }
+        .frame(width: 112, height: 112)
+        .shadow(color: Brand.violet.opacity(0.5), radius: 22, y: 10)
+    }
+}
+
+/// Small glass fact card: icon, title, value.
+struct InfoTile: View {
+    let icon: String
+    let title: String
+    let value: String
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 30, height: 30)
+                .background(Brand.gradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.caption).foregroundStyle(.secondary)
+                Text(value).font(.callout.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.75)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .glassSurface(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+}
+
+/// Status light; breathes while the PC is on or starting.
+struct StatusDot: View {
+    let color: Color
+    let pulsing: Bool
+    @State private var big = false
+    var body: some View {
+        ZStack {
+            if pulsing {
+                Circle().fill(color.opacity(0.35)).frame(width: 16, height: 16)
+                    .scaleEffect(big ? 1 : 0.5).opacity(big ? 0 : 1)
+            }
+            Circle().fill(color).frame(width: 8, height: 8)
+        }
+        .frame(width: 16, height: 16)
+        .onAppear {
+            guard pulsing else { return }
+            withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { big = true }
         }
     }
 }

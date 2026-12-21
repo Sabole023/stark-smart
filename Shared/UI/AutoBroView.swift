@@ -14,13 +14,13 @@ struct AutoBroView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
+            VStack(spacing: 12) {
                 huntCard
                 macCard
                 pcCard
                 taskCard
             }
-            .padding(.horizontal, 20).padding(.vertical, 16)
+            .padding(.horizontal, 18).padding(.vertical, 10)
             .frame(maxWidth: 560).frame(maxWidth: .infinity)
         }
         .sheet(isPresented: $showCalendar) { SaleCalendarView().environmentObject(model) }
@@ -150,7 +150,7 @@ struct ClaudeTaskSheet: View {
                     #endif
                     copied = true
                 }
-                .buttonStyle(.borderedProminent)
+                .glassButton(prominent: true)
                 Spacer()
                 Button("Đóng") { dismiss() }
             }

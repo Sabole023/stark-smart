@@ -178,10 +178,7 @@ final class AppModel: ObservableObject {
 
     /// Re-pick the mascot (auto by date, or the user's choice) and update the Dock icon.
     func applyTheme() {
-        occasion = ThemeStore.current
-        #if os(macOS)
-        ThemeStore.applyDockIcon(occasion)
-        #endif
+        occasion = ThemeStore.current // the Dock icon is now the app logo (no more seasonal cats)
     }
 
     /// The "Làm mới" button / ⌘R: check right now, then keep checking every 3 s for a minute.

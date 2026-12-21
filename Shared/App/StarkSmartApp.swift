@@ -24,12 +24,12 @@ struct StarkSmartApp: App {
         #if os(macOS)
         WindowGroup {
             root
-                .frame(minWidth: 400, idealWidth: 420, minHeight: 580, idealHeight: 620)
+                .frame(minWidth: 400, idealWidth: 430, minHeight: 520, idealHeight: 560)
                 .navigationTitle("")
         }
         .windowResizability(.contentMinSize)
         .windowToolbarStyle(.unified(showsTitle: false))
-        .defaultSize(width: 420, height: 620)
+        .defaultSize(width: 430, height: 560)
         .onChange(of: phase) { p in
             if p == .active { model.start() }
         }
@@ -65,7 +65,7 @@ struct MenuBarContent: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-                Image(model.occasion.imageName).resizable().scaledToFit().frame(width: 34, height: 34)
+                Image("Logo").resizable().interpolation(.high).scaledToFit().frame(width: 34, height: 34)
                 Text(model.config.paired ? model.config.pcName : "Stark Smart").font(.headline)
             }
             switch model.state {
@@ -85,7 +85,7 @@ struct MenuBarContent: View {
             case .off:
                 Label("Đang tắt / ngủ", systemImage: "moon.zzz.fill").foregroundStyle(Theme.off)
                 Button { model.wake() } label: { Label("Bật PC", systemImage: "power").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent).tint(Theme.on)
+                    .glassButton(prominent: true)
             }
             Divider()
             HStack {

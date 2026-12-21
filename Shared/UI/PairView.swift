@@ -43,9 +43,9 @@ struct PairView: View {
                     Task { @MainActor in working = false; error = err; if err == nil { model.show("Đã ghép nối ✓") } }
                 }
             } label: {
-                HStack { if working { ProgressView() }; Text("Ghép nối") }.frame(maxWidth: .infinity)
+                HStack { if working { ProgressView().controlSize(.small) }; Text("Ghép nối") }.frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .glassButton(prominent: true)
             .disabled(working || host.isEmpty || pin.count < 4)
         }
         .onAppear { if host.isEmpty { host = model.config.host } }
