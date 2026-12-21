@@ -139,7 +139,8 @@ enum ShopeeHunt {
             guard let day = SaleCalendar.day(d) else { return false }
             return day.big || (s.vip && day.vipBig == true)
         }
-        return ruleSaleDay(d)
+        // Stick to the shared Stark Link calendar: beyond what it has checked, no hunt (rules only without any calendar).
+        return SaleCalendar.file.days.isEmpty && ruleSaleDay(d)
     }
 
     static func huntHours(_ d: Date, _ s: AutoBroSettings) -> [Int]? {
@@ -154,11 +155,14 @@ enum ShopeeHunt {
         var out: [AutoEvent] = []
         let start = cal.startOfDay(for: now)
         for i in 0...(days + 1) {
-            guard let day = cal.date(byAdding: .day, value: i, to: start), isSaleDay(day, s) else { continue }
-            // Every voucher hour listed for the day (e.g. 0h, 9h, 12h, 15h, 18h, 20h, 21h); Claude runs 10 minutes before.
-            let hours = Array(Set((huntHours(day, s) ?? [0, 12, 21]).filter { (0...23).contains($0) })).sorted()
-            let vipTag = s.vip && !(SaleCalendar.day(day)?.vip ?? []).isEmpty ? " · VIP" : ""
+            guard let day = cal.date(byAdding: .day, value: i, to: start) else { continue }
+            // Every voucher hour of a sale day in the calendar (e.g. 0h, 9h, 12h, 15h, 18h, 20h); Claude runs 10 minutes before.
+            // Plus 12h EVERY day (ShopeeVIP codes at noon) when "Tôi có ShopeeVIP" is on.
+            let saleHours = isSaleDay(day, s) ? (huntHours(day, s) ?? [0, 12]) : []
+            let hours = Array(Set((saleHours + (s.vip ? [12] : [])).filter { (0...23).contains($0) })).sorted()
+            let dayVip = s.vip && !(SaleCalendar.day(day)?.vip ?? []).isEmpty
             for h in hours {
+                let vipTag = !saleHours.contains(h) ? " · VIP hằng ngày" : (dayVip ? " · VIP" : "")
                 if h == 0 && !s.night { continue }
                 guard let target = cal.date(bySettingHour: h, minute: 0, second: 0, of: day),
                       let run = cal.date(byAdding: .minute, value: -10, to: target), run > now,
