@@ -35,7 +35,7 @@ struct SaleCalendarView: View {
             details
             Spacer(minLength: 0)
             HStack {
-                Text(model.calendarError ?? "Cập nhật mỗi thứ Hai · \(SaleCalendar.file.updatedAt.prefix(10))")
+                Text(model.calendarError ?? "Lịch chung với Stark Link · cập nhật \(SaleCalendar.file.updatedAt.prefix(16).replacingOccurrences(of: "T", with: " "))")
                     .font(.caption).foregroundStyle(model.calendarError == nil ? Color.secondary : Color.orange)
                 Spacer()
                 Button("Tải lại") { Task { await model.refreshCalendar(force: true) } }

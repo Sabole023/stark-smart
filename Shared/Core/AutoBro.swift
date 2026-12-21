@@ -25,7 +25,10 @@ struct SaleCalendarFile: Codable {
 }
 
 enum SaleCalendar {
-    static let url = URL(string: "https://raw.githubusercontent.com/Sabole023/stark-smart/sale-data/sale-calendar.json")!
+    /// The one shared calendar: Stark Link (Ken's phone) and this app read the same file, so both plan the same slots.
+    static let url = URL(string: "https://api.github.com/repos/Sabole023/stark-smart/contents/sale-calendar.json?ref=sale-data")!
+    /// Same file through GitHub's file CDN (may lag a few minutes); used if the API is busy.
+    static let rawURL = URL(string: "https://raw.githubusercontent.com/Sabole023/stark-smart/sale-data/sale-calendar.json")!
     private static let key = "sale.calendar", dayKey = "sale.fetchedDay"
 
     static var file: SaleCalendarFile {
@@ -57,10 +60,16 @@ enum SaleCalendar {
         let slotKey = "\(ymd(now))#\(w ?? -1)"
         if !force, !file.days.isEmpty, w == nil || Shared.defaults.string(forKey: dayKey) == slotKey { return (nil, false) }
         do {
-            var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-            req.setValue("StarkSmart", forHTTPHeaderField: "User-Agent")
-            let (data, resp) = try await URLSession.shared.data(for: req)
-            guard (resp as? HTTPURLResponse)?.statusCode == 200 else { return ("Không tải được lịch sale", false) }
+            func get(_ u: URL) async throws -> (Data, Int) {
+                var req = URLRequest(url: u, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+                req.setValue("StarkSmart", forHTTPHeaderField: "User-Agent")
+                req.setValue("application/vnd.github.raw+json", forHTTPHeaderField: "Accept")
+                let (d, r) = try await URLSession.shared.data(for: req)
+                return (d, (r as? HTTPURLResponse)?.statusCode ?? 0)
+            }
+            var (data, code) = try await get(url)
+            if code != 200 { (data, code) = try await get(rawURL) }
+            guard code == 200 else { return ("Không tải được lịch sale", false) }
             _ = try JSONDecoder().decode(SaleCalendarFile.self, from: data)
             let changed = data != Shared.defaults.data(forKey: key)
             Shared.defaults.set(data, forKey: key)
