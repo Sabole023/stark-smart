@@ -62,7 +62,7 @@ struct HomeView: View {
         .overlay(alignment: .bottom) {
             if let t = model.toast {
                 Text(t).font(.callout.weight(.medium)).padding(.horizontal, 16).padding(.vertical, 10)
-                    .background(.regularMaterial, in: Capsule())
+                    .glassSurface(Capsule())
                     .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
                     .padding(.bottom, 56)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -209,9 +209,8 @@ struct HomeView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(.primary.opacity(0.06)))
-            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .glassSurface(RoundedRectangle(cornerRadius: 22, style: .continuous), interactive: true)
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(model.busy != nil)

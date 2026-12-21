@@ -34,7 +34,7 @@ struct AutoBroView: View {
     private var huntCard: some View {
         Card {
             HStack {
-                Label("Săn mã Shopee", systemImage: "tag.fill").font(.headline)
+                TipTitle(title: "Săn mã Shopee", systemImage: "tag.fill", tip: "PC săn ở mọi khung giờ có trong lịch sale (chung với Stark Link), vd 9h, 12h, 15h, 18h, 20h. Các khung ban ngày săn xong luôn cho PC ngủ; khung 0h làm theo lựa chọn \"Sau khung 0h\". Nếu Claude không báo xong, PC tự ngủ lại sau thời gian đã chọn.", font: .headline)
                 Spacer()
                 Toggle("", isOn: Binding(get: { s.enabled }, set: { v in update { $0.enabled = v } })).labelsHidden().toggleStyle(.switch)
             }
@@ -48,9 +48,7 @@ struct AutoBroView: View {
                     Text("Tắt hẳn").tag("shutdown")
                     Text("Cho PC ngủ").tag("sleep")
                 }
-                Text("PC săn ở mọi khung giờ có trong lịch sale (vd 9h, 12h, 15h, 18h, 20h). Các khung ban ngày săn xong luôn cho PC ngủ, không tắt máy.")
-                    .font(.caption).foregroundStyle(.secondary)
-                Picker("Nếu Claude không báo xong, PC ngủ lại sau", selection: Binding(get: { s.sleepAfter }, set: { v in update { $0.sleepAfter = v } })) {
+                Picker("PC tự ngủ nếu Claude không báo", selection: Binding(get: { s.sleepAfter }, set: { v in update { $0.sleepAfter = v } })) {
                     Text("20 phút").tag(20); Text("40 phút").tag(40); Text("Để PC bật").tag(0)
                 }
                 HStack(spacing: 6) {
@@ -63,19 +61,17 @@ struct AutoBroView: View {
                 Button { showCalendar = true } label: { Label("Lịch sale", systemImage: "calendar") }
                 Button { showVouchers = true } label: { Label("Voucher đã nhận", systemImage: "ticket") }
             }
-            .buttonStyle(.bordered)
+            .glassButton()
         }
     }
 
     private var macCard: some View {
         Card {
-            Label("Mac bật PC giùm", systemImage: "laptopcomputer").font(.headline)
-            Toggle("Trước mỗi khung săn, nếu PC đang tắt thì Mac gửi lệnh bật", isOn: Binding(get: { s.macWakes }, set: { v in update { $0.macWakes = v } }))
+            TipTitle(title: "Mac bật PC giùm", systemImage: "laptopcomputer", tip: "Trước mỗi khung săn, nếu PC đang tắt thì Mac gửi lệnh bật. Mac phải đang thức (không gập máy) thì mới gửi được. PC đang Ngủ thì tự dậy đúng giờ, không cần Mac – nên chọn \"Cho PC ngủ\" thay vì tắt hẳn.", font: .headline)
+            Toggle("Bật PC trước mỗi khung săn", isOn: Binding(get: { s.macWakes }, set: { v in update { $0.macWakes = v } }))
             #if os(macOS)
             LaunchAtLoginToggle()
             #endif
-            Text("Mac phải đang thức (không gập máy) thì mới gửi được. PC đang Ngủ thì tự dậy đúng giờ, không cần Mac – nên chọn \"Cho PC ngủ\" thay vì tắt hẳn.")
-                .font(.caption).foregroundStyle(.secondary)
         }
     }
 
@@ -90,9 +86,12 @@ struct AutoBroView: View {
                 row("Đã đăng nhập Windows", (st.user ?? "").isEmpty == false)
                 HStack { row("Chrome đang mở", st.chrome == true); Spacer(); if st.chrome != true { Button("Mở") { model.launchOnPC("chrome") } } }
                 HStack { row("Claude đang mở", st.claude == true); Spacer(); if st.claude != true { Button("Mở") { model.launchOnPC("claude") } } }
-                Toggle("Thức dậy vào thẳng Windows (không hỏi mật khẩu)", isOn: Binding(get: { st.noPasswordOnWake == true }, set: { model.setNoPassword($0) }))
-                Text("Bật từ tắt hẳn: cần Autologon trên PC để Windows tự đăng nhập (bạn tự nhập mật khẩu Windows vào Autologon).")
-                    .font(.caption).foregroundStyle(.secondary)
+                Toggle(isOn: Binding(get: { st.noPasswordOnWake == true }, set: { model.setNoPassword($0) })) {
+                    HStack(spacing: 6) {
+                        Text("Thức dậy vào thẳng Windows")
+                        InfoTip("Không hỏi mật khẩu khi PC thức dậy từ Ngủ. Bật từ tắt hẳn: cần Autologon trên PC để Windows tự đăng nhập (bạn tự nhập mật khẩu Windows vào Autologon).")
+                    }
+                }
             } else {
                 Text("Bật PC để xem PC đã sẵn sàng chưa.").font(.callout).foregroundStyle(.secondary)
             }
@@ -105,11 +104,9 @@ struct AutoBroView: View {
 
     private var taskCard: some View {
         Card {
-            Label("Tác vụ Claude trên PC", systemImage: "sparkles").font(.headline)
-            Text("Người bấm lưu mã là Claude chạy trên PC (Chrome đã đăng nhập Shopee). Tạo một tác vụ theo lịch trong app Claude trên PC (tài khoản Claude của bạn) với nội dung có sẵn, chạy mỗi ngày lúc 8:50, 11:50, 14:50, 17:50, 18:50, 19:50, 20:50, 23:50 (trước các giờ Shopee hay tung mã; giờ nào không có khung săn thì tác vụ tự dừng ngay).")
-                .font(.callout).foregroundStyle(.secondary)
+            TipTitle(title: "Tác vụ Claude trên PC", systemImage: "sparkles", tip: "Người bấm lưu mã là Claude chạy trên PC (Chrome đã đăng nhập Shopee). Tạo một tác vụ theo lịch trong app Claude trên PC (tài khoản Claude của bạn) với nội dung có sẵn, chạy mỗi ngày lúc 8:50, 11:50, 14:50, 17:50, 18:50, 19:50, 20:50, 23:50 (trước các giờ Shopee hay tung mã; giờ nào không có khung săn thì tác vụ tự dừng ngay).", font: .headline)
             Button { showTask = true } label: { Label("Xem và sao chép nội dung tác vụ", systemImage: "doc.on.doc") }
-                .buttonStyle(.bordered)
+                .glassButton()
         }
     }
 }

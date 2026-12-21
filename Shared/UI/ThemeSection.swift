@@ -26,9 +26,7 @@ struct ThemeSection: View {
                     .onChange(of: birthday) { _ in save() }
             }
         } header: {
-            Text("Giao diện")
-        } footer: {
-            Text("Tự động: đổi mèo và icon trên Dock theo dịp lễ, mùa trong năm (Tết, Trung thu, Giáng sinh, 20/10…).")
+            TipTitle(title: "Giao diện", tip: "Tự động: đổi mèo và icon trên Dock theo dịp lễ, mùa trong năm (Tết, Trung thu, Giáng sinh, 20/10…).")
         }
     }
 

@@ -135,9 +135,7 @@ struct UpdateSection: View {
                 if let s = model.agentUpdateMsg { Text(s).font(.caption).foregroundStyle(.secondary) }
             }
         } header: {
-            Text("Cập nhật")
-        } footer: {
-            Text("App tự kiểm tra bản mới trên GitHub mỗi 6 giờ; bật tự động thì tự tải, cài và mở lại (vài giây). Chương trình trên PC cũng được app tự cập nhật mỗi khi PC bật (kể cả khi ở ngoài, nếu đã bật Điều khiển qua internet).")
+            TipTitle(title: "Cập nhật", tip: "App tự kiểm tra bản mới trên GitHub mỗi 6 giờ; bật tự động thì tự tải, cài và mở lại (vài giây). Chương trình trên PC cũng được app tự cập nhật mỗi khi PC bật (kể cả khi ở ngoài, nếu đã bật Điều khiển qua internet).")
         }
     }
 }

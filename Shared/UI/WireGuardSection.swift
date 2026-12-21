@@ -30,9 +30,7 @@ struct WireGuardSection: View {
             }
             if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
         } header: {
-            Text("Bật từ mọi nơi (WireGuard trong app)")
-        } footer: {
-            Text("Bấm Bật PC ở đâu cũng được (4G/5G, Wi-Fi khác): app tự mở đường hầm WireGuard riêng về router rồi tắt, không bật VPN của máy. Lấy cấu hình ở router ASUS: VPN → VPN Server → WireGuard → client. Nhớ lưu.")
+            TipTitle(title: "WireGuard trong app · tuỳ chọn", tip: "Chỉ khi router có WireGuard (vd ASUS: VPN → VPN Server → WireGuard → client). App tự mở đường hầm riêng về router rồi tắt, không bật VPN của máy. Router không có WireGuard thì để trống.")
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data, .plainText, .item]) { result in
             guard case .success(let url) = result else { return }
