@@ -32,10 +32,13 @@ enum Wake {
         if !cfg.host.isEmpty { // works while the router still remembers the PC (iPhone can't broadcast)
             if (try? sendUDP(pkt, host: cfg.host, port: 9, broadcast: false)) != nil { sent = true }
         }
+        var sentRemote = false
         if !cfg.wakeHost.isEmpty {
-            do { try sendUDP(pkt, host: cfg.wakeHost, port: UInt16(clamping: cfg.wakePort), broadcast: false); sent = true }
+            do { try sendUDP(pkt, host: cfg.wakeHost, port: UInt16(clamping: cfg.wakePort), broadcast: false); sent = true; sentRemote = true }
             catch { errors.append(error.localizedDescription) }
         }
+        // Sent to the public address + port: that is the way for routers without SSH / WireGuard. Don't nag about the router.
+        if sentRemote && !cfg.routerReady { return nil }
         if cfg.routerReady {
             let cmd = cfg.sshCommand.replacingOccurrences(of: "{MAC}", with: cfg.mac.uppercased())
             let hasWG = !cfg.wgConf.isEmpty
@@ -54,10 +57,11 @@ enum Wake {
                 ? "Không vào được router (\(lastError))."
                 : "Không vào được router. Ở ngoài nhà: nhập cấu hình WireGuard trong Cài đặt để bật từ mọi nơi."
             if !sent { throw AgentError(code: 0, message: hint) }
+            if sentRemote { return nil } // the public address + port got the packet anyway
             return "Đã gửi lệnh trong mạng hiện tại. " + hint
         }
         if !cfg.wgConf.isEmpty || cfg.wakeMethod == .routerSSH {
-            let hint = "Chưa điền tên đăng nhập và mật khẩu router trong Cài đặt, nên chỉ bật được khi đang ở mạng nhà."
+            let hint = "Ở ngoài nhà: điền Địa chỉ (IP công cộng / DDNS) + port UDP 9 trong Cài đặt (router mở port UDP 9 về PC), hoặc thông tin đăng nhập router nếu router có SSH."
             if !sent { throw AgentError(code: 0, message: hint) }
             return hint
         }

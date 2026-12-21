@@ -8,6 +8,8 @@ struct SettingsView: View {
     @State private var routerTesting = false
     @State private var showTransfer = false
     @State private var confirmUnpair = false
+    @State private var remoteMsg: String?
+    @State private var remoteTesting = false
 
     var body: some View {
         NavigationStack {
@@ -25,6 +27,24 @@ struct SettingsView: View {
                     Text("Bật máy trong mạng nhà")
                 } footer: {
                     Text("Mac gửi broadcast; iPhone gửi thẳng tới IP của PC. Chỉ chạy khi đang ở cùng mạng với PC.")
+                }
+                Section {
+                    TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
+                    TextField("Port UDP bật máy", value: $c.wakePort, format: .number)
+                    Toggle("Điều khiển qua internet", isOn: $c.remoteControl)
+                    if c.remoteControl {
+                        TextField("Port TCP của PC", value: $c.remotePort, format: .number)
+                    }
+                    Button(remoteTesting ? "Đang thử…" : "Thử kết nối từ ngoài") {
+                        remoteTesting = true; remoteMsg = nil
+                        let cfg = c
+                        Task { remoteMsg = await PC.testRemote(cfg); remoteTesting = false }
+                    }.disabled(remoteTesting || c.wakeHost.isEmpty)
+                    if let remoteMsg { Text(remoteMsg).font(.footnote).foregroundStyle(.secondary) }
+                } header: {
+                    Text("Ở ngoài nhà · router mở port (không cần SSH / WireGuard)")
+                } footer: {
+                    Text("Bật máy từ xa: router mở port UDP (thường là 9) về PC. Điều khiển qua internet (xem trạng thái, Ngủ, Tắt): trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" và router mở port TCP 8765 về PC. Nên dùng tên DDNS vì IP nhà hay đổi. Nên bấm Thử khi đang dùng 4G hoặc mạng ngoài.")
                 }
                 Section {
                     TextField("Địa chỉ router (để trống = \(c.routerHost.isEmpty ? "192.168.50.1" : c.routerHost))", text: $c.sshHost).autocorrectionDisabled()
@@ -45,24 +65,13 @@ struct SettingsView: View {
                     }.disabled(routerTesting)
                     if let routerMsg { Text(routerMsg).font(.footnote).foregroundStyle(.secondary) }
                 } header: {
-                    Text("Nhờ router (SSH) · chắc chắn nhất")
+                    Text("Nhờ router (SSH) · chỉ khi router có SSH, không thì để trống")
                 } footer: {
                     Text(c.routerReady ? "Router ASUS: SSH bật ở Quản trị → Hệ thống (chỉ trong mạng nội bộ). Tên và mật khẩu giống lúc đăng nhập trang router."
-                                       : "⚠️ Cần tên đăng nhập + mật khẩu router (giống lúc đăng nhập trang quản trị router) thì mới bật máy từ ngoài nhà được.")
+                                       : (c.wakeHost.isEmpty ? "Không bắt buộc. Router không có SSH (vd VNPT iGate) thì dùng mục \"Ở ngoài nhà\" phía trên."
+                                                             : "Không cần: đã dùng Địa chỉ + port phía trên để bật máy từ ngoài."))
                 }
                 WireGuardSection(conf: $c.wgConf, config: c)
-                Section {
-                    TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
-                    TextField("Port UDP bật máy", value: $c.wakePort, format: .number)
-                    Toggle("Điều khiển qua internet", isOn: $c.remoteControl)
-                    if c.remoteControl {
-                        TextField("Port TCP của PC", value: $c.remotePort, format: .number)
-                    }
-                } header: {
-                    Text("Địa chỉ + port (tuỳ chọn)")
-                } footer: {
-                    Text("Bật máy từ xa: router mở port UDP (thường là 9) về PC. Điều khiển qua internet (xem trạng thái, Ngủ, Tắt): trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" và router mở port TCP 8765 về PC. Nên dùng tên DDNS vì IP nhà hay đổi.")
-                }
                 #if os(macOS)
                 UpdateSection()
                 Section {

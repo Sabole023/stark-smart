@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 /// The few things both the app and the widget do.
 enum PC {
@@ -16,6 +17,54 @@ enum PC {
         let hint = try await Wake.send()
         Store.lastSeen = LastSeen(on: false, at: Date())
         return hint
+    }
+
+    /// Settings → "Thử kết nối từ ngoài": reach the PC program through the public address + TCP port (router port forward).
+    /// Works paired or not: an unpaired app gets "không được phép" from the PC, which still proves the way is open.
+    static func testRemote(_ cfg: Config) async -> String {
+        let host = cfg.wakeHost.trimmingCharacters(in: .whitespaces)
+        guard !host.isEmpty else { return "Chưa điền Địa chỉ (IP công cộng / DDNS)." }
+        let port = cfg.remotePort
+        let paired = !cfg.token.isEmpty
+        guard let url = URL(string: "https://\(host):\(port)" + (paired ? "/api/status" : "/api/ping")) else { return "Địa chỉ không hợp lệ." }
+        var r = URLRequest(url: url, timeoutInterval: 8)
+        if paired { r.setValue("Bearer \(cfg.token)", forHTTPHeaderField: "Authorization") }
+        let s = URLSession(configuration: .ephemeral, delegate: AnyCert(), delegateQueue: nil)
+        defer { s.finishTasksAndInvalidate() }
+        do {
+            let (data, resp) = try await s.data(for: r)
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            let msg = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String ?? ""
+            switch code {
+            case 200..<300:
+                return paired ? "✅ Kết nối từ ngoài OK: PC trả lời qua \(host):\(port)." : "✅ Có tới được PC qua \(host):\(port) (đang ở mạng nhà?)."
+            case 403 where !paired:
+                return "✅ Đường từ ngoài đã thông: PC trả lời qua \(host):\(port). Ghép nối lại khi ở nhà là dùng được ở mọi mạng."
+            case 403:
+                return "PC từ chối kết nối từ ngoài: trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" (quyền Administrator)."
+            case 401:
+                return "PC trả lời nhưng mã truy cập không khớp: ghép nối lại khi ở nhà."
+            case 429:
+                return "PC tạm chặn vì thử sai nhiều lần, thử lại sau 30 phút."
+            default:
+                return "PC trả lời lỗi \(code) \(msg)"
+            }
+        } catch let e as URLError {
+            switch e.code {
+            case .timedOut:
+                return "❌ Quá thời gian, không tới được \(host):\(port). Kiểm tra: PC đang bật; router mở port TCP \(port) về đúng IP trong nhà của PC (nếu router hỏi chọn WAN thì chọn đường Internet). Nếu đang ở mạng nhà, hãy thử bằng 4G vì nhiều router không cho vòng ngược từ trong ra IP công cộng."
+            case .cannotConnectToHost:
+                return "❌ Bị từ chối ở cổng \(port): router chưa mở port TCP \(port), hoặc mở về sai IP của PC."
+            case .cannotFindHost, .dnsLookupFailed:
+                return "❌ Không tìm thấy địa chỉ \(host). Kiểm tra lại IP / tên DDNS."
+            case .notConnectedToInternet:
+                return "Mac đang không có internet."
+            default:
+                return "❌ \(e.localizedDescription)"
+            }
+        } catch {
+            return "❌ \(error.localizedDescription)"
+        }
     }
 
     /// Settings → "Thử": reach the router through the in-app tunnel, then log in if we can.
@@ -59,5 +108,24 @@ enum PC {
     static func power(_ action: String) async throws {
         try await AgentClient().power(action)
         Store.lastSeen = LastSeen(on: false, at: Date())
+    }
+}
+
+
+/// Only for the reachability test: accept the PC's self-signed certificate (no token is sent when unpaired;
+/// when paired, the token only goes to the PC whose certificate matches the one learned at pairing).
+private final class AnyCert: NSObject, URLSessionDelegate {
+    func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
+                    completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        guard let trust = challenge.protectionSpace.serverTrust else { completionHandler(.performDefaultHandling, nil); return }
+        let pin = Store.config.certPin.lowercased()
+        if !pin.isEmpty, !Store.config.token.isEmpty,
+           let chain = SecTrustCopyCertificateChain(trust) as? [SecCertificate], let leaf = chain.first {
+            let der = SecCertificateCopyData(leaf) as Data
+            let got = SHA256.hash(data: der).map { String(format: "%02x", $0) }.joined()
+            completionHandler(got == pin ? .useCredential : .cancelAuthenticationChallenge, got == pin ? URLCredential(trust: trust) : nil)
+            return
+        }
+        completionHandler(.useCredential, URLCredential(trust: trust))
     }
 }
