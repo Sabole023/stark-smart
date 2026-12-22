@@ -192,7 +192,7 @@ struct SettingsScreen: View {
                             }
                         }
                     } label: {
-                        HStack(spacing: 6) { Text(Lang.current.name); Image(systemName: "chevron.right").font(.caption.weight(.bold)) }
+                        Text(Lang.current.name)
                             .font(.callout).foregroundStyle(.secondary)
                     }
                     .menuStyle(.borderlessButton)

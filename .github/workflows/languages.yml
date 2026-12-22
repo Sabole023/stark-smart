@@ -28,12 +28,25 @@ jobs:
             osascript -e 'tell application "System Events" to tell process "Stark Smart" to set size of window 1 to {380, 760}' || true
             osascript -e 'tell application "Stark Smart" to activate' || true
             sleep 2; screencapture -x -R40,40,380,760 out/$l-1home.png
-            cliclick c:320,210 || true; sleep 2; screencapture -x -R40,40,380,760 out/$l-2autobro.png
+            cliclick c:316,177 || true; sleep 4; screencapture -x -R40,40,380,760 out/$l-2autobro.png
             osascript -e 'tell application "System Events" to keystroke "," using command down' || true
             sleep 2; screencapture -x -R40,40,380,760 out/$l-3settings.png
-            screencapture -x out/$l-full.png
+            cliclick c:200,250 || true; sleep 2; screencapture -x -R40,40,380,760 out/$l-4general.png
             pkill -x "Stark Smart" || true; sleep 2
           done
+          # switch while running: English -> next item in the menu
+          defaults write $D app.lang en
+          open "app/Stark Smart.app"; sleep 9
+          osascript -e 'tell application "System Events" to tell process "Stark Smart" to set position of window 1 to {40, 40}' || true
+          osascript -e 'tell application "System Events" to tell process "Stark Smart" to set size of window 1 to {380, 760}' || true
+          osascript -e 'tell application "Stark Smart" to activate' || true
+          osascript -e 'tell application "System Events" to keystroke "," using command down' || true
+          sleep 2; cliclick c:330,612 || true; sleep 2; screencapture -x out/switch-1menu.png
+          osascript -e 'tell application "System Events" to key code 125' || true
+          for i in 1 2 3; do osascript -e 'tell application "System Events" to key code 125'; sleep 0.3; done
+          osascript -e 'tell application "System Events" to key code 36' || true
+          sleep 3; screencapture -x out/switch-2after.png
+          defaults read $D app.lang | tee out/switch-lang.txt
           ls -la out
       - name: Push screenshots
         run: |
