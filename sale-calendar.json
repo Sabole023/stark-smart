@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T07:45:00+07:00",
+ "updatedAt": "2026-12-22T09:10:00+07:00",
  "from": "2026-12-01",
  "to": "2027-01-31",
  "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026; lịch sale tuần 21/12/2026: Nô Tì, trang ShopeeVIP, Shopee Blog (Lịch sale Tết 2027, 19/12/2026)",
@@ -836,5 +836,5 @@
   18,
   20
  ],
- "dailyCheck": false
+ "dailyCheck": true
 }
