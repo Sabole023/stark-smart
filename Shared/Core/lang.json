@@ -1,0 +1,2571 @@
+{
+ "Đang bật": [
+  "On",
+  "已开机",
+  "オン",
+  "Allumé",
+  "Включён"
+ ],
+ "Ngủ": [
+  "Sleep",
+  "睡眠",
+  "スリープ",
+  "Veille",
+  "Сон"
+ ],
+ "Tắt": [
+  "Shut down",
+  "关机",
+  "シャットダウン",
+  "Éteindre",
+  "Выключить"
+ ],
+ "Khởi động lại": [
+  "Restart",
+  "重启",
+  "再起動",
+  "Redémarrer",
+  "Перезагрузить"
+ ],
+ "Đang khởi động…": [
+  "Starting…",
+  "正在启动…",
+  "起動中…",
+  "Démarrage…",
+  "Запускается…"
+ ],
+ "Đang kiểm tra…": [
+  "Checking…",
+  "正在检查…",
+  "確認中…",
+  "Vérification…",
+  "Проверка…"
+ ],
+ "Mở cửa sổ Stark Smart để ghép nối.": [
+  "Open the Stark Smart window to pair.",
+  "请打开 Stark Smart 窗口进行配对。",
+  "Stark Smart のウインドウを開いてペアリングしてください。",
+  "Ouvrez la fenêtre Stark Smart pour l’associer.",
+  "Откройте окно Stark Smart для сопряжения."
+ ],
+ "Đang tắt / ngủ": [
+  "Off / asleep",
+  "已关机 / 睡眠中",
+  "オフ / スリープ中",
+  "Éteint / en veille",
+  "Выключен / спит"
+ ],
+ "Bật PC": [
+  "Turn on PC",
+  "开启电脑",
+  "PC を起動",
+  "Allumer le PC",
+  "Включить ПК"
+ ],
+ "Làm mới": [
+  "Refresh",
+  "刷新",
+  "更新",
+  "Actualiser",
+  "Обновить"
+ ],
+ "Thoát": [
+  "Quit",
+  "退出",
+  "終了",
+  "Quitter",
+  "Выйти"
+ ],
+ "Không kết nối được PC": [
+  "Can’t connect to the PC",
+  "无法连接到电脑",
+  "PC に接続できません",
+  "Connexion au PC impossible",
+  "Не удаётся подключиться к ПК"
+ ],
+ "Lỗi HTTP %@": [
+  "HTTP error %@",
+  "HTTP 错误 %@",
+  "HTTP エラー %@",
+  "Erreur HTTP %@",
+  "Ошибка HTTP %@"
+ ],
+ "Địa chỉ PC không hợp lệ": [
+  "Invalid PC address",
+  "电脑地址无效",
+  "PC のアドレスが無効です",
+  "Adresse du PC non valide",
+  "Неверный адрес ПК"
+ ],
+ "Không tải được lịch sale": [
+  "Couldn’t load the sale calendar",
+  "无法加载促销日历",
+  "セールカレンダーを読み込めません",
+  "Impossible de charger le calendrier des soldes",
+  "Не удалось загрузить календарь распродаж"
+ ],
+ "Không tải được lịch sale: %@": [
+  "Couldn’t load the sale calendar: %@",
+  "无法加载促销日历：%@",
+  "セールカレンダーを読み込めません：%@",
+  "Impossible de charger le calendrier des soldes : %@",
+  "Не удалось загрузить календарь распродаж: %@"
+ ],
+ "Chưa điền Địa chỉ (IP công cộng / DDNS).": [
+  "The address (public IP / DDNS) is empty.",
+  "尚未填写地址（公网 IP / DDNS）。",
+  "アドレス（グローバル IP / DDNS）が未入力です。",
+  "L’adresse (IP publique / DDNS) n’est pas renseignée.",
+  "Не указан адрес (публичный IP / DDNS)."
+ ],
+ "Địa chỉ không hợp lệ.": [
+  "Invalid address.",
+  "地址无效。",
+  "アドレスが無効です。",
+  "Adresse non valide.",
+  "Неверный адрес."
+ ],
+ "✅ Kết nối từ ngoài OK: PC trả lời qua %@:%@.": [
+  "✅ Outside connection OK: the PC answers at %@:%@.",
+  "✅ 外网连接正常：电脑通过 %@:%@ 应答。",
+  "✅ 外部からの接続 OK：PC が %@:%@ で応答しました。",
+  "✅ Connexion depuis l’extérieur OK : le PC répond sur %@:%@.",
+  "✅ Подключение извне работает: ПК отвечает по %@:%@."
+ ],
+ "✅ Có tới được PC qua %@:%@ (đang ở mạng nhà?).": [
+  "✅ The PC can be reached at %@:%@ (are you on the home network?).",
+  "✅ 可通过 %@:%@ 访问电脑（当前是否在家庭网络？）。",
+  "✅ %@:%@ で PC に到達できました（自宅のネットワーク内ですか？）。",
+  "✅ Le PC est joignable sur %@:%@ (êtes-vous sur le réseau de la maison ?).",
+  "✅ ПК доступен по %@:%@ (вы в домашней сети?)."
+ ],
+ "✅ Đường từ ngoài đã thông: PC trả lời qua %@:%@. Ghép nối lại khi ở nhà là dùng được ở mọi mạng.": [
+  "✅ The outside route is open: the PC answers at %@:%@. Pair again at home and it will work on any network.",
+  "✅ 外网线路已通：电脑通过 %@:%@ 应答。回家后重新配对，即可在任何网络使用。",
+  "✅ 外部からの経路は開通しています：PC が %@:%@ で応答しました。自宅で再度ペアリングすれば、どのネットワークからでも使えます。",
+  "✅ L’accès extérieur est ouvert : le PC répond sur %@:%@. Associez-le de nouveau à la maison et il fonctionnera sur tous les réseaux.",
+  "✅ Внешний путь открыт: ПК отвечает по %@:%@. Выполните сопряжение дома заново, и всё будет работать в любой сети."
+ ],
+ "PC từ chối kết nối từ ngoài: trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" (quyền Administrator).": [
+  "The PC refuses outside connections: run \"BAT DIEU KHIEN TU XA.bat\" on the PC (as Administrator).",
+  "电脑拒绝外网连接：请在电脑上以管理员身份运行 \"BAT DIEU KHIEN TU XA.bat\"。",
+  "PC が外部からの接続を拒否しています。PC で \"BAT DIEU KHIEN TU XA.bat\" を管理者として実行してください。",
+  "Le PC refuse les connexions extérieures : lancez \"BAT DIEU KHIEN TU XA.bat\" sur le PC (en administrateur).",
+  "ПК отклоняет подключения извне: запустите на ПК \"BAT DIEU KHIEN TU XA.bat\" (от имени администратора)."
+ ],
+ "PC trả lời nhưng mã truy cập không khớp: ghép nối lại khi ở nhà.": [
+  "The PC answers but the access code doesn’t match: pair again at home.",
+  "电脑有应答，但访问码不匹配：请回家后重新配对。",
+  "PC は応答しましたが、アクセスコードが一致しません。自宅で再度ペアリングしてください。",
+  "Le PC répond, mais le code d’accès ne correspond pas : associez-le de nouveau à la maison.",
+  "ПК отвечает, но код доступа не совпадает: выполните сопряжение дома заново."
+ ],
+ "PC tạm chặn vì thử sai nhiều lần, thử lại sau 30 phút.": [
+  "Temporarily blocked by the PC after too many wrong attempts. Try again in 30 minutes.",
+  "错误次数过多，电脑已暂时阻止访问，请 30 分钟后再试。",
+  "失敗が続いたため、PC が一時的にブロックしています。30 分後にもう一度お試しください。",
+  "Le PC a temporairement bloqué l’accès après trop d’essais erronés. Réessayez dans 30 minutes.",
+  "ПК временно заблокировал доступ из-за множества неверных попыток. Повторите через 30 минут."
+ ],
+ "PC trả lời lỗi %@ %@": [
+  "The PC returned error %@ %@",
+  "电脑返回错误 %@ %@",
+  "PC がエラーを返しました：%@ %@",
+  "Le PC a renvoyé l’erreur %@ %@",
+  "ПК вернул ошибку %@ %@"
+ ],
+ "❌ Quá thời gian, không tới được %@:%@. Kiểm tra: PC đang bật; router mở port TCP %@ về đúng IP trong nhà của PC (nếu router hỏi chọn WAN thì chọn đường Internet). Nếu đang ở mạng nhà, hãy thử bằng 4G vì nhiều router không cho vòng ngược từ trong ra IP công cộng.": [
+  "❌ Timed out, can’t reach %@:%@. Check that the PC is on and that the router forwards TCP port %@ to the PC’s home IP (if the router asks for a WAN, pick the Internet one). If you are at home, test over 4G: many routers don’t let you reach your own public IP from inside.",
+  "❌ 连接超时，无法访问 %@:%@。请检查：电脑已开机；路由器已将 TCP 端口 %@ 转发到电脑的内网 IP（若路由器要求选择 WAN，请选择 Internet 线路）。如果您在家庭网络中，请改用 4G 测试，因为许多路由器不允许从内网访问自己的公网 IP。",
+  "❌ タイムアウトしました。%@:%@ に接続できません。PC の電源が入っているか、ルーターが TCP ポート %@ を PC の宅内 IP に転送しているかを確認してください（WAN の選択を求められたらインターネット回線を選びます）。自宅のネットワークにいる場合は 4G で試してください。宅内から自分のグローバル IP に接続できないルーターが多くあります。",
+  "❌ Délai dépassé, %@:%@ est injoignable. Vérifiez que le PC est allumé et que le routeur redirige le port TCP %@ vers l’IP locale du PC (si le routeur demande un WAN, choisissez la ligne Internet). Si vous êtes à la maison, testez en 4G : beaucoup de routeurs n’autorisent pas l’accès à leur propre IP publique depuis l’intérieur.",
+  "❌ Время ожидания истекло, %@:%@ недоступен. Проверьте, что ПК включён, а роутер перенаправляет TCP-порт %@ на домашний IP ПК (если роутер просит выбрать WAN, выберите Интернет). Если вы дома, проверьте через 4G: многие роутеры не пускают на свой публичный IP изнутри сети."
+ ],
+ "❌ Bị từ chối ở cổng %@: router chưa mở port TCP %@, hoặc mở về sai IP của PC.": [
+  "❌ Refused on port %@: the router doesn’t forward TCP port %@ yet, or forwards it to the wrong IP.",
+  "❌ 端口 %@ 被拒绝：路由器尚未转发 TCP 端口 %@，或转发到了错误的电脑 IP。",
+  "❌ ポート %@ で拒否されました。ルーターで TCP ポート %@ が開放されていないか、転送先の IP が間違っています。",
+  "❌ Refusé sur le port %@ : le routeur ne redirige pas encore le port TCP %@, ou le redirige vers la mauvaise IP.",
+  "❌ Отказ на порту %@: роутер ещё не перенаправляет TCP-порт %@ или перенаправляет не на тот IP."
+ ],
+ "❌ Không tìm thấy địa chỉ %@. Kiểm tra lại IP / tên DDNS.": [
+  "❌ Address %@ not found. Check the IP / DDNS name.",
+  "❌ 找不到地址 %@。请检查 IP / DDNS 名称。",
+  "❌ アドレス %@ が見つかりません。IP / DDNS 名を確認してください。",
+  "❌ Adresse %@ introuvable. Vérifiez l’IP / le nom DDNS.",
+  "❌ Адрес %@ не найден. Проверьте IP / имя DDNS."
+ ],
+ "Mac đang không có internet.": [
+  "This Mac has no internet connection.",
+  "这台 Mac 没有连接互联网。",
+  "この Mac はインターネットに接続されていません。",
+  "Ce Mac n’est pas connecté à Internet.",
+  "На этом Mac нет подключения к интернету."
+ ],
+ "Chưa có cấu hình WireGuard": [
+  "No WireGuard configuration yet",
+  "尚无 WireGuard 配置",
+  "WireGuard の設定がありません",
+  "Aucune configuration WireGuard",
+  "Нет конфигурации WireGuard"
+ ],
+ "Chưa có địa chỉ router": [
+  "No router address yet",
+  "尚无路由器地址",
+  "ルーターのアドレスがありません",
+  "Aucune adresse de routeur",
+  "Нет адреса роутера"
+ ],
+ "Chưa tới được router %@ qua WireGuard: %@": [
+  "Can’t reach router %@ through WireGuard: %@",
+  "无法通过 WireGuard 连接路由器 %@：%@",
+  "WireGuard 経由でルーター %@ に到達できません：%@",
+  "Routeur %@ injoignable via WireGuard : %@",
+  "Роутер %@ недоступен через WireGuard: %@"
+ ],
+ "✅ Đường hầm chạy tốt (đã tới router %@). Còn thiếu tên đăng nhập + mật khẩu router để bật máy từ xa.": [
+  "✅ The tunnel works (reached router %@). The router user name + password are still needed to wake the PC remotely.",
+  "✅ 隧道正常（已连接路由器 %@）。远程开机还需要路由器的用户名和密码。",
+  "✅ トンネルは正常です（ルーター %@ に到達）。遠隔起動にはルーターのユーザー名とパスワードも必要です。",
+  "✅ Le tunnel fonctionne (routeur %@ atteint). Il manque encore l’identifiant et le mot de passe du routeur pour allumer le PC à distance.",
+  "✅ Туннель работает (роутер %@ доступен). Для удалённого включения ещё нужны логин и пароль роутера."
+ ],
+ "✅ Đường hầm chạy tốt và đăng nhập router thành công. Bấm Lưu là bật máy từ mọi nơi được.": [
+  "✅ The tunnel works and the router login succeeded. Press Save and you can wake the PC from anywhere.",
+  "✅ 隧道正常，路由器登录成功。点按“保存”后即可在任何地方开机。",
+  "✅ トンネルは正常で、ルーターへのログインも成功しました。「保存」を押すと、どこからでも PC を起動できます。",
+  "✅ Le tunnel fonctionne et la connexion au routeur a réussi. Enregistrez et vous pourrez allumer le PC de partout.",
+  "✅ Туннель работает, вход на роутер выполнен. Нажмите «Сохранить», и ПК можно будет включать откуда угодно."
+ ],
+ "Điền đủ tên đăng nhập và mật khẩu router trước đã": [
+  "Enter the router user name and password first",
+  "请先填写路由器的用户名和密码",
+  "先にルーターのユーザー名とパスワードを入力してください",
+  "Renseignez d’abord l’identifiant et le mot de passe du routeur",
+  "Сначала введите логин и пароль роутера"
+ ],
+ "✅ Đăng nhập router %@ thành công (trong mạng nhà). Bấm Lưu.": [
+  "✅ Logged in to router %@ (home network). Press Save.",
+  "✅ 已登录路由器 %@（家庭网络）。请点按“保存”。",
+  "✅ ルーター %@ にログインしました（自宅のネットワーク）。「保存」を押してください。",
+  "✅ Connecté au routeur %@ (réseau de la maison). Enregistrez.",
+  "✅ Вход на роутер %@ выполнен (домашняя сеть). Нажмите «Сохранить»."
+ ],
+ "Không đăng nhập được router: %@. Nếu đang ở ngoài nhà, cần cấu hình WireGuard bên dưới.": [
+  "Can’t log in to the router: %@. If you are away from home, the WireGuard setup below is needed.",
+  "无法登录路由器：%@。如果您不在家，需要配置下方的 WireGuard。",
+  "ルーターにログインできません：%@。外出先の場合は、下の WireGuard の設定が必要です。",
+  "Connexion au routeur impossible : %@. Si vous n’êtes pas chez vous, configurez WireGuard ci-dessous.",
+  "Не удалось войти на роутер: %@. Если вы не дома, нужна настройка WireGuard ниже."
+ ],
+ "✅ Đăng nhập router thành công qua WireGuard (đang ở ngoài nhà). Bấm Lưu.": [
+  "✅ Logged in to the router through WireGuard (away from home). Press Save.",
+  "✅ 已通过 WireGuard 登录路由器（不在家）。请点按“保存”。",
+  "✅ WireGuard 経由でルーターにログインしました（外出先）。「保存」を押してください。",
+  "✅ Connecté au routeur via WireGuard (hors de la maison). Enregistrez.",
+  "✅ Вход на роутер через WireGuard выполнен (вы не дома). Нажмите «Сохранить»."
+ ],
+ "Không đăng nhập được router: %@": [
+  "Can’t log in to the router: %@",
+  "无法登录路由器：%@",
+  "ルーターにログインできません：%@",
+  "Connexion au routeur impossible : %@",
+  "Не удалось войти на роутер: %@"
+ ],
+ "Trả lời lạ từ PC": [
+  "Unexpected answer from the PC",
+  "电脑返回了异常应答",
+  "PC から想定外の応答がありました",
+  "Réponse inattendue du PC",
+  "Неожиданный ответ от ПК"
+ ],
+ "PC bật / tắt": [
+  "PC on / off",
+  "电脑开机 / 关机",
+  "PC のオン / オフ",
+  "PC allumé / éteint",
+  "Включение / выключение ПК"
+ ],
+ "Kết quả săn mã": [
+  "Voucher results",
+  "抢券结果",
+  "クーポン取得の結果",
+  "Résultats des bons",
+  "Результаты охоты за купонами"
+ ],
+ "Có bản cập nhật": [
+  "Updates available",
+  "有可用更新",
+  "アップデートのお知らせ",
+  "Mises à jour disponibles",
+  "Доступные обновления"
+ ],
+ "Báo khi PC vừa bật lên hoặc vừa tắt / ngủ": [
+  "When the PC turns on, or shuts down / goes to sleep",
+  "电脑开机、关机或睡眠时通知",
+  "PC が起動したとき、シャットダウン／スリープしたときに通知",
+  "Quand le PC s’allume, s’éteint ou se met en veille",
+  "Когда ПК включается, выключается или засыпает"
+ ],
+ "Báo số mã AutoBro vừa lưu được": [
+  "How many vouchers AutoBro just saved",
+  "通知 AutoBro 刚领取的优惠券数量",
+  "AutoBro が保存したクーポンの数を通知",
+  "Nombre de bons qu’AutoBro vient d’enregistrer",
+  "Сколько купонов сохранил AutoBro"
+ ],
+ "Báo khi có bản Stark Smart mới và khi đã cập nhật xong (app + PC)": [
+  "When a new Stark Smart is available and when an update is finished (app + PC)",
+  "有新版本以及更新完成时通知（应用 + 电脑）",
+  "新しいバージョンが出たとき、更新が完了したときに通知（アプリ + PC）",
+  "Quand une nouvelle version est disponible et quand la mise à jour est terminée (app + PC)",
+  "Когда выходит новая версия и когда обновление завершено (приложение + ПК)"
+ ],
+ "Trong mạng nhà (broadcast)": [
+  "On the home network (broadcast)",
+  "家庭网络内（广播）",
+  "自宅のネットワーク内（ブロードキャスト）",
+  "Sur le réseau de la maison (broadcast)",
+  "В домашней сети (broadcast)"
+ ],
+ "Qua địa chỉ + port (từ xa)": [
+  "By address + port (remote)",
+  "通过地址 + 端口（远程）",
+  "アドレス + ポート（遠隔）",
+  "Par adresse + port (à distance)",
+  "По адресу + порту (удалённо)"
+ ],
+ "Nhờ router (SSH)": [
+  "Through the router (SSH)",
+  "通过路由器（SSH）",
+  "ルーター経由（SSH）",
+  "Via le routeur (SSH)",
+  "Через роутер (SSH)"
+ ],
+ "Chưa có địa chỉ MAC của PC (ghép nối lại hoặc nhập trong Cài đặt)": [
+  "No MAC address for the PC (pair again or type it in Settings)",
+  "缺少电脑的 MAC 地址（请重新配对或在“设置”中填写）",
+  "PC の MAC アドレスがありません（再ペアリングするか「設定」で入力してください）",
+  "Adresse MAC du PC manquante (associez-le de nouveau ou saisissez-la dans Réglages)",
+  "Нет MAC-адреса ПК (выполните сопряжение заново или введите его в настройках)"
+ ],
+ "Không vào được router (%@).": [
+  "Can’t get into the router (%@).",
+  "无法进入路由器（%@）。",
+  "ルーターに入れません（%@）。",
+  "Accès au routeur impossible (%@).",
+  "Нет доступа к роутеру (%@)."
+ ],
+ "Không vào được router. Ở ngoài nhà: nhập cấu hình WireGuard trong Cài đặt để bật từ mọi nơi.": [
+  "Can’t get into the router. Away from home: add the WireGuard configuration in Settings to wake the PC from anywhere.",
+  "无法进入路由器。不在家时：请在“设置”中添加 WireGuard 配置，以便随处开机。",
+  "ルーターに入れません。外出先から起動するには、「設定」で WireGuard の設定を追加してください。",
+  "Accès au routeur impossible. Hors de la maison : ajoutez la configuration WireGuard dans Réglages pour allumer le PC de partout.",
+  "Нет доступа к роутеру. Вне дома: добавьте конфигурацию WireGuard в настройках, чтобы включать ПК откуда угодно."
+ ],
+ "Đã gửi lệnh trong mạng hiện tại. ": [
+  "Command sent on the current network. ",
+  "已在当前网络发送命令。",
+  "現在のネットワークでコマンドを送信しました。",
+  "Commande envoyée sur le réseau actuel. ",
+  "Команда отправлена в текущей сети. "
+ ],
+ "Ở ngoài nhà: điền Địa chỉ (IP công cộng / DDNS) + port UDP 9 trong Cài đặt (router mở port UDP 9 về PC), hoặc thông tin đăng nhập router nếu router có SSH.": [
+  "Away from home: fill in the address (public IP / DDNS) + UDP port 9 in Settings (the router forwards UDP port 9 to the PC), or the router login if it has SSH.",
+  "不在家时：请在“设置”中填写地址（公网 IP / DDNS）和 UDP 端口 9（路由器将 UDP 端口 9 转发到电脑），或填写支持 SSH 的路由器的登录信息。",
+  "外出先の場合：「設定」でアドレス（グローバル IP / DDNS）と UDP ポート 9 を入力するか（ルーターで UDP ポート 9 を PC に転送）、SSH 対応ルーターならログイン情報を入力してください。",
+  "Hors de la maison : renseignez l’adresse (IP publique / DDNS) + le port UDP 9 dans Réglages (le routeur redirige le port UDP 9 vers le PC), ou l’identifiant du routeur s’il a SSH.",
+  "Вне дома: укажите в настройках адрес (публичный IP / DDNS) + UDP-порт 9 (роутер перенаправляет UDP-порт 9 на ПК) или логин роутера, если на нём есть SSH."
+ ],
+ "Không gửi được lệnh bật": [
+  "Couldn’t send the wake command",
+  "无法发送开机命令",
+  "起動コマンドを送信できませんでした",
+  "Impossible d’envoyer la commande d’allumage",
+  "Не удалось отправить команду включения"
+ ],
+ "Không tìm thấy địa chỉ %@": [
+  "Address %@ not found",
+  "找不到地址 %@",
+  "アドレス %@ が見つかりません",
+  "Adresse %@ introuvable",
+  "Адрес %@ не найден"
+ ],
+ "Không mở được kết nối UDP": [
+  "Couldn’t open a UDP connection",
+  "无法打开 UDP 连接",
+  "UDP 接続を開けませんでした",
+  "Impossible d’ouvrir une connexion UDP",
+  "Не удалось открыть UDP-соединение"
+ ],
+ "iPhone không cho gửi broadcast. Dùng cách \"Qua địa chỉ + port\".": [
+  "iPhone doesn’t allow broadcasts. Use \"By address + port\".",
+  "iPhone 不允许发送广播。请使用“通过地址 + 端口”。",
+  "iPhone ではブロードキャストを送信できません。「アドレス + ポート」を使ってください。",
+  "L’iPhone n’autorise pas le broadcast. Utilisez « Par adresse + port ».",
+  "iPhone не разрешает broadcast. Используйте «По адресу + порту»."
+ ],
+ "Gửi lệnh bật thất bại (lỗi %@)": [
+  "Sending the wake command failed (error %@)",
+  "发送开机命令失败（错误 %@）",
+  "起動コマンドの送信に失敗しました（エラー %@）",
+  "Échec de l’envoi de la commande d’allumage (erreur %@)",
+  "Не удалось отправить команду включения (ошибка %@)"
+ ],
+ "PC thức dậy sẽ vào thẳng Windows": [
+  "The PC will wake straight into Windows",
+  "电脑唤醒后将直接进入 Windows",
+  "スリープ解除後、そのまま Windows に入ります",
+  "Le PC se réveillera directement dans Windows",
+  "ПК будет просыпаться сразу в Windows"
+ ],
+ "PC sẽ hỏi mật khẩu khi thức dậy": [
+  "The PC will ask for the password when it wakes",
+  "电脑唤醒时将要求输入密码",
+  "スリープ解除時にパスワードを求めます",
+  "Le PC demandera le mot de passe au réveil",
+  "ПК будет спрашивать пароль при пробуждении"
+ ],
+ "Đã mở %@ trên PC": [
+  "Opened %@ on the PC",
+  "已在电脑上打开 %@",
+  "PC で %@ を開きました",
+  "%@ ouvert sur le PC",
+  "%@ открыт на ПК"
+ ],
+ "Đã lưu %@ mã. %@": [
+  "Saved %@ vouchers. %@",
+  "已领取 %@ 张优惠券。%@",
+  "%@ 件のクーポンを保存しました。%@",
+  "%@ bons enregistrés. %@",
+  "Сохранено купонов: %@. %@"
+ ],
+ "AutoBro: đã bật PC cho %@": [
+  "AutoBro: turned on the PC for %@",
+  "AutoBro：已为 %@ 开启电脑",
+  "AutoBro：%@ のために PC を起動しました",
+  "AutoBro : PC allumé pour %@",
+  "AutoBro: ПК включён для %@"
+ ],
+ "AutoBro không bật được PC: %@": [
+  "AutoBro couldn’t turn on the PC: %@",
+  "AutoBro 无法开启电脑：%@",
+  "AutoBro が PC を起動できませんでした：%@",
+  "AutoBro n’a pas pu allumer le PC : %@",
+  "AutoBro не смог включить ПК: %@"
+ ],
+ "AutoBro: bật PC trước giờ săn mã": [
+  "AutoBro: turn on the PC before the voucher hour",
+  "AutoBro：在抢券时间前开启电脑",
+  "AutoBro：クーポンの時間前に PC を起動",
+  "AutoBro : allumer le PC avant l’heure des bons",
+  "AutoBro: включить ПК перед временем купонов"
+ ],
+ "%@ đã bật": [
+  "%@ is on",
+  "%@ 已开机",
+  "%@ が起動しました",
+  "%@ est allumé",
+  "%@ включён"
+ ],
+ "PC vừa lên và sẵn sàng điều khiển.": [
+  "The PC just came up and is ready to control.",
+  "电脑刚刚启动，可以开始控制。",
+  "PC が起動し、操作できる状態です。",
+  "Le PC vient de démarrer et peut être contrôlé.",
+  "ПК только что запустился и готов к управлению."
+ ],
+ "%@ đã tắt": [
+  "%@ is off",
+  "%@ 已关机",
+  "%@ がオフになりました",
+  "%@ est éteint",
+  "%@ выключен"
+ ],
+ "PC vừa tắt hoặc đi ngủ.": [
+  "The PC just shut down or went to sleep.",
+  "电脑刚刚关机或进入睡眠。",
+  "PC がシャットダウンまたはスリープしました。",
+  "Le PC vient de s’éteindre ou de se mettre en veille.",
+  "ПК только что выключился или уснул."
+ ],
+ "Đang gửi lệnh bật…": [
+  "Sending the wake command…",
+  "正在发送开机命令…",
+  "起動コマンドを送信中…",
+  "Envoi de la commande d’allumage…",
+  "Отправка команды включения…"
+ ],
+ "Đã gửi lệnh bật. Windows thường mất 15–40 giây để lên.": [
+  "Wake command sent. Windows usually takes 15–40 seconds to come up.",
+  "已发送开机命令。Windows 通常需要 15–40 秒启动。",
+  "起動コマンドを送信しました。Windows の起動には通常 15〜40 秒かかります。",
+  "Commande d’allumage envoyée. Windows met en général 15 à 40 secondes à démarrer.",
+  "Команда включения отправлена. Windows обычно запускается за 15–40 секунд."
+ ],
+ "Đang gửi lệnh…": [
+  "Sending the command…",
+  "正在发送命令…",
+  "コマンドを送信中…",
+  "Envoi de la commande…",
+  "Отправка команды…"
+ ],
+ "Đã cho PC ngủ": [
+  "The PC is going to sleep",
+  "电脑已进入睡眠",
+  "PC をスリープさせました",
+  "Le PC se met en veille",
+  "ПК переведён в сон"
+ ],
+ "PC đang tắt": [
+  "The PC is shutting down",
+  "电脑正在关机",
+  "PC をシャットダウンしています",
+  "Le PC s’éteint",
+  "ПК выключается"
+ ],
+ "PC đang khởi động lại": [
+  "The PC is restarting",
+  "电脑正在重启",
+  "PC を再起動しています",
+  "Le PC redémarre",
+  "ПК перезагружается"
+ ],
+ "Đã gửi lệnh": [
+  "Command sent",
+  "命令已发送",
+  "コマンドを送信しました",
+  "Commande envoyée",
+  "Команда отправлена"
+ ],
+ "Giữ PC bật lần này": [
+  "Keeping the PC on this time",
+  "本次保持电脑开机",
+  "今回は PC をオンのままにします",
+  "Le PC reste allumé cette fois",
+  "На этот раз ПК останется включённым"
+ ],
+ "PC sẽ ngủ ngay": [
+  "The PC will sleep now",
+  "电脑将立即睡眠",
+  "PC をすぐにスリープさせます",
+  "Le PC va se mettre en veille maintenant",
+  "ПК уснёт сейчас"
+ ],
+ "Đã hoãn 15 phút": [
+  "Postponed by 15 minutes",
+  "已推迟 15 分钟",
+  "15 分延期しました",
+  "Reporté de 15 minutes",
+  "Отложено на 15 минут"
+ ],
+ "Chứng chỉ của PC không khớp. Hãy thử lại trong mạng nhà.": [
+  "The PC’s certificate doesn’t match. Try again on the home network.",
+  "电脑证书不匹配。请在家庭网络中重试。",
+  "PC の証明書が一致しません。自宅のネットワークでもう一度お試しください。",
+  "Le certificat du PC ne correspond pas. Réessayez sur le réseau de la maison.",
+  "Сертификат ПК не совпадает. Повторите в домашней сети."
+ ],
+ "Chương trình trên PC: %@": [
+  "PC program: %@",
+  "电脑端程序：%@",
+  "PC 側プログラム：%@",
+  "Programme sur le PC : %@",
+  "Программа на ПК: %@"
+ ],
+ "Chương trình trên PC: %@ (mới nhất)": [
+  "PC program: %@ (latest)",
+  "电脑端程序：%@（最新）",
+  "PC 側プログラム：%@（最新）",
+  "Programme sur le PC : %@ (à jour)",
+  "Программа на ПК: %@ (последняя)"
+ ],
+ "Đang tải bản PC %@…": [
+  "Downloading PC version %@…",
+  "正在下载电脑端版本 %@…",
+  "PC 版 %@ をダウンロード中…",
+  "Téléchargement de la version PC %@…",
+  "Загрузка версии для ПК %@…"
+ ],
+ "Bản PC tải về bị lỗi (mã kiểm tra không khớp), sẽ thử lại sau": [
+  "The PC download was damaged (checksum mismatch); it will be retried later",
+  "电脑端程序下载损坏（校验不匹配），稍后将重试",
+  "PC 版のダウンロードが破損しています（チェックサム不一致）。後で再試行します",
+  "Le téléchargement de la version PC est endommagé (somme de contrôle incorrecte) ; nouvel essai plus tard",
+  "Загрузка для ПК повреждена (контрольная сумма не совпала), повтор позже"
+ ],
+ "Đang gửi bản %@ sang PC…": [
+  "Sending version %@ to the PC…",
+  "正在将版本 %@ 发送到电脑…",
+  "バージョン %@ を PC に送信中…",
+  "Envoi de la version %@ au PC…",
+  "Отправка версии %@ на ПК…"
+ ],
+ "Đã cập nhật chương trình trên PC lên %@ ✓ (PC tự khởi động lại chương trình)": [
+  "PC program updated to %@ ✓ (it restarts by itself)",
+  "电脑端程序已更新到 %@ ✓（程序会自动重启）",
+  "PC 側プログラムを %@ に更新しました ✓（自動で再起動します）",
+  "Programme du PC mis à jour en %@ ✓ (il redémarre tout seul)",
+  "Программа на ПК обновлена до %@ ✓ (перезапустится сама)"
+ ],
+ "Đã cập nhật chương trình trên PC lên %@": [
+  "PC program updated to %@",
+  "电脑端程序已更新到 %@",
+  "PC 側プログラムを %@ に更新しました",
+  "Programme du PC mis à jour en %@",
+  "Программа на ПК обновлена до %@"
+ ],
+ "Đã cập nhật chương trình trên PC": [
+  "PC program updated",
+  "电脑端程序已更新",
+  "PC 側プログラムを更新しました",
+  "Programme du PC mis à jour",
+  "Программа на ПК обновлена"
+ ],
+ "%@ đang chạy Stark Smart cho PC bản %@.": [
+  "%@ is running Stark Smart for PC version %@.",
+  "%@ 正在运行 Stark Smart 电脑端版本 %@。",
+  "%@ で Stark Smart PC 版 %@ が動作しています。",
+  "%@ exécute Stark Smart pour PC version %@.",
+  "На %@ работает Stark Smart для ПК версии %@."
+ ],
+ "Chưa cập nhật được PC: %@": [
+  "Couldn’t update the PC yet: %@",
+  "暂时无法更新电脑：%@",
+  "PC を更新できませんでした：%@",
+  "Mise à jour du PC impossible pour l’instant : %@",
+  "Пока не удалось обновить ПК: %@"
+ ],
+ "Voucher đã nhận": [
+  "Saved vouchers",
+  "已领优惠券",
+  "取得済みクーポン",
+  "Bons obtenus",
+  "Полученные купоны"
+ ],
+ "Tác vụ Claude": [
+  "Claude task",
+  "Claude 任务",
+  "Claude タスク",
+  "Tâche Claude",
+  "Задача Claude"
+ ],
+ "Tự động săn sale theo lịch, không bỏ lỡ ưu đãi!": [
+  "Hunts sales on schedule, so you never miss a deal!",
+  "按计划自动抢优惠，不错过任何折扣！",
+  "スケジュールどおりにセールを自動チェック。お得を逃しません！",
+  "Chasse aux soldes automatique selon le calendrier, sans rien manquer !",
+  "Автоматическая охота за скидками по расписанию, ничего не упустите!"
+ ],
+ "Săn sale tiếp theo": [
+  "Next sale hunt",
+  "下一次抢券",
+  "次のクーポン取得",
+  "Prochaine chasse",
+  "Следующая охота"
+ ],
+ "Chưa có": [
+  "None yet",
+  "暂无",
+  "なし",
+  "Aucune",
+  "Пока нет"
+ ],
+ "Đang tắt": [
+  "Off",
+  "已关闭",
+  "オフ",
+  "Désactivé",
+  "Выключено"
+ ],
+ "Chưa có khung săn sắp tới": [
+  "No upcoming slot",
+  "暂无即将到来的时段",
+  "予定の時間枠はありません",
+  "Aucun créneau à venir",
+  "Нет ближайших слотов"
+ ],
+ "Bật AutoBro để săn tự động": [
+  "Turn on AutoBro to hunt automatically",
+  "开启 AutoBro 即可自动抢券",
+  "AutoBro をオンにすると自動で取得します",
+  "Activez AutoBro pour chasser automatiquement",
+  "Включите AutoBro для автоматической охоты"
+ ],
+ "Xem lịch": [
+  "Calendar",
+  "查看日历",
+  "カレンダー",
+  "Calendrier",
+  "Календарь"
+ ],
+ "Trạng thái": [
+  "Status",
+  "状态",
+  "ステータス",
+  "État",
+  "Состояние"
+ ],
+ "Lần gần nhất: %@ · %@": [
+  "Last run: %@ · %@",
+  "最近一次：%@ · %@",
+  "前回：%@ · %@",
+  "Dernière fois : %@ · %@",
+  "Последний раз: %@ · %@"
+ ],
+ "Tải lại lịch sale và trạng thái PC": [
+  "Reload the sale calendar and PC status",
+  "重新加载促销日历和电脑状态",
+  "セールカレンダーと PC の状態を再読み込み",
+  "Recharger le calendrier des soldes et l’état du PC",
+  "Обновить календарь распродаж и состояние ПК"
+ ],
+ "Đang tắt săn tự động": [
+  "Automatic hunting is off",
+  "自动抢券已关闭",
+  "自動取得はオフです",
+  "Chasse automatique désactivée",
+  "Автоматическая охота выключена"
+ ],
+ "Chưa có khung săn nào sắp tới": [
+  "No upcoming slot yet",
+  "暂无即将到来的抢券时段",
+  "予定されている時間枠はまだありません",
+  "Aucun créneau de chasse à venir",
+  "Ближайших слотов пока нет"
+ ],
+ "PC đã nhận lịch · đang chờ đến giờ săn…": [
+  "The PC has the schedule · waiting for the next slot…",
+  "电脑已收到日程 · 等待抢券时间…",
+  "PC が予定を受信済み · 次の時間を待っています…",
+  "Le PC a reçu le calendrier · en attente du prochain créneau…",
+  "ПК получил расписание · ждём следующий слот…"
+ ],
+ "Đang chờ PC bật để gửi lịch…": [
+  "Waiting for the PC to turn on to send the schedule…",
+  "等待电脑开机以发送日程…",
+  "予定を送信するため、PC の起動を待っています…",
+  "En attente de l’allumage du PC pour envoyer le calendrier…",
+  "Ждём включения ПК, чтобы отправить расписание…"
+ ],
+ "Tuỳ chọn săn": [
+  "Hunting options",
+  "抢券选项",
+  "取得オプション",
+  "Options de chasse",
+  "Параметры охоты"
+ ],
+ "Khung cố định: mỗi ngày PC tự mở trước 0h, 9h, 12h, 15h, 18h, 20h để Claude lấy mã, nên giờ sale có đổi vẫn không lỡ. Giờ đặc biệt trong lịch chung với Stark Link (vd 13h, 21h) thì PC mở thêm. Tắt khung cố định thì chỉ săn theo lịch, cộng 12h mỗi ngày nếu bật \"Tôi có ShopeeVIP\". Khung ban ngày săn xong luôn cho PC ngủ; khung 0h làm theo lựa chọn \"Sau khung 0h\". Mac bật PC giùm: trước mỗi khung, nếu PC đang tắt thì Mac gửi lệnh bật (Mac phải đang thức).": [
+  "Fixed slots: every day the PC opens before 0:00, 9:00, 12:00, 15:00, 18:00 and 20:00 so Claude can collect vouchers, even if sale hours change. Special hours in the calendar shared with Stark Link (e.g. 13:00, 21:00) are added. With fixed slots off, it only follows the calendar, plus 12:00 every day if \"I have ShopeeVIP\" is on. After a daytime slot the PC goes to sleep; the 0:00 slot follows \"After the 0:00 slot\". Mac wakes the PC: before each slot, if the PC is off, the Mac sends the wake command (the Mac must be awake).",
+  "固定时段：每天在 0、9、12、15、18、20 点前自动开启电脑，让 Claude 领取优惠券，即使促销时间变动也不会错过。与 Stark Link 共享的日历中的特殊时间（如 13 点、21 点）会额外开机。关闭固定时段后仅按日历抢券；若开启“我有 ShopeeVIP”，则每天加抢 12 点。白天时段结束后电脑进入睡眠；0 点时段按“0 点时段之后”的设置执行。Mac 代为开机：每个时段前，如果电脑关闭，Mac 会发送开机命令（Mac 必须处于唤醒状态）。",
+  "固定枠：毎日 0、9、12、15、18、20 時の前に PC を起動し、Claude がクーポンを取得します。セール時間が変わっても逃しません。Stark Link と共有のカレンダーにある特別な時間（例：13 時、21 時）にも起動します。固定枠をオフにするとカレンダーのみに従い、「ShopeeVIP に加入」がオンなら毎日 12 時も追加されます。日中の枠が終わると PC はスリープし、0 時の枠は「0 時の枠の後」の設定に従います。Mac による起動：各枠の前に PC がオフなら Mac が起動コマンドを送ります（Mac が起きている必要があります）。",
+  "Créneaux fixes : chaque jour, le PC s’allume avant 0 h, 9 h, 12 h, 15 h, 18 h et 20 h pour que Claude récupère les bons, même si les heures de soldes changent. Les heures spéciales du calendrier partagé avec Stark Link (ex. 13 h, 21 h) sont ajoutées. Sans créneaux fixes, seul le calendrier est suivi, plus 12 h chaque jour si « J’ai ShopeeVIP » est activé. Après un créneau de jour, le PC se met en veille ; celui de 0 h suit « Après le créneau de 0 h ». Le Mac allume le PC : avant chaque créneau, si le PC est éteint, le Mac envoie la commande (le Mac doit être réveillé).",
+  "Постоянные слоты: каждый день ПК включается перед 0, 9, 12, 15, 18 и 20 часами, чтобы Claude собрал купоны, даже если время распродажи изменится. Особые часы из общего со Stark Link календаря (например, 13 или 21 час) добавляются. Без постоянных слотов учитывается только календарь, плюс 12 часов каждый день при включённом «У меня есть ShopeeVIP». После дневного слота ПК засыпает; слот 0 часов следует настройке «После слота 0 часов». Mac включает ПК: перед каждым слотом, если ПК выключен, Mac отправляет команду включения (Mac не должен спать)."
+ ],
+ "🕘 Khung cố định mỗi ngày": [
+  "🕘 Fixed slots every day",
+  "🕘 每天固定时段",
+  "🕘 毎日の固定枠",
+  "🕘 Créneaux fixes chaque jour",
+  "🕘 Постоянные слоты каждый день"
+ ],
+ "🌙 Khung 0h (PC dậy lúc 23:35)": [
+  "🌙 0:00 slot (PC wakes at 23:35)",
+  "🌙 0 点时段（电脑 23:35 唤醒）",
+  "🌙 0 時の枠（PC は 23:35 に起動）",
+  "🌙 Créneau de 0 h (PC réveillé à 23 h 35)",
+  "🌙 Слот 0:00 (ПК просыпается в 23:35)"
+ ],
+ "👑 Tôi có ShopeeVIP (+ 12h mỗi ngày)": [
+  "👑 I have ShopeeVIP (+ 12:00 every day)",
+  "👑 我有 ShopeeVIP（+ 每天 12 点）",
+  "👑 ShopeeVIP に加入（+ 毎日 12 時）",
+  "👑 J’ai ShopeeVIP (+ 12 h chaque jour)",
+  "👑 У меня есть ShopeeVIP (+ 12:00 каждый день)"
+ ],
+ "💻 Mac bật PC trước giờ săn": [
+  "💻 Mac wakes the PC before each slot",
+  "💻 抢券前由 Mac 开启电脑",
+  "💻 取得時間の前に Mac が PC を起動",
+  "💻 Le Mac allume le PC avant chaque créneau",
+  "💻 Mac включает ПК перед слотом"
+ ],
+ "Tắt hẳn": [
+  "Shut down",
+  "完全关机",
+  "シャットダウン",
+  "Éteindre",
+  "Выключить"
+ ],
+ "Cho PC ngủ": [
+  "Put the PC to sleep",
+  "让电脑睡眠",
+  "PC をスリープ",
+  "Mettre le PC en veille",
+  "Усыпить ПК"
+ ],
+ "PC tự ngủ nếu Claude không báo": [
+  "PC sleeps if Claude doesn’t report",
+  "若 Claude 未报告则电脑自动睡眠",
+  "Claude から報告がなければ PC をスリープ",
+  "Veille du PC si Claude ne répond pas",
+  "Сон ПК, если Claude не отчитался"
+ ],
+ "20 phút": [
+  "20 minutes",
+  "20 分钟",
+  "20 分",
+  "20 minutes",
+  "20 минут"
+ ],
+ "40 phút": [
+  "40 minutes",
+  "40 分钟",
+  "40 分",
+  "40 minutes",
+  "40 минут"
+ ],
+ "Để PC bật": [
+  "Keep the PC on",
+  "保持开机",
+  "PC をオンのまま",
+  "Laisser le PC allumé",
+  "Оставить ПК включённым"
+ ],
+ "PC sẵn sàng?": [
+  "PC ready?",
+  "电脑就绪了吗？",
+  "PC の準備は？",
+  "PC prêt ?",
+  "ПК готов?"
+ ],
+ "Đã đăng nhập Windows": [
+  "Signed in to Windows",
+  "已登录 Windows",
+  "Windows にサインイン済み",
+  "Session Windows ouverte",
+  "Вход в Windows выполнен"
+ ],
+ "Chrome đang mở": [
+  "Chrome is open",
+  "Chrome 已打开",
+  "Chrome は起動中",
+  "Chrome est ouvert",
+  "Chrome открыт"
+ ],
+ "Mở": [
+  "Open",
+  "打开",
+  "開く",
+  "Ouvrir",
+  "Открыть"
+ ],
+ "Claude đang mở": [
+  "Claude is open",
+  "Claude 已打开",
+  "Claude は起動中",
+  "Claude est ouvert",
+  "Claude открыт"
+ ],
+ "Thức dậy vào thẳng Windows": [
+  "Wake straight into Windows",
+  "唤醒后直接进入 Windows",
+  "スリープ解除後そのまま Windows へ",
+  "Réveil direct dans Windows",
+  "Пробуждение сразу в Windows"
+ ],
+ "Không hỏi mật khẩu khi PC thức dậy từ Ngủ. Bật từ tắt hẳn: cần Autologon trên PC để Windows tự đăng nhập (bạn tự nhập mật khẩu Windows vào Autologon).": [
+  "No password when the PC wakes from sleep. After a full shutdown, Autologon is needed on the PC so Windows signs in by itself (you type the Windows password into Autologon yourself).",
+  "电脑从睡眠唤醒时不要求密码。完全关机后开机：需要在电脑上使用 Autologon 让 Windows 自动登录（由您自行在 Autologon 中输入 Windows 密码）。",
+  "スリープ解除時にパスワードを求めません。シャットダウン後の起動では、Windows に自動サインインするため PC に Autologon が必要です（Windows のパスワードはご自身で Autologon に入力してください）。",
+  "Pas de mot de passe au réveil du PC. Après un arrêt complet, Autologon est nécessaire sur le PC pour ouvrir la session Windows automatiquement (vous saisissez vous-même le mot de passe Windows dans Autologon).",
+  "Пароль не запрашивается при пробуждении ПК. После полного выключения нужен Autologon на ПК, чтобы Windows входила сама (пароль Windows вы вводите в Autologon сами)."
+ ],
+ "Bật PC để xem PC đã sẵn sàng săn chưa (Chrome, Claude, đăng nhập Windows).": [
+  "Turn on the PC to see whether it is ready (Chrome, Claude, Windows sign-in).",
+  "开启电脑以查看是否就绪（Chrome、Claude、Windows 登录）。",
+  "準備ができているか確認するには PC を起動してください（Chrome、Claude、Windows のサインイン）。",
+  "Allumez le PC pour voir s’il est prêt (Chrome, Claude, session Windows).",
+  "Включите ПК, чтобы проверить готовность (Chrome, Claude, вход в Windows)."
+ ],
+ "Mở Stark Smart cùng macOS": [
+  "Open Stark Smart at login",
+  "登录 macOS 时打开 Stark Smart",
+  "macOS の起動時に Stark Smart を開く",
+  "Ouvrir Stark Smart au démarrage de macOS",
+  "Открывать Stark Smart при входе в macOS"
+ ],
+ "Không đặt được: %@. Vào Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập để thêm Stark Smart.": [
+  "Couldn’t set it: %@. Go to System Settings → General → Login Items to add Stark Smart.",
+  "无法设置：%@。请前往“系统设置 → 通用 → 登录项”添加 Stark Smart。",
+  "設定できませんでした：%@。「システム設定 → 一般 → ログイン項目」で Stark Smart を追加してください。",
+  "Réglage impossible : %@. Allez dans Réglages Système → Général → Ouverture pour ajouter Stark Smart.",
+  "Не удалось: %@. Добавьте Stark Smart в «Системные настройки → Основные → Объекты входа»."
+ ],
+ "Tác vụ Claude: Săn mã Shopee": [
+  "Claude task: Shopee vouchers",
+  "Claude 任务：领取 Shopee 优惠券",
+  "Claude タスク：Shopee クーポン取得",
+  "Tâche Claude : bons Shopee",
+  "Задача Claude: купоны Shopee"
+ ],
+ "Trong app Claude trên PC: tạo tác vụ theo lịch, lặp lại mỗi ngày lúc 8:50, 11:50, 14:50, 17:50, 19:50, 23:50, dán nội dung dưới đây. Chỉ cần tạo MỘT lần, lịch sale đổi cũng không phải tạo lại. Chrome trên PC cần có Claude in Chrome và đã đăng nhập Shopee.": [
+  "In the Claude app on the PC: create a scheduled task that repeats every day at 8:50, 11:50, 14:50, 17:50, 19:50 and 23:50, and paste the text below. You only create it ONCE, even if the sale calendar changes. Chrome on the PC needs Claude in Chrome and a signed-in Shopee account.",
+  "在电脑的 Claude 应用中：创建定时任务，每天 8:50、11:50、14:50、17:50、19:50、23:50 重复，并粘贴下方内容。只需创建一次，促销日历变动也无需重建。电脑上的 Chrome 需要安装 Claude in Chrome 并已登录 Shopee。",
+  "PC の Claude アプリで、毎日 8:50、11:50、14:50、17:50、19:50、23:50 に繰り返すスケジュールタスクを作成し、下の内容を貼り付けてください。作成は 1 回だけで、セールカレンダーが変わっても作り直しは不要です。PC の Chrome には Claude in Chrome と Shopee へのログインが必要です。",
+  "Dans l’app Claude du PC : créez une tâche planifiée répétée chaque jour à 8:50, 11:50, 14:50, 17:50, 19:50 et 23:50, puis collez le texte ci-dessous. À créer UNE seule fois, même si le calendrier change. Chrome sur le PC doit avoir Claude in Chrome et être connecté à Shopee.",
+  "В приложении Claude на ПК создайте задачу по расписанию с повтором каждый день в 8:50, 11:50, 14:50, 17:50, 19:50 и 23:50 и вставьте текст ниже. Создать нужно ОДИН раз, даже если календарь меняется. В Chrome на ПК нужны Claude in Chrome и вход в Shopee."
+ ],
+ "Đã sao chép ✓": [
+  "Copied ✓",
+  "已拷贝 ✓",
+  "コピーしました ✓",
+  "Copié ✓",
+  "Скопировано ✓"
+ ],
+ "Sao chép": [
+  "Copy",
+  "拷贝",
+  "コピー",
+  "Copier",
+  "Скопировать"
+ ],
+ "Đóng": [
+  "Close",
+  "关闭",
+  "閉じる",
+  "Fermer",
+  "Закрыть"
+ ],
+ "Bỏ ghim (cửa sổ không còn nằm trên cùng)": [
+  "Unpin (the window no longer stays on top)",
+  "取消置顶（窗口不再保持在最前）",
+  "固定を解除（ウインドウを最前面に保たない）",
+  "Désépingler (la fenêtre ne reste plus au premier plan)",
+  "Открепить (окно больше не поверх остальных)"
+ ],
+ "Ghim cửa sổ luôn nằm trên cùng": [
+  "Keep the window on top",
+  "将窗口置顶",
+  "ウインドウを常に最前面に固定",
+  "Garder la fenêtre au premier plan",
+  "Держать окно поверх остальных"
+ ],
+ "Đóng cửa sổ (app vẫn chạy trên thanh menu)": [
+  "Close the window (the app keeps running in the menu bar)",
+  "关闭窗口（应用仍在菜单栏运行）",
+  "ウインドウを閉じる（アプリはメニューバーで動作し続けます）",
+  "Fermer la fenêtre (l’app reste dans la barre des menus)",
+  "Закрыть окно (приложение останется в строке меню)"
+ ],
+ "Luôn đồng hành cùng bạn": [
+  "Always by your side",
+  "始终与您相伴",
+  "いつもあなたのそばに",
+  "Toujours à vos côtés",
+  "Всегда рядом с вами"
+ ],
+ "Quay lại": [
+  "Back",
+  "返回",
+  "戻る",
+  "Retour",
+  "Назад"
+ ],
+ "Cài đặt": [
+  "Settings",
+  "设置",
+  "設定",
+  "Réglages",
+  "Настройки"
+ ],
+ "Huỷ": [
+  "Cancel",
+  "取消",
+  "キャンセル",
+  "Annuler",
+  "Отмена"
+ ],
+ "Điều khiển PC": [
+  "PC control",
+  "电脑控制",
+  "PC の操作",
+  "Contrôle du PC",
+  "Управление ПК"
+ ],
+ "Đang bật…": [
+  "Turning on…",
+  "正在开机…",
+  "起動中…",
+  "Allumage…",
+  "Включение…"
+ ],
+ "Bật": [
+  "Turn on",
+  "开机",
+  "起動",
+  "Allumer",
+  "Включить"
+ ],
+ "Trạng thái PC": [
+  "PC status",
+  "电脑状态",
+  "PC の状態",
+  "État du PC",
+  "Состояние ПК"
+ ],
+ "Kiểm tra lại ngay (⌘R)": [
+  "Check again now (⌘R)",
+  "立即重新检查（⌘R）",
+  "今すぐ再確認（⌘R）",
+  "Vérifier maintenant (⌘R)",
+  "Проверить сейчас (⌘R)"
+ ],
+ "Phiên bản Windows": [
+  "Windows version",
+  "Windows 版本",
+  "Windows のバージョン",
+  "Version de Windows",
+  "Версия Windows"
+ ],
+ "Phiên bản Stark (PC)": [
+  "Stark version (PC)",
+  "Stark 版本（电脑）",
+  "Stark のバージョン（PC）",
+  "Version de Stark (PC)",
+  "Версия Stark (ПК)"
+ ],
+ "IP trong nhà": [
+  "Home IP",
+  "内网 IP",
+  "宅内 IP",
+  "IP locale",
+  "Домашний IP"
+ ],
+ "PC đang bật": [
+  "PC is on",
+  "电脑已开机",
+  "PC はオンです",
+  "PC allumé",
+  "ПК включён"
+ ],
+ "Đang khởi động · %@s": [
+  "Starting · %@s",
+  "正在启动 · %@ 秒",
+  "起動中 · %@ 秒",
+  "Démarrage · %@ s",
+  "Запуск · %@ с"
+ ],
+ "PC đang tắt / ngủ": [
+  "PC is off / asleep",
+  "电脑已关机 / 睡眠中",
+  "PC はオフ / スリープ中です",
+  "PC éteint / en veille",
+  "ПК выключен / спит"
+ ],
+ "Kiểm tra lúc %@": [
+  "Checked at %@",
+  "检查时间：%@",
+  "確認時刻：%@",
+  "Vérifié à %@",
+  "Проверено в %@"
+ ],
+ "Từ xa: đã bật": [
+  "Remote: on",
+  "远程：已开启",
+  "リモート：オン",
+  "À distance : activé",
+  "Удалённо: включено"
+ ],
+ "Kết nối: —": [
+  "Connection: —",
+  "连接：—",
+  "接続：—",
+  "Connexion : —",
+  "Подключение: —"
+ ],
+ "Kết nối: Qua WireGuard": [
+  "Connection: WireGuard",
+  "连接：通过 WireGuard",
+  "接続：WireGuard 経由",
+  "Connexion : via WireGuard",
+  "Подключение: через WireGuard"
+ ],
+ "Kết nối: Qua internet": [
+  "Connection: internet",
+  "连接：通过互联网",
+  "接続：インターネット経由",
+  "Connexion : via Internet",
+  "Подключение: через интернет"
+ ],
+ "Kết nối: Trong mạng nhà": [
+  "Connection: home network",
+  "连接：家庭网络内",
+  "接続：自宅のネットワーク内",
+  "Connexion : réseau de la maison",
+  "Подключение: домашняя сеть"
+ ],
+ "Cho PC ngủ?": [
+  "Put the PC to sleep?",
+  "让电脑睡眠？",
+  "PC をスリープしますか？",
+  "Mettre le PC en veille ?",
+  "Усыпить ПК?"
+ ],
+ "Tắt PC?": [
+  "Shut down the PC?",
+  "关闭电脑？",
+  "PC をシャットダウンしますか？",
+  "Éteindre le PC ?",
+  "Выключить ПК?"
+ ],
+ "Khởi động lại PC?": [
+  "Restart the PC?",
+  "重启电脑？",
+  "PC を再起動しますか？",
+  "Redémarrer le PC ?",
+  "Перезагрузить ПК?"
+ ],
+ "PC sẽ tắt sau %@": [
+  "PC shuts down in %@",
+  "电脑将在 %@ 后关机",
+  "%@ 後に PC をシャットダウンします",
+  "Le PC s’éteint dans %@",
+  "ПК выключится через %@"
+ ],
+ "PC sẽ ngủ sau %@": [
+  "PC sleeps in %@",
+  "电脑将在 %@ 后睡眠",
+  "%@ 後に PC をスリープします",
+  "Le PC se met en veille dans %@",
+  "ПК уснёт через %@"
+ ],
+ "Hoãn 15 phút": [
+  "Postpone 15 min",
+  "推迟 15 分钟",
+  "15 分延期",
+  "Reporter de 15 min",
+  "Отложить на 15 мин"
+ ],
+ "Tắt ngay": [
+  "Shut down now",
+  "立即关机",
+  "今すぐシャットダウン",
+  "Éteindre maintenant",
+  "Выключить сейчас"
+ ],
+ "Ngủ ngay": [
+  "Sleep now",
+  "立即睡眠",
+  "今すぐスリープ",
+  "Veille maintenant",
+  "Усыпить сейчас"
+ ],
+ "Giữ bật": [
+  "Keep on",
+  "保持开机",
+  "オンのまま",
+  "Garder allumé",
+  "Оставить"
+ ],
+ "Mặc định": [
+  "Default",
+  "默认",
+  "デフォルト",
+  "Par défaut",
+  "По умолчанию"
+ ],
+ "Sinh nhật": [
+  "Birthday",
+  "生日",
+  "誕生日",
+  "Anniversaire",
+  "День рождения"
+ ],
+ "Đón Tết": [
+  "Before Tet",
+  "迎春节",
+  "テトを迎える",
+  "Avant le Têt",
+  "Канун Тета"
+ ],
+ "Mùng Tết": [
+  "Tet days",
+  "春节",
+  "テト（旧正月）",
+  "Jours du Têt",
+  "Дни Тета"
+ ],
+ "Năm mới": [
+  "New Year",
+  "新年",
+  "新年",
+  "Nouvel An",
+  "Новый год"
+ ],
+ "Giáng sinh": [
+  "Christmas",
+  "圣诞节",
+  "クリスマス",
+  "Noël",
+  "Рождество"
+ ],
+ "Lễ Tạ ơn": [
+  "Thanksgiving",
+  "感恩节",
+  "感謝祭",
+  "Thanksgiving",
+  "День благодарения"
+ ],
+ "Nhà giáo 20/11": [
+  "Teachers’ Day 20/11",
+  "越南教师节 11/20",
+  "ベトナム教師の日 11/20",
+  "Fête des enseignants 20/11",
+  "День учителя 20.11"
+ ],
+ "Phụ nữ VN 20/10": [
+  "Vietnamese Women’s Day 20/10",
+  "越南妇女节 10/20",
+  "ベトナム女性の日 10/20",
+  "Fête des femmes du Vietnam 20/10",
+  "День вьетнамских женщин 20.10"
+ ],
+ "Quốc tế Phụ nữ 8/3": [
+  "Women’s Day 8/3",
+  "国际妇女节 3/8",
+  "国際女性デー 3/8",
+  "Journée des femmes 8/3",
+  "Женский день 8 Марта"
+ ],
+ "Phục sinh": [
+  "Easter",
+  "复活节",
+  "イースター",
+  "Pâques",
+  "Пасха"
+ ],
+ "Tựu trường": [
+  "Back to school",
+  "开学季",
+  "新学期",
+  "Rentrée",
+  "Снова в школу"
+ ],
+ "Mùa tốt nghiệp": [
+  "Graduation",
+  "毕业季",
+  "卒業シーズン",
+  "Remise des diplômes",
+  "Выпускной"
+ ],
+ "Mùa xuân": [
+  "Spring",
+  "春季",
+  "春",
+  "Printemps",
+  "Весна"
+ ],
+ "Mùa hè": [
+  "Summer",
+  "夏季",
+  "夏",
+  "Été",
+  "Лето"
+ ],
+ "Mùa thu": [
+  "Autumn",
+  "秋季",
+  "秋",
+  "Automne",
+  "Осень"
+ ],
+ "Mùa đông": [
+  "Winter",
+  "冬季",
+  "冬",
+  "Hiver",
+  "Зима"
+ ],
+ "Chúc mừng sinh nhật! 🎂": [
+  "Happy birthday! 🎂",
+  "生日快乐！🎂",
+  "お誕生日おめでとう！🎂",
+  "Joyeux anniversaire ! 🎂",
+  "С днём рождения! 🎂"
+ ],
+ "Tết đến rồi!": [
+  "Tet is coming!",
+  "春节快到了！",
+  "もうすぐテト！",
+  "Le Têt arrive !",
+  "Тет уже близко!"
+ ],
+ "Chúc mừng năm mới! 🧧": [
+  "Happy New Year! 🧧",
+  "新年快乐！🧧",
+  "新年おめでとう！🧧",
+  "Bonne année ! 🧧",
+  "С Новым годом! 🧧"
+ ],
+ "Trung thu vui vẻ! 🥮": [
+  "Happy Mid-Autumn! 🥮",
+  "中秋快乐！🥮",
+  "楽しい中秋節を！🥮",
+  "Joyeuse fête de la mi-automne ! 🥮",
+  "С праздником середины осени! 🥮"
+ ],
+ "Giáng sinh an lành! 🎄": [
+  "Merry Christmas! 🎄",
+  "圣诞快乐！🎄",
+  "メリークリスマス！🎄",
+  "Joyeux Noël ! 🎄",
+  "С Рождеством! 🎄"
+ ],
+ "Valentine ngọt ngào 💗": [
+  "Sweet Valentine 💗",
+  "甜蜜情人节 💗",
+  "すてきなバレンタインを 💗",
+  "Douce Saint-Valentin 💗",
+  "Сладкого Дня влюблённых 💗"
+ ],
+ "Tri ân thầy cô 20/11": [
+  "Thank you, teachers · 20/11",
+  "感谢老师 · 11/20",
+  "先生に感謝を · 11/20",
+  "Merci aux enseignants · 20/11",
+  "Спасибо учителям · 20.11"
+ ],
+ "Chúc mừng ngày 20/10 🌸": [
+  "Happy Vietnamese Women’s Day 🌸",
+  "越南妇女节快乐 🌸",
+  "ベトナム女性の日おめでとう 🌸",
+  "Bonne fête des femmes du Vietnam 🌸",
+  "С Днём вьетнамских женщин 🌸"
+ ],
+ "Chúc mừng ngày 8/3 🌷": [
+  "Happy Women’s Day 🌷",
+  "妇女节快乐 🌷",
+  "国際女性デーおめでとう 🌷",
+  "Bonne journée des femmes 🌷",
+  "С 8 Марта 🌷"
+ ],
+ "Chúc may mắn! 🍀": [
+  "Good luck! 🍀",
+  "祝您好运！🍀",
+  "幸運を！🍀",
+  "Bonne chance ! 🍀",
+  "Удачи! 🍀"
+ ],
+ "Năm học mới vui vẻ! 🎒": [
+  "Happy new school year! 🎒",
+  "新学年快乐！🎒",
+  "楽しい新学期を！🎒",
+  "Bonne rentrée ! 🎒",
+  "С новым учебным годом! 🎒"
+ ],
+ "Chúc mừng tốt nghiệp! 🎓": [
+  "Happy graduation! 🎓",
+  "毕业快乐！🎓",
+  "卒業おめでとう！🎓",
+  "Félicitations aux diplômés ! 🎓",
+  "С выпускным! 🎓"
+ ],
+ "Quét mã từ Mac (nhanh nhất)": [
+  "Scan the code from the Mac (fastest)",
+  "扫描 Mac 上的二维码（最快）",
+  "Mac のコードをスキャン（最速）",
+  "Scanner le code du Mac (le plus rapide)",
+  "Сканировать код с Mac (быстрее всего)"
+ ],
+ "Ghép nối với PC": [
+  "Pair with the PC",
+  "与电脑配对",
+  "PC とペアリング",
+  "Associer le PC",
+  "Сопряжение с ПК"
+ ],
+ "Trên PC, chạy \"MA GHEP NOI.bat\" để lấy mã 6 số, rồi nhập địa chỉ trong nhà của PC + mã. Ghép nối chỉ làm được khi Mac/điện thoại đang ở cùng mạng Wi-Fi với PC (ở nhà).": [
+  "On the PC, run \"MA GHEP NOI.bat\" to get a 6-digit code, then enter the PC’s home address + the code. Pairing only works while the Mac/phone is on the same Wi-Fi network as the PC (at home).",
+  "在电脑上运行 \"MA GHEP NOI.bat\" 获取 6 位配对码，然后输入电脑的内网地址和配对码。只有 Mac/手机与电脑处于同一 Wi-Fi 网络（在家）时才能配对。",
+  "PC で \"MA GHEP NOI.bat\" を実行して 6 桁のコードを取得し、PC の宅内アドレスとコードを入力してください。ペアリングは Mac／スマートフォンが PC と同じ Wi-Fi（自宅）にあるときだけ可能です。",
+  "Sur le PC, lancez \"MA GHEP NOI.bat\" pour obtenir un code à 6 chiffres, puis saisissez l’adresse locale du PC + le code. L’association ne fonctionne que si le Mac/téléphone est sur le même Wi-Fi que le PC (à la maison).",
+  "На ПК запустите \"MA GHEP NOI.bat\", чтобы получить 6-значный код, затем введите домашний адрес ПК и код. Сопряжение работает, только когда Mac/телефон в одной сети Wi-Fi с ПК (дома)."
+ ],
+ "Địa chỉ PC (vd 192.168.50.31)": [
+  "PC address (e.g. 192.168.50.31)",
+  "电脑地址（如 192.168.50.31）",
+  "PC のアドレス（例：192.168.50.31）",
+  "Adresse du PC (ex. 192.168.50.31)",
+  "Адрес ПК (напр. 192.168.50.31)"
+ ],
+ "Mã ghép nối": [
+  "Pairing code",
+  "配对码",
+  "ペアリングコード",
+  "Code d’association",
+  "Код сопряжения"
+ ],
+ "Đã ghép nối ✓": [
+  "Paired ✓",
+  "已配对 ✓",
+  "ペアリングしました ✓",
+  "Associé ✓",
+  "Сопряжено ✓"
+ ],
+ "Ghép nối": [
+  "Pair",
+  "配对",
+  "ペアリング",
+  "Associer",
+  "Сопрячь"
+ ],
+ "Đã nhận cài đặt từ Mac ✓": [
+  "Settings received from the Mac ✓",
+  "已从 Mac 接收设置 ✓",
+  "Mac から設定を受け取りました ✓",
+  "Réglages reçus du Mac ✓",
+  "Настройки получены с Mac ✓"
+ ],
+ "Mã không hợp lệ": [
+  "Invalid code",
+  "代码无效",
+  "コードが無効です",
+  "Code non valide",
+  "Неверный код"
+ ],
+ "Sale lớn · săn kỹ": [
+  "Big sale · thorough hunt",
+  "大促 · 重点抢券",
+  "大型セール · しっかり取得",
+  "Grands soldes · chasse poussée",
+  "Большая распродажа · усиленная охота"
+ ],
+ "Sale thường · khung cố định": [
+  "Normal sale · fixed slots",
+  "普通促销 · 固定时段",
+  "通常セール · 固定枠",
+  "Soldes ordinaires · créneaux fixes",
+  "Обычная распродажа · постоянные слоты"
+ ],
+ "Lịch chung với Stark Link · cập nhật %@": [
+  "Calendar shared with Stark Link · updated %@",
+  "与 Stark Link 共享的日历 · 更新于 %@",
+  "Stark Link と共有のカレンダー · 更新 %@",
+  "Calendrier partagé avec Stark Link · mis à jour le %@",
+  "Общий календарь со Stark Link · обновлён %@"
+ ],
+ "Tải lại": [
+  "Reload",
+  "重新加载",
+  "再読み込み",
+  "Recharger",
+  "Обновить"
+ ],
+ "Ưu đãi %@": [
+  "Deals for %@",
+  "%@ 的优惠",
+  "%@ のお得情報",
+  "Offres du %@",
+  "Скидки на %@"
+ ],
+ "PC mở: ": [
+  "PC opens: ",
+  "电脑开机：",
+  "PC 起動：",
+  "PC allumé : ",
+  "ПК включается: "
+ ],
+ "Không bật PC": [
+  "PC stays off",
+  "不开机",
+  "PC は起動しません",
+  "PC non allumé",
+  "ПК не включается"
+ ],
+ "Không có chương trình nào được ghi nhận.": [
+  "No event recorded.",
+  "暂无活动记录。",
+  "記録されたイベントはありません。",
+  "Aucune opération enregistrée.",
+  "Событий не записано."
+ ],
+ "Mã thường hằng ngày (%@)": [
+  "Everyday vouchers (%@)",
+  "日常优惠券（%@）",
+  "日常クーポン（%@）",
+  "Bons de tous les jours (%@)",
+  "Ежедневные купоны (%@)"
+ ],
+ "Claude lấy mã ShopeeVIP và mã toàn sàn đáng giá; mã theo ngành chỉ để tham khảo.": [
+  "Claude collects ShopeeVIP vouchers and worthwhile site-wide ones; category vouchers are listed for reference only.",
+  "Claude 会领取 ShopeeVIP 券和划算的全站券；品类券仅供参考。",
+  "Claude は ShopeeVIP クーポンとお得な全体クーポンを取得します。カテゴリ別クーポンは参考表示のみです。",
+  "Claude récupère les bons ShopeeVIP et les bons généraux intéressants ; les bons par catégorie sont donnés à titre indicatif.",
+  "Claude собирает купоны ShopeeVIP и выгодные общие купоны; купоны по категориям указаны для справки."
+ ],
+ "Chưa có lần săn nào. Kết quả hiện ở đây sau mỗi khung săn (cần PC đang bật để tải về).": [
+  "No hunt yet. Results appear here after each slot (the PC must be on to download them).",
+  "暂无抢券记录。每个时段结束后结果会显示在此处（需要电脑开机才能下载）。",
+  "まだ実行されていません。各時間枠の後に結果がここに表示されます（取得には PC がオンである必要があります）。",
+  "Aucune chasse pour l’instant. Les résultats s’affichent ici après chaque créneau (le PC doit être allumé pour les récupérer).",
+  "Охоты ещё не было. Результаты появятся здесь после каждого слота (для загрузки ПК должен быть включён)."
+ ],
+ "Bấm vào mã để mở giỏ hàng Shopee.": [
+  "Click a voucher to open your Shopee cart.",
+  "点按优惠券打开 Shopee 购物车。",
+  "クーポンをクリックすると Shopee のカートが開きます。",
+  "Cliquez sur un bon pour ouvrir votre panier Shopee.",
+  "Нажмите на купон, чтобы открыть корзину Shopee."
+ ],
+ "Giao diện": [
+  "Appearance",
+  "外观",
+  "外観",
+  "Apparence",
+  "Оформление"
+ ],
+ "Sáng, Tối, hoặc tự đổi theo macOS. Công tắc ☀️/🌙 ở góc dưới cũng đổi nhanh được.": [
+  "Light, Dark, or follow macOS. The ☀️/🌙 switch at the bottom also changes it quickly.",
+  "浅色、深色或跟随 macOS。底部的 ☀️/🌙 开关也可快速切换。",
+  "ライト、ダーク、または macOS に合わせます。下の ☀️/🌙 スイッチでもすぐに切り替えられます。",
+  "Clair, Sombre ou selon macOS. L’interrupteur ☀️/🌙 en bas permet aussi de changer rapidement.",
+  "Светлое, тёмное или как в macOS. Переключатель ☀️/🌙 внизу тоже быстро меняет тему."
+ ],
+ "Tên": [
+  "Name",
+  "名称",
+  "名前",
+  "Nom",
+  "Имя"
+ ],
+ "Địa chỉ PC": [
+  "PC address",
+  "电脑地址",
+  "PC のアドレス",
+  "Adresse du PC",
+  "Адрес ПК"
+ ],
+ "Địa chỉ PC là IP trong nhà của PC (vd 192.168.1.20), port 8765. MAC tự điền khi ghép nối. Muốn nhận cảnh báo tức thì trên điện thoại: dùng app ntfy.": [
+  "The PC address is its home IP (e.g. 192.168.1.20), port 8765. The MAC is filled in when pairing. For instant alerts on a phone, use the ntfy app.",
+  "电脑地址是其内网 IP（如 192.168.1.20），端口 8765。MAC 在配对时自动填写。如需在手机上即时接收提醒，请使用 ntfy 应用。",
+  "PC のアドレスは宅内 IP（例：192.168.1.20）、ポートは 8765 です。MAC はペアリング時に自動入力されます。スマートフォンで即時通知を受けるには ntfy アプリを使います。",
+  "L’adresse du PC est son IP locale (ex. 192.168.1.20), port 8765. L’adresse MAC est remplie lors de l’association. Pour des alertes instantanées sur téléphone, utilisez l’app ntfy.",
+  "Адрес ПК — это его домашний IP (напр. 192.168.1.20), порт 8765. MAC заполняется при сопряжении. Для мгновенных уведомлений на телефоне используйте приложение ntfy."
+ ],
+ "Địa chỉ broadcast": [
+  "Broadcast address",
+  "广播地址",
+  "ブロードキャストアドレス",
+  "Adresse de broadcast",
+  "Адрес broadcast"
+ ],
+ "Bật máy trong mạng nhà": [
+  "Wake on the home network",
+  "在家庭网络内开机",
+  "自宅のネットワークで起動",
+  "Allumage sur le réseau de la maison",
+  "Включение в домашней сети"
+ ],
+ "Mac gửi broadcast; iPhone gửi thẳng tới IP của PC. Chỉ chạy khi đang ở cùng mạng với PC.": [
+  "The Mac sends a broadcast; the iPhone sends straight to the PC’s IP. Only works on the same network as the PC.",
+  "Mac 发送广播；iPhone 直接发送到电脑 IP。仅在与电脑同一网络时有效。",
+  "Mac はブロードキャスト、iPhone は PC の IP に直接送信します。PC と同じネットワークでのみ動作します。",
+  "Le Mac envoie un broadcast ; l’iPhone envoie directement à l’IP du PC. Fonctionne uniquement sur le même réseau que le PC.",
+  "Mac отправляет broadcast, iPhone — прямо на IP ПК. Работает только в одной сети с ПК."
+ ],
+ "Địa chỉ (IP công cộng / DDNS)": [
+  "Address (public IP / DDNS)",
+  "地址（公网 IP / DDNS）",
+  "アドレス（グローバル IP / DDNS）",
+  "Adresse (IP publique / DDNS)",
+  "Адрес (публичный IP / DDNS)"
+ ],
+ "Port UDP bật máy": [
+  "Wake UDP port",
+  "开机 UDP 端口",
+  "起動用 UDP ポート",
+  "Port UDP d’allumage",
+  "UDP-порт включения"
+ ],
+ "Điều khiển qua internet": [
+  "Control over the internet",
+  "通过互联网控制",
+  "インターネット経由で操作",
+  "Contrôle via Internet",
+  "Управление через интернет"
+ ],
+ "Port TCP của PC": [
+  "PC TCP port",
+  "电脑 TCP 端口",
+  "PC の TCP ポート",
+  "Port TCP du PC",
+  "TCP-порт ПК"
+ ],
+ "Đang thử…": [
+  "Testing…",
+  "正在测试…",
+  "テスト中…",
+  "Test en cours…",
+  "Проверка…"
+ ],
+ "Thử kết nối từ ngoài": [
+  "Test outside connection",
+  "测试外网连接",
+  "外部からの接続をテスト",
+  "Tester l’accès extérieur",
+  "Проверить доступ извне"
+ ],
+ "Ở ngoài nhà": [
+  "Away from home",
+  "外出时",
+  "外出先",
+  "Hors de la maison",
+  "Вне дома"
+ ],
+ "Không cần router có SSH hay WireGuard. Bật máy từ xa: router mở port UDP 9 về PC. Điều khiển qua internet (trạng thái, Ngủ, Tắt): trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" và router mở port TCP 8765 về PC. Địa chỉ: IP công cộng của nhà hoặc tên DDNS (nên dùng DDNS vì IP nhà hay đổi). Nên bấm Thử khi đang dùng 4G hoặc mạng ngoài.": [
+  "The router doesn’t need SSH or WireGuard. Remote wake: the router forwards UDP port 9 to the PC. Control over the internet (status, Sleep, Shut down): run \"BAT DIEU KHIEN TU XA.bat\" on the PC and forward TCP port 8765 to the PC. Address: your home’s public IP or a DDNS name (DDNS is better, since home IPs change). Test it on 4G or another outside network.",
+  "路由器无需支持 SSH 或 WireGuard。远程开机：路由器将 UDP 端口 9 转发到电脑。通过互联网控制（状态、睡眠、关机）：在电脑上运行 \"BAT DIEU KHIEN TU XA.bat\"，并将 TCP 端口 8765 转发到电脑。地址：家中的公网 IP 或 DDNS 名称（家庭 IP 常变，建议使用 DDNS）。请在 4G 或外部网络下测试。",
+  "ルーターに SSH や WireGuard は不要です。遠隔起動：ルーターで UDP ポート 9 を PC に転送します。インターネット経由の操作（状態、スリープ、シャットダウン）：PC で \"BAT DIEU KHIEN TU XA.bat\" を実行し、TCP ポート 8765 を PC に転送します。アドレス：自宅のグローバル IP または DDNS 名（IP は変わりやすいので DDNS がおすすめ）。テストは 4G などの外部ネットワークで行ってください。",
+  "Le routeur n’a pas besoin de SSH ni de WireGuard. Allumage à distance : le routeur redirige le port UDP 9 vers le PC. Contrôle via Internet (état, Veille, Éteindre) : lancez \"BAT DIEU KHIEN TU XA.bat\" sur le PC et redirigez le port TCP 8765 vers le PC. Adresse : l’IP publique de la maison ou un nom DDNS (préférable, car l’IP change souvent). Testez en 4G ou depuis un réseau extérieur.",
+  "Роутеру не нужны SSH или WireGuard. Удалённое включение: роутер перенаправляет UDP-порт 9 на ПК. Управление через интернет (состояние, сон, выключение): запустите на ПК \"BAT DIEU KHIEN TU XA.bat\" и перенаправьте TCP-порт 8765 на ПК. Адрес: публичный IP дома или имя DDNS (лучше DDNS, так как домашний IP меняется). Проверяйте через 4G или другую внешнюю сеть."
+ ],
+ "Địa chỉ router (để trống = %@)": [
+  "Router address (empty = %@)",
+  "路由器地址（留空 = %@）",
+  "ルーターのアドレス（空欄 = %@）",
+  "Adresse du routeur (vide = %@)",
+  "Адрес роутера (пусто = %@)"
+ ],
+ "Tên đăng nhập router": [
+  "Router user name",
+  "路由器用户名",
+  "ルーターのユーザー名",
+  "Identifiant du routeur",
+  "Логин роутера"
+ ],
+ "Mật khẩu router": [
+  "Router password",
+  "路由器密码",
+  "ルーターのパスワード",
+  "Mot de passe du routeur",
+  "Пароль роутера"
+ ],
+ "Lệnh bật máy": [
+  "Wake command",
+  "开机命令",
+  "起動コマンド",
+  "Commande d’allumage",
+  "Команда включения"
+ ],
+ "Thử đăng nhập router": [
+  "Test router login",
+  "测试路由器登录",
+  "ルーターへのログインをテスト",
+  "Tester la connexion au routeur",
+  "Проверить вход на роутер"
+ ],
+ "Nhờ router (SSH) · tuỳ chọn": [
+  "Through the router (SSH) · optional",
+  "通过路由器（SSH）· 可选",
+  "ルーター経由（SSH）· 任意",
+  "Via le routeur (SSH) · facultatif",
+  "Через роутер (SSH) · необязательно"
+ ],
+ "Chỉ dùng khi router có SSH (vd ASUS: Quản trị → Hệ thống, tên và mật khẩu giống lúc đăng nhập trang router). Router không có SSH (vd VNPT iGate) thì để trống, dùng mục \"Ở ngoài nhà\".": [
+  "Only if the router has SSH (e.g. ASUS: Administration → System, same user name and password as the router page). If it doesn’t (e.g. VNPT iGate), leave this empty and use \"Away from home\".",
+  "仅当路由器支持 SSH 时使用（如 ASUS：系统管理 → 系统设置，用户名和密码与路由器页面相同）。不支持 SSH 的路由器（如 VNPT iGate）请留空，使用“外出时”。",
+  "SSH 対応ルーターの場合のみ使用します（例：ASUS：管理 → システム。ユーザー名とパスワードはルーター画面と同じ）。SSH のないルーター（例：VNPT iGate）では空欄にし、「外出先」を使ってください。",
+  "Uniquement si le routeur a SSH (ex. ASUS : Administration → Système, mêmes identifiants que la page du routeur). Sinon (ex. VNPT iGate), laissez vide et utilisez « Hors de la maison ».",
+  "Только если на роутере есть SSH (напр. ASUS: Администрирование → Система, логин и пароль как на странице роутера). Если SSH нет (напр. VNPT iGate), оставьте пустым и используйте «Вне дома»."
+ ],
+ "Chuyển cài đặt sang iPhone…": [
+  "Transfer settings to iPhone…",
+  "将设置传输到 iPhone…",
+  "設定を iPhone に転送…",
+  "Transférer les réglages vers l’iPhone…",
+  "Перенести настройки на iPhone…"
+ ],
+ "Hiện 1 mã QR: iPhone quét là xong hết (ghép nối, router, WireGuard), không phải nhập lại.": [
+  "Shows one QR code: scan it with the iPhone and everything is set up (pairing, router, WireGuard), nothing to retype.",
+  "显示一个二维码：用 iPhone 扫描即可完成全部设置（配对、路由器、WireGuard），无需重新输入。",
+  "QR コードを 1 つ表示します。iPhone でスキャンするだけで、すべて（ペアリング、ルーター、WireGuard）の設定が完了します。",
+  "Affiche un QR code : scannez-le avec l’iPhone et tout est configuré (association, routeur, WireGuard), sans rien ressaisir.",
+  "Показывает один QR-код: отсканируйте его на iPhone, и всё настроится (сопряжение, роутер, WireGuard) без повторного ввода."
+ ],
+ "Huỷ ghép nối": [
+  "Unpair",
+  "取消配对",
+  "ペアリングを解除",
+  "Dissocier",
+  "Разорвать сопряжение"
+ ],
+ "Huỷ ghép nối với PC?": [
+  "Unpair from the PC?",
+  "取消与电脑的配对？",
+  "PC とのペアリングを解除しますか？",
+  "Dissocier le PC ?",
+  "Разорвать сопряжение с ПК?"
+ ],
+ "Giữ nguyên": [
+  "Keep it",
+  "保留",
+  "そのままにする",
+  "Conserver",
+  "Оставить"
+ ],
+ "Muốn ghép nối lại phải ở cùng mạng Wi-Fi với PC (ở nhà) và chạy MA GHEP NOI.bat trên PC. Ở ngoài không ghép lại được.": [
+  "To pair again you must be on the same Wi-Fi as the PC (at home) and run MA GHEP NOI.bat on the PC. It can’t be done from outside.",
+  "重新配对必须与电脑处于同一 Wi-Fi（在家），并在电脑上运行 MA GHEP NOI.bat。在外无法重新配对。",
+  "再度ペアリングするには、PC と同じ Wi-Fi（自宅）で PC の MA GHEP NOI.bat を実行する必要があります。外出先からはできません。",
+  "Pour l’associer de nouveau, il faut être sur le même Wi-Fi que le PC (à la maison) et lancer MA GHEP NOI.bat sur le PC. Impossible depuis l’extérieur.",
+  "Для повторного сопряжения нужно быть в одной сети Wi-Fi с ПК (дома) и запустить на ПК MA GHEP NOI.bat. Извне это невозможно."
+ ],
+ "Bỏ thay đổi": [
+  "Discard changes",
+  "放弃更改",
+  "変更を破棄",
+  "Annuler les modifications",
+  "Отменить изменения"
+ ],
+ "Lưu thay đổi": [
+  "Save changes",
+  "保存更改",
+  "変更を保存",
+  "Enregistrer",
+  "Сохранить изменения"
+ ],
+ "Đã lưu cài đặt ✓": [
+  "Settings saved ✓",
+  "设置已保存 ✓",
+  "設定を保存しました ✓",
+  "Réglages enregistrés ✓",
+  "Настройки сохранены ✓"
+ ],
+ "Cài đặt chung": [
+  "General settings",
+  "通用设置",
+  "一般設定",
+  "Réglages généraux",
+  "Общие настройки"
+ ],
+ "Thông báo": [
+  "Notifications",
+  "通知",
+  "通知",
+  "Notifications",
+  "Уведомления"
+ ],
+ "Kết nối PC, bật máy từ xa, giao diện, ghép nối": [
+  "PC connection, remote wake, appearance, pairing",
+  "电脑连接、远程开机、外观、配对",
+  "PC 接続、遠隔起動、外観、ペアリング",
+  "Connexion au PC, allumage à distance, apparence, association",
+  "Подключение к ПК, удалённое включение, оформление, сопряжение"
+ ],
+ "Quản lý thông báo từ ứng dụng": [
+  "Choose what the app notifies you about",
+  "管理应用通知",
+  "アプリからの通知を管理",
+  "Gérer les notifications de l’app",
+  "Управление уведомлениями приложения"
+ ],
+ "Tự động cập nhật": [
+  "Automatic updates",
+  "自动更新",
+  "自動アップデート",
+  "Mises à jour automatiques",
+  "Автообновление"
+ ],
+ "Tự động cập nhật phiên bản mới (app + chương trình PC)": [
+  "Install new versions automatically (app + PC program)",
+  "自动更新到新版本（应用 + 电脑端程序）",
+  "新しいバージョンを自動で更新（アプリ + PC 側プログラム）",
+  "Installer automatiquement les nouvelles versions (app + programme du PC)",
+  "Автоматически устанавливать новые версии (приложение + программа на ПК)"
+ ],
+ "Khởi động cùng macOS": [
+  "Start with macOS",
+  "随 macOS 启动",
+  "macOS と同時に起動",
+  "Démarrer avec macOS",
+  "Запускать вместе с macOS"
+ ],
+ "Mở Stark Smart khi khởi động máy": [
+  "Open Stark Smart when the Mac starts",
+  "开机时打开 Stark Smart",
+  "Mac の起動時に Stark Smart を開く",
+  "Ouvrir Stark Smart au démarrage du Mac",
+  "Открывать Stark Smart при запуске Mac"
+ ],
+ "Tuỳ chỉnh tiện ích trên thanh menu": [
+  "Customize the menu bar item",
+  "自定义菜单栏项目",
+  "メニューバー項目をカスタマイズ",
+  "Personnaliser l’élément de la barre des menus",
+  "Настроить значок в строке меню"
+ ],
+ "Ngôn ngữ": [
+  "Language",
+  "语言",
+  "言語",
+  "Langue",
+  "Язык"
+ ],
+ "Phiên bản ứng dụng": [
+  "App version",
+  "应用版本",
+  "アプリのバージョン",
+  "Version de l’app",
+  "Версия приложения"
+ ],
+ "Cập nhật": [
+  "Update",
+  "更新",
+  "アップデート",
+  "Mettre à jour",
+  "Обновить"
+ ],
+ "Kiểm tra": [
+  "Check",
+  "检查",
+  "確認",
+  "Vérifier",
+  "Проверить"
+ ],
+ "Chương trình trên PC": [
+  "PC program",
+  "电脑端程序",
+  "PC 側プログラム",
+  "Programme du PC",
+  "Программа на ПК"
+ ],
+ "Không đặt được. Vào Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập để thêm Stark Smart.": [
+  "Couldn’t set it. Go to System Settings → General → Login Items to add Stark Smart.",
+  "无法设置。请前往“系统设置 → 通用 → 登录项”添加 Stark Smart。",
+  "設定できませんでした。「システム設定 → 一般 → ログイン項目」で Stark Smart を追加してください。",
+  "Réglage impossible. Allez dans Réglages Système → Général → Ouverture pour ajouter Stark Smart.",
+  "Не удалось. Добавьте Stark Smart в «Системные настройки → Основные → Объекты входа»."
+ ],
+ "Biểu tượng trên thanh menu": [
+  "Menu bar icon",
+  "菜单栏图标",
+  "メニューバーのアイコン",
+  "Icône dans la barre des menus",
+  "Значок в строке меню"
+ ],
+ "Xem trạng thái PC, Bật / Ngủ / Tắt nhanh mà không cần mở cửa sổ": [
+  "See the PC status and turn it on / sleep / shut it down without opening the window",
+  "无需打开窗口即可查看电脑状态并快速开机 / 睡眠 / 关机",
+  "ウインドウを開かずに PC の状態確認、起動／スリープ／シャットダウン",
+  "Voir l’état du PC et l’allumer / mettre en veille / éteindre sans ouvrir la fenêtre",
+  "Состояние ПК и быстрые кнопки включения / сна / выключения без открытия окна"
+ ],
+ "Ghim cửa sổ": [
+  "Pin window",
+  "置顶窗口",
+  "ウインドウを固定",
+  "Épingler la fenêtre",
+  "Закрепить окно"
+ ],
+ "Cửa sổ Stark Smart luôn nằm trên các cửa sổ khác": [
+  "The Stark Smart window always stays above other windows",
+  "Stark Smart 窗口始终位于其他窗口之上",
+  "Stark Smart のウインドウを常にほかのウインドウの上に表示",
+  "La fenêtre Stark Smart reste toujours au-dessus des autres",
+  "Окно Stark Smart всегда поверх других окон"
+ ],
+ "Chuột phải màn hình nền → Sửa tiện ích → tìm Stark Smart. Widget hiện trạng thái PC và bật máy một chạm.": [
+  "Right-click the desktop → Edit Widgets → search for Stark Smart. The widget shows the PC status and wakes it with one tap.",
+  "右键点按桌面 → 编辑小组件 → 搜索 Stark Smart。小组件显示电脑状态并可一键开机。",
+  "デスクトップを右クリック → ウィジェットを編集 → Stark Smart を検索。ウィジェットで PC の状態確認とワンタップ起動ができます。",
+  "Clic droit sur le bureau → Modifier les widgets → cherchez Stark Smart. Le widget affiche l’état du PC et l’allume d’un clic.",
+  "Правый щелчок по рабочему столу → Изменить виджеты → найдите Stark Smart. Виджет показывает состояние ПК и включает его одним нажатием."
+ ],
+ "Chưa cho phép thông báo": [
+  "Notifications aren’t allowed yet",
+  "尚未允许通知",
+  "通知が許可されていません",
+  "Notifications non autorisées",
+  "Уведомления не разрешены"
+ ],
+ "Bấm Cho phép, hoặc vào Cài đặt hệ thống → Thông báo → Stark Smart": [
+  "Press Allow, or go to System Settings → Notifications → Stark Smart",
+  "点按“允许”，或前往“系统设置 → 通知 → Stark Smart”",
+  "「許可」を押すか、「システム設定 → 通知 → Stark Smart」を開いてください",
+  "Cliquez sur Autoriser, ou allez dans Réglages Système → Notifications → Stark Smart",
+  "Нажмите «Разрешить» или откройте «Системные настройки → Уведомления → Stark Smart»"
+ ],
+ "Cho phép": [
+  "Allow",
+  "允许",
+  "許可",
+  "Autoriser",
+  "Разрешить"
+ ],
+ "Theo hệ thống": [
+  "System",
+  "跟随系统",
+  "システムに合わせる",
+  "Système",
+  "Как в системе"
+ ],
+ "Sáng": [
+  "Light",
+  "浅色",
+  "ライト",
+  "Clair",
+  "Светлое"
+ ],
+ "Tối": [
+  "Dark",
+  "深色",
+  "ダーク",
+  "Sombre",
+  "Тёмное"
+ ],
+ "Chuyển sang giao diện sáng": [
+  "Switch to light appearance",
+  "切换到浅色外观",
+  "ライトに切り替え",
+  "Passer en mode clair",
+  "Переключить на светлое оформление"
+ ],
+ "Chuyển sang giao diện tối": [
+  "Switch to dark appearance",
+  "切换到深色外观",
+  "ダークに切り替え",
+  "Passer en mode sombre",
+  "Переключить на тёмное оформление"
+ ],
+ "Giải thích": [
+  "Explain",
+  "说明",
+  "説明",
+  "Explication",
+  "Пояснение"
+ ],
+ "%@ giờ %@ phút": [
+  "%@ h %@ min",
+  "%@ 小时 %@ 分钟",
+  "%@ 時間 %@ 分",
+  "%@ h %@ min",
+  "%@ ч %@ мин"
+ ],
+ "%@ phút": [
+  "%@ min",
+  "%@ 分钟",
+  "%@ 分",
+  "%@ min",
+  "%@ мин"
+ ],
+ "Không tạo được mã QR": [
+  "Couldn’t create the QR code",
+  "无法生成二维码",
+  "QR コードを作成できませんでした",
+  "Impossible de créer le QR code",
+  "Не удалось создать QR-код"
+ ],
+ "Chuyển cài đặt sang iPhone": [
+  "Transfer settings to iPhone",
+  "将设置传输到 iPhone",
+  "設定を iPhone に転送",
+  "Transférer les réglages vers l’iPhone",
+  "Перенос настроек на iPhone"
+ ],
+ "Trên iPhone: mở Stark Smart → \"Quét mã từ Mac\" và hướng camera vào mã này.": [
+  "On the iPhone: open Stark Smart → \"Scan the code from the Mac\" and point the camera at this code.",
+  "在 iPhone 上：打开 Stark Smart →“扫描 Mac 上的二维码”，将相机对准此码。",
+  "iPhone で Stark Smart を開き、「Mac のコードをスキャン」を選んでカメラをこのコードに向けてください。",
+  "Sur l’iPhone : ouvrez Stark Smart → « Scanner le code du Mac » et visez ce code avec l’appareil photo.",
+  "На iPhone: откройте Stark Smart → «Сканировать код с Mac» и наведите камеру на этот код."
+ ],
+ "⚠️ Mã này chứa mật khẩu router và khoá kết nối. Đóng ngay khi quét xong, đừng chụp lại.": [
+  "⚠️ This code contains the router password and the connection keys. Close it as soon as it is scanned and don’t take pictures of it.",
+  "⚠️ 此码包含路由器密码和连接密钥。扫描完成后请立即关闭，切勿拍照。",
+  "⚠️ このコードにはルーターのパスワードと接続キーが含まれています。スキャン後はすぐに閉じ、撮影しないでください。",
+  "⚠️ Ce code contient le mot de passe du routeur et les clés de connexion. Fermez-le dès qu’il est scanné et ne le photographiez pas.",
+  "⚠️ Этот код содержит пароль роутера и ключи подключения. Закройте его сразу после сканирования и не фотографируйте."
+ ],
+ "Đã cập nhật Stark Smart lên %@ ✨": [
+  "Stark Smart updated to %@ ✨",
+  "Stark Smart 已更新到 %@ ✨",
+  "Stark Smart を %@ に更新しました ✨",
+  "Stark Smart mis à jour en %@ ✨",
+  "Stark Smart обновлён до %@ ✨"
+ ],
+ "Có gì mới: %@": [
+  "What’s new: %@",
+  "新内容：%@",
+  "新機能：%@",
+  "Nouveautés : %@",
+  "Что нового: %@"
+ ],
+ "Bạn đang dùng bản mới nhất.": [
+  "You are on the latest version.",
+  "您正在使用最新版本。",
+  "最新バージョンです。",
+  "Vous avez la dernière version.",
+  "У вас последняя версия."
+ ],
+ "Đang dùng bản mới nhất (%@)": [
+  "You have the latest version (%@)",
+  "已是最新版本（%@）",
+  "最新バージョンです（%@）",
+  "Vous avez la dernière version (%@)",
+  "Установлена последняя версия (%@)"
+ ],
+ "Có Stark Smart %@ 🎉": [
+  "Stark Smart %@ is available 🎉",
+  "Stark Smart %@ 已发布 🎉",
+  "Stark Smart %@ が利用できます 🎉",
+  "Stark Smart %@ est disponible 🎉",
+  "Доступен Stark Smart %@ 🎉"
+ ],
+ "Có gì mới: %@\n": [
+  "What’s new: %@\n",
+  "新内容：%@\n",
+  "新機能：%@\n",
+  "Nouveautés : %@\n",
+  "Что нового: %@\n"
+ ],
+ "Mở app → bấm \"Cập nhật\" ở đầu màn hình.": [
+  "Open the app → press \"Update\" at the top.",
+  "打开应用 → 点按顶部的“更新”。",
+  "アプリを開き、上部の「アップデート」を押してください。",
+  "Ouvrez l’app → cliquez sur « Mettre à jour » en haut.",
+  "Откройте приложение → нажмите «Обновить» вверху."
+ ],
+ "Có bản mới %@": [
+  "Version %@ is available",
+  "有新版本 %@",
+  "新しいバージョン %@ があります",
+  "Version %@ disponible",
+  "Доступна версия %@"
+ ],
+ "Không kiểm tra được cập nhật: %@": [
+  "Couldn’t check for updates: %@",
+  "无法检查更新：%@",
+  "アップデートを確認できませんでした：%@",
+  "Impossible de vérifier les mises à jour : %@",
+  "Не удалось проверить обновления: %@"
+ ],
+ "Có bản mới %@ nhưng không ghi được vào %@. Tải tay ở trang GitHub.": [
+  "Version %@ is available but %@ can’t be written to. Download it by hand from GitHub.",
+  "有新版本 %@，但无法写入 %@。请从 GitHub 手动下载。",
+  "新しいバージョン %@ がありますが、%@ に書き込めません。GitHub から手動でダウンロードしてください。",
+  "La version %@ est disponible, mais impossible d’écrire dans %@. Téléchargez-la à la main sur GitHub.",
+  "Доступна версия %@, но запись в %@ невозможна. Скачайте её вручную с GitHub."
+ ],
+ "Đang tải bản %@…": [
+  "Downloading version %@…",
+  "正在下载版本 %@…",
+  "バージョン %@ をダウンロード中…",
+  "Téléchargement de la version %@…",
+  "Загрузка версии %@…"
+ ],
+ "Gói cập nhật không có app": [
+  "The update package has no app in it",
+  "更新包中没有应用",
+  "アップデートにアプリが含まれていません",
+  "La mise à jour ne contient pas l’app",
+  "В пакете обновления нет приложения"
+ ],
+ "Đang cài bản %@…": [
+  "Installing version %@…",
+  "正在安装版本 %@…",
+  "バージョン %@ をインストール中…",
+  "Installation de la version %@…",
+  "Установка версии %@…"
+ ],
+ "Giải nén bản cập nhật bị lỗi": [
+  "Couldn’t unpack the update",
+  "解压更新失败",
+  "アップデートの展開に失敗しました",
+  "Échec de la décompression de la mise à jour",
+  "Не удалось распаковать обновление"
+ ],
+ "Có Stark Smart %@": [
+  "Stark Smart %@ is available",
+  "Stark Smart %@ 可用",
+  "Stark Smart %@ が利用できます",
+  "Stark Smart %@ est disponible",
+  "Доступен Stark Smart %@"
+ ],
+ "Đang cập nhật…": [
+  "Updating…",
+  "正在更新…",
+  "アップデート中…",
+  "Mise à jour…",
+  "Обновление…"
+ ],
+ "Bản mới đã sẵn sàng": [
+  "A new version is ready",
+  "新版本已就绪",
+  "新しいバージョンの準備ができました",
+  "Une nouvelle version est prête",
+  "Новая версия готова"
+ ],
+ "Đang cài…": [
+  "Installing…",
+  "正在安装…",
+  "インストール中…",
+  "Installation…",
+  "Установка…"
+ ],
+ "Phiên bản": [
+  "Version",
+  "版本",
+  "バージョン",
+  "Version",
+  "Версия"
+ ],
+ "Cập nhật lên %@": [
+  "Update to %@",
+  "更新到 %@",
+  "%@ にアップデート",
+  "Mettre à jour vers %@",
+  "Обновить до %@"
+ ],
+ "Kiểm tra cập nhật": [
+  "Check for updates",
+  "检查更新",
+  "アップデートを確認",
+  "Rechercher des mises à jour",
+  "Проверить обновления"
+ ],
+ "Đang cập nhật PC…": [
+  "Updating the PC…",
+  "正在更新电脑…",
+  "PC を更新中…",
+  "Mise à jour du PC…",
+  "Обновление ПК…"
+ ],
+ "Cập nhật PC": [
+  "Update PC",
+  "更新电脑",
+  "PC を更新",
+  "Mettre à jour le PC",
+  "Обновить ПК"
+ ],
+ "App tự kiểm tra bản mới trên GitHub mỗi 3 giờ; bật tự động thì tự tải, cài và mở lại (vài giây). Chương trình trên PC cũng được app tự cập nhật mỗi khi PC bật (kể cả khi ở ngoài, nếu đã bật Điều khiển qua internet).": [
+  "The app checks GitHub every 3 hours; with automatic updates on, it downloads, installs and reopens by itself (a few seconds). The PC program is also updated whenever the PC is on (even away from home, if Control over the internet is on).",
+  "应用每 3 小时检查一次 GitHub；开启自动更新后会自动下载、安装并重新打开（几秒钟）。电脑开机时也会自动更新电脑端程序（开启“通过互联网控制”后在外也可以）。",
+  "アプリは 3 時間ごとに GitHub を確認します。自動更新をオンにすると、自動でダウンロード、インストールし、開き直します（数秒）。PC 側プログラムも PC がオンのときに自動更新されます（「インターネット経由で操作」がオンなら外出先でも可能）。",
+  "L’app vérifie GitHub toutes les 3 heures ; avec les mises à jour automatiques, elle se télécharge, s’installe et se rouvre seule (quelques secondes). Le programme du PC est aussi mis à jour quand le PC est allumé (même hors de la maison si le Contrôle via Internet est activé).",
+  "Приложение проверяет GitHub каждые 3 часа; при автообновлении оно само скачивает, устанавливает и открывается заново (несколько секунд). Программа на ПК тоже обновляется, когда ПК включён (даже вне дома, если включено «Управление через интернет»)."
+ ],
+ "Đã có cấu hình": [
+  "Configuration loaded",
+  "已有配置",
+  "設定済み",
+  "Configuration présente",
+  "Конфигурация есть"
+ ],
+ "Thử kết nối qua WireGuard": [
+  "Test WireGuard connection",
+  "测试 WireGuard 连接",
+  "WireGuard 接続をテスト",
+  "Tester la connexion WireGuard",
+  "Проверить подключение WireGuard"
+ ],
+ "Xoá cấu hình": [
+  "Delete configuration",
+  "删除配置",
+  "設定を削除",
+  "Supprimer la configuration",
+  "Удалить конфигурацию"
+ ],
+ "Nhập file .conf…": [
+  "Import .conf file…",
+  "导入 .conf 文件…",
+  ".conf ファイルを読み込む…",
+  "Importer un fichier .conf…",
+  "Импортировать файл .conf…"
+ ],
+ "Quét mã QR trên trang router": [
+  "Scan the QR code on the router page",
+  "扫描路由器页面上的二维码",
+  "ルーター画面の QR コードをスキャン",
+  "Scanner le QR code de la page du routeur",
+  "Сканировать QR-код на странице роутера"
+ ],
+ "Dán từ bộ nhớ tạm": [
+  "Paste from clipboard",
+  "从剪贴板粘贴",
+  "クリップボードから貼り付け",
+  "Coller depuis le presse-papiers",
+  "Вставить из буфера обмена"
+ ],
+ "WireGuard trong app · tuỳ chọn": [
+  "WireGuard in the app · optional",
+  "应用内 WireGuard · 可选",
+  "アプリ内 WireGuard · 任意",
+  "WireGuard dans l’app · facultatif",
+  "WireGuard в приложении · необязательно"
+ ],
+ "Chỉ khi router có WireGuard (vd ASUS: VPN → VPN Server → WireGuard → client). App tự mở đường hầm riêng về router rồi tắt, không bật VPN của máy. Router không có WireGuard thì để trống.": [
+  "Only if the router has WireGuard (e.g. ASUS: VPN → VPN Server → WireGuard → client). The app opens its own tunnel to the router and closes it again; it doesn’t turn on the system VPN. If the router has no WireGuard, leave this empty.",
+  "仅当路由器支持 WireGuard 时使用（如 ASUS：VPN → VPN 服务器 → WireGuard → 客户端）。应用会自行建立到路由器的隧道，用完即关闭，不会开启系统 VPN。路由器不支持 WireGuard 时请留空。",
+  "WireGuard 対応ルーターの場合のみ使用します（例：ASUS：VPN → VPN サーバー → WireGuard → クライアント）。アプリが独自にルーターへのトンネルを開き、終わると閉じます。システムの VPN はオンになりません。非対応のルーターでは空欄にしてください。",
+  "Uniquement si le routeur a WireGuard (ex. ASUS : VPN → Serveur VPN → WireGuard → client). L’app ouvre son propre tunnel vers le routeur puis le referme, sans activer le VPN du système. Si le routeur n’a pas WireGuard, laissez vide.",
+  "Только если на роутере есть WireGuard (напр. ASUS: VPN → VPN-сервер → WireGuard → клиент). Приложение само открывает туннель к роутеру и закрывает его, системный VPN не включается. Если WireGuard нет, оставьте пустым."
+ ],
+ "Đã nhập. Bấm Lưu, rồi thử kết nối (nên thử khi đang dùng 4G).": [
+  "Imported. Press Save, then test the connection (best on 4G).",
+  "已导入。请点按“保存”，然后测试连接（建议使用 4G）。",
+  "読み込みました。「保存」を押してから接続をテストしてください（4G での確認がおすすめ）。",
+  "Importé. Enregistrez, puis testez la connexion (de préférence en 4G).",
+  "Импортировано. Нажмите «Сохранить» и проверьте подключение (лучше через 4G)."
+ ],
+ "Không phải cấu hình WireGuard (cần có [Interface] PrivateKey và Endpoint).": [
+  "Not a WireGuard configuration ([Interface] PrivateKey and Endpoint are required).",
+  "不是 WireGuard 配置（需要包含 [Interface] PrivateKey 和 Endpoint）。",
+  "WireGuard の設定ではありません（[Interface] PrivateKey と Endpoint が必要です）。",
+  "Ce n’est pas une configuration WireGuard ([Interface] PrivateKey et Endpoint requis).",
+  "Это не конфигурация WireGuard (нужны [Interface] PrivateKey и Endpoint)."
+ ],
+ "Đang tắt PC…": [
+  "Shutting down…",
+  "正在关机…",
+  "シャットダウン中…",
+  "Arrêt en cours…",
+  "Выключается…"
+ ],
+ "Đang khởi động lại…": [
+  "Restarting…",
+  "正在重启…",
+  "再起動中…",
+  "Redémarrage…",
+  "Перезагружается…"
+ ],
+ "Đã gửi lệnh bật": [
+  "Wake command sent",
+  "已发送开机命令",
+  "起動コマンドを送信しました",
+  "Commande d’allumage envoyée",
+  "Команда включения отправлена"
+ ],
+ "Mở app để ghép nối": [
+  "Open the app to pair",
+  "打开应用进行配对",
+  "アプリを開いてペアリング",
+  "Ouvrez l’app pour associer",
+  "Откройте приложение для сопряжения"
+ ],
+ "Bấm lần nữa để khởi động lại": [
+  "Tap again to restart",
+  "再次点按以重启",
+  "もう一度押すと再起動",
+  "Appuyez encore pour redémarrer",
+  "Нажмите ещё раз для перезагрузки"
+ ],
+ "Bấm lần nữa để tắt PC": [
+  "Tap again to shut down",
+  "再次点按以关机",
+  "もう一度押すとシャットダウン",
+  "Appuyez encore pour éteindre",
+  "Нажмите ещё раз для выключения"
+ ],
+ "Kiểm tra %@": [
+  "Checked %@",
+  "检查于 %@",
+  "確認 %@",
+  "Vérifié à %@",
+  "Проверено %@"
+ ],
+ "Chắc chưa?": [
+  "Sure?",
+  "确定？",
+  "本当に？",
+  "Sûr ?",
+  "Точно?"
+ ],
+ "Xem PC bật hay tắt; bật, cho ngủ, khởi động lại hoặc tắt PC ngay trên màn hình.": [
+  "See whether the PC is on; turn it on, put it to sleep, restart it or shut it down from the desktop.",
+  "查看电脑是否开机；直接在桌面上开机、睡眠、重启或关机。",
+  "PC の状態を確認し、デスクトップから起動、スリープ、再起動、シャットダウンできます。",
+  "Voir si le PC est allumé ; l’allumer, le mettre en veille, le redémarrer ou l’éteindre depuis le bureau.",
+  "Показывает, включён ли ПК; включение, сон, перезагрузка и выключение прямо с рабочего стола."
+ ],
+ " · VIP hằng ngày": [
+  " · daily VIP",
+  " · 每日 VIP",
+  " · 毎日 VIP",
+  " · VIP quotidien",
+  " · VIP ежедневно"
+ ],
+ " · Hằng ngày": [
+  " · daily",
+  " · 每日",
+  " · 毎日",
+  " · quotidien",
+  " · ежедневно"
+ ],
+ "Săn mã Shopee": [
+  "Shopee vouchers",
+  "Shopee 抢券",
+  "Shopee クーポン取得",
+  "Bons Shopee",
+  "Купоны Shopee"
+ ],
+ "vì AutoBro đã xong": [
+  "because AutoBro has finished",
+  "因为 AutoBro 已完成",
+  "AutoBro が完了したため",
+  "car AutoBro a terminé",
+  "потому что AutoBro закончил"
+ ],
+ "1.1 Năm Mới": [
+  "1.1 New Year",
+  "1.1 新年",
+  "1.1 新年",
+  "1.1 Nouvel An",
+  "1.1 Новый год"
+ ],
+ "25.2 Tết Sale": [
+  "25.2 Tet",
+  "2.25 春节",
+  "2.25 テト",
+  "25.2 Têt",
+  "25.2 Тет"
+ ],
+ "Cuối Tháng": [
+  "Month end",
+  "月末",
+  "月末",
+  "Fin de mois",
+  "Конец мес."
+ ],
+ "Giữa Tháng": [
+  "Mid-month",
+  "月中",
+  "月半ば",
+  "Mi-mois",
+  "Середина мес."
+ ],
+ "Đầu Tháng": [
+  "Month start",
+  "月初",
+  "月初",
+  "Début de mois",
+  "Начало мес."
+ ],
+ "Khai Xuân": [
+  "Spring start",
+  "开春",
+  "新春",
+  "Printemps",
+  "Весна"
+ ],
+ "Siêu Rẻ": [
+  "Super cheap",
+  "超低价",
+  "激安",
+  "Super prix",
+  "Супердёшево"
+ ],
+ "Thành Viên": [
+  "Members",
+  "会员",
+  "会員",
+  "Membres",
+  "Для своих"
+ ],
+ "Xuyên Tết": [
+  "Over Tet",
+  "春节期间",
+  "テト期間",
+  "Pendant le Têt",
+  "Весь Тет"
+ ],
+ "Ưu đãi": [
+  "Deals",
+  "优惠",
+  "お得",
+  "Offres",
+  "Скидки"
+ ],
+ "sai mã truy cập": [
+  "wrong access code",
+  "访问码错误",
+  "アクセスコードが違います",
+  "code d’accès incorrect",
+  "неверный код доступа"
+ ],
+ "Sai mã ghép nối": [
+  "Wrong pairing code",
+  "配对码错误",
+  "ペアリングコードが違います",
+  "Code d’association incorrect",
+  "Неверный код сопряжения"
+ ],
+ "Sai quá 5 lần, mã đã bị huỷ. Lấy mã mới trên PC.": [
+  "More than 5 wrong tries, the code was cancelled. Get a new one on the PC.",
+  "错误超过 5 次，配对码已失效。请在电脑上获取新码。",
+  "5 回以上間違えたためコードは無効になりました。PC で新しいコードを取得してください。",
+  "Plus de 5 erreurs, le code est annulé. Générez-en un nouveau sur le PC.",
+  "Более 5 ошибок, код отменён. Получите новый на ПК."
+ ],
+ "Mã ghép nối đã hết hạn. Chạy 'MA GHEP NOI.bat' trên PC để lấy mã mới.": [
+  "The pairing code has expired. Run 'MA GHEP NOI.bat' on the PC to get a new one.",
+  "配对码已过期。请在电脑上运行 'MA GHEP NOI.bat' 获取新码。",
+  "ペアリングコードの有効期限が切れました。PC で 'MA GHEP NOI.bat' を実行して新しいコードを取得してください。",
+  "Le code d’association a expiré. Lancez 'MA GHEP NOI.bat' sur le PC pour en obtenir un nouveau.",
+  "Срок кода сопряжения истёк. Запустите 'MA GHEP NOI.bat' на ПК, чтобы получить новый."
+ ],
+ "Vừa gửi lệnh, đợi vài giây": [
+  "A command was just sent, wait a few seconds",
+  "刚刚发送过命令，请稍等几秒",
+  "コマンドを送信したばかりです。数秒お待ちください",
+  "Une commande vient d’être envoyée, patientez quelques secondes",
+  "Команда только что отправлена, подождите несколько секунд"
+ ],
+ "Không có lệnh nào đang chờ": [
+  "No command is waiting",
+  "没有等待中的命令",
+  "待機中のコマンドはありません",
+  "Aucune commande en attente",
+  "Нет ожидающих команд"
+ ],
+ "không được phép": [
+  "not allowed",
+  "不允许",
+  "許可されていません",
+  "non autorisé",
+  "не разрешено"
+ ],
+ "thử sai quá nhiều, thử lại sau": [
+  "too many wrong tries, try again later",
+  "错误次数过多，请稍后再试",
+  "失敗が多すぎます。後でもう一度お試しください",
+  "trop d’essais erronés, réessayez plus tard",
+  "слишком много ошибок, попробуйте позже"
+ ],
+ "dữ liệu không hợp lệ": [
+  "invalid data",
+  "数据无效",
+  "データが無効です",
+  "données non valides",
+  "неверные данные"
+ ],
+ "lệnh không hợp lệ": [
+  "invalid command",
+  "命令无效",
+  "コマンドが無効です",
+  "commande non valide",
+  "неверная команда"
+ ],
+ "router từ chối tên đăng nhập/mật khẩu": [
+  "the router rejected the user name/password",
+  "路由器拒绝了用户名/密码",
+  "ルーターがユーザー名／パスワードを拒否しました",
+  "le routeur a refusé l’identifiant/le mot de passe",
+  "роутер отклонил логин/пароль"
+ ],
+ "lệnh trên router báo lỗi: ": [
+  "the router command failed: ",
+  "路由器命令出错：",
+  "ルーターのコマンドでエラー：",
+  "la commande du routeur a échoué : ",
+  "команда на роутере завершилась ошибкой: "
+ ],
+ "PC không gửi chứng chỉ": [
+  "the PC sent no certificate",
+  "电脑未发送证书",
+  "PC が証明書を送信しませんでした",
+  "le PC n’a pas envoyé de certificat",
+  "ПК не отправил сертификат"
+ ],
+ "chứng chỉ của PC không khớp (ghép nối lại)": [
+  "the PC’s certificate doesn’t match (pair again)",
+  "电脑证书不匹配（请重新配对）",
+  "PC の証明書が一致しません（再ペアリングしてください）",
+  "le certificat du PC ne correspond pas (associez-le de nouveau)",
+  "сертификат ПК не совпадает (выполните сопряжение заново)"
+ ],
+ "unreachable: máy đích không trả lời (đang tắt)": [
+  "unreachable: the PC doesn’t answer (it is off)",
+  "unreachable: 电脑无应答（已关机）",
+  "unreachable: PC が応答しません（オフ）",
+  "unreachable: le PC ne répond pas (éteint)",
+  "unreachable: ПК не отвечает (выключен)"
+ ],
+ "hết thời gian chờ qua WireGuard (router có đang bật WireGuard server? cấu hình còn đúng?)": [
+  "timed out through WireGuard (is the router’s WireGuard server on? is the configuration still right?)",
+  "WireGuard 连接超时（路由器的 WireGuard 服务器是否开启？配置是否正确？）",
+  "WireGuard 経由でタイムアウト（ルーターの WireGuard サーバーはオンですか？設定は正しいですか？）",
+  "délai dépassé via WireGuard (le serveur WireGuard du routeur est-il actif ? la configuration est-elle toujours correcte ?)",
+  "истекло время ожидания через WireGuard (включён ли сервер WireGuard на роутере? верна ли конфигурация?)"
+ ],
+ "hết thời gian chờ": [
+  "timed out",
+  "连接超时",
+  "タイムアウトしました",
+  "délai dépassé",
+  "истекло время ожидания"
+ ],
+ "khoá WireGuard không hợp lệ": [
+  "invalid WireGuard key",
+  "WireGuard 密钥无效",
+  "WireGuard キーが無効です",
+  "clé WireGuard non valide",
+  "неверный ключ WireGuard"
+ ],
+ "cấu hình WireGuard thiếu PrivateKey": [
+  "the WireGuard configuration has no PrivateKey",
+  "WireGuard 配置缺少 PrivateKey",
+  "WireGuard の設定に PrivateKey がありません",
+  "PrivateKey manquant dans la configuration WireGuard",
+  "в конфигурации WireGuard нет PrivateKey"
+ ],
+ "cấu hình WireGuard thiếu Address": [
+  "the WireGuard configuration has no Address",
+  "WireGuard 配置缺少 Address",
+  "WireGuard の設定に Address がありません",
+  "Address manquant dans la configuration WireGuard",
+  "в конфигурации WireGuard нет Address"
+ ],
+ "cấu hình WireGuard thiếu PublicKey của router": [
+  "the WireGuard configuration has no router PublicKey",
+  "WireGuard 配置缺少路由器 PublicKey",
+  "WireGuard の設定にルーターの PublicKey がありません",
+  "PublicKey du routeur manquant dans la configuration WireGuard",
+  "в конфигурации WireGuard нет PublicKey роутера"
+ ],
+ "cấu hình WireGuard thiếu Endpoint": [
+  "the WireGuard configuration has no Endpoint",
+  "WireGuard 配置缺少 Endpoint",
+  "WireGuard の設定に Endpoint がありません",
+  "Endpoint manquant dans la configuration WireGuard",
+  "в конфигурации WireGuard нет Endpoint"
+ ],
+ "Sau khung 0h": [
+  "After the 0:00 slot",
+  "0 点时段之后",
+  "0 時の枠の後",
+  "Après le créneau de 0 h",
+  "После слота 0:00"
+ ],
+ "Trung thu": [
+  "Mid-Autumn",
+  "中秋节",
+  "中秋節",
+  "Mi-automne",
+  "Середина осени"
+ ],
+ "Xong": [
+  "Done",
+  "完成",
+  "完了",
+  "Terminé",
+  "Готово"
+ ],
+ "HSD %@": [
+  "Exp. %@",
+  "有效期至 %@",
+  "期限 %@",
+  "Exp. %@",
+  "До %@"
+ ]
+}

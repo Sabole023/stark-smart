@@ -26,7 +26,7 @@ enum Brand {
 enum Appearance: String, CaseIterable, Identifiable {
     case system, light, dark
     var id: String { rawValue }
-    var title: String { switch self { case .system: "Theo hệ thống"; case .light: "Sáng"; case .dark: "Tối" } }
+    var title: String { switch self { case .system: L("Theo hệ thống"); case .light: L("Sáng"); case .dark: L("Tối") } }
     var scheme: ColorScheme? { switch self { case .system: nil; case .light: .light; case .dark: .dark } }
 }
 
@@ -107,7 +107,7 @@ struct ThemeSwitch: View {
             .animation(.spring(response: 0.35, dampingFraction: 0.7), value: dark)
         }
         .buttonStyle(BubbleButtonStyle())
-        .help(dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối")
+        .help(dark ? L("Chuyển sang giao diện sáng") : L("Chuyển sang giao diện tối"))
     }
 }
 
@@ -337,7 +337,7 @@ struct InfoTip: View {
             .font(.system(size: 13, weight: .medium))
             .foregroundStyle(hovering || show ? Color.accentColor : .secondary)
             .contentShape(Circle())
-            .accessibilityLabel("Giải thích")
+            .accessibilityLabel(L("Giải thích"))
             .accessibilityHint(text)
             #if os(macOS)
             .onHover { h in
@@ -396,5 +396,5 @@ struct TipTitle: View {
 
 func fmtDuration(_ sec: Int64) -> String {
     let h = sec / 3600, m = sec % 3600 / 60
-    return h > 0 ? "\(h) giờ \(m) phút" : "\(m) phút"
+    return h > 0 ? L("\(h) giờ \(m) phút") : L("\(m) phút")
 }

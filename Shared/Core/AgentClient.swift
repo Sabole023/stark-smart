@@ -82,18 +82,18 @@ final class AgentClient: NSObject, URLSessionDelegate {
                 if Net.isOffline(error) && (way != .direct || (Net.Route.atHome && Net.onSameSubnet(as: cfg.host))) { throw error }
             }
         }
-        throw firstError ?? AgentError(code: 0, message: "Không kết nối được PC")
+        throw firstError ?? AgentError(code: 0, message: L("Không kết nối được PC"))
     }
 
     private func check(_ code: Int, _ data: Data) throws {
         guard (200..<300).contains(code) else {
             let msg = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String
-            throw AgentError(code: code, message: msg ?? "Lỗi HTTP \(code)")
+            throw AgentError(code: code, message: msg.map(Lang.raw) ?? L("Lỗi HTTP \(code)"))
         }
     }
 
     private func direct(_ path: String, host: String, port: Int, method: String, body: Data?, auth: Bool, timeout: TimeInterval) async throws -> Data {
-        guard let url = URL(string: "https://\(host):\(port)\(path)") else { throw AgentError(code: 0, message: "Địa chỉ PC không hợp lệ") }
+        guard let url = URL(string: "https://\(host):\(port)\(path)") else { throw AgentError(code: 0, message: L("Địa chỉ PC không hợp lệ")) }
         var r = URLRequest(url: url, timeoutInterval: timeout)
         r.httpMethod = method
         for (k, v) in extraHeaders { r.setValue(v, forHTTPHeaderField: k) }

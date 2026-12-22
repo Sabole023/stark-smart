@@ -24,9 +24,9 @@ enum WakeMethod: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .lanBroadcast: return "Trong mạng nhà (broadcast)"
-        case .udpHost: return "Qua địa chỉ + port (từ xa)"
-        case .routerSSH: return "Nhờ router (SSH)"
+        case .lanBroadcast: return L("Trong mạng nhà (broadcast)")
+        case .udpHost: return L("Qua địa chỉ + port (từ xa)")
+        case .routerSSH: return L("Nhờ router (SSH)")
         }
     }
 }

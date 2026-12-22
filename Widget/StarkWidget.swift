@@ -97,16 +97,17 @@ struct Provider: TimelineProvider {
     /// Newest of: what the app saw, what this widget saw itself.
     private func current() -> PCEntry {
         let c = Store.config
+        Lang.current = Lang.load()
         let app = appSeen(), mine = WidgetLocal.seen
         let seen = [app, mine].compactMap { $0 }.max(by: { $0.at < $1.at })
         var on = seen?.on ?? false
         var note: String? = WidgetLocal.error
         if let a = WidgetLocal.action {
             switch a.name {
-            case "sleep": note = note ?? "Đã cho PC ngủ"; if (seen?.at ?? .distantPast) < a.at.addingTimeInterval(20) { on = false }
-            case "shutdown": note = note ?? "Đang tắt PC…"; if (seen?.at ?? .distantPast) < a.at.addingTimeInterval(20) { on = false }
-            case "restart": note = note ?? "Đang khởi động lại…"
-            case "wake": note = note ?? "Đã gửi lệnh bật"
+            case "sleep": note = note ?? L("Đã cho PC ngủ"); if (seen?.at ?? .distantPast) < a.at.addingTimeInterval(20) { on = false }
+            case "shutdown": note = note ?? L("Đang tắt PC…"); if (seen?.at ?? .distantPast) < a.at.addingTimeInterval(20) { on = false }
+            case "restart": note = note ?? L("Đang khởi động lại…")
+            case "wake": note = note ?? L("Đã gửi lệnh bật")
             default: break
             }
         }
@@ -129,7 +130,7 @@ struct WakePCIntent: AppIntent {
             WidgetLocal.error = nil
             WidgetLocal.action = ("wake", Date())
         } catch {
-            WidgetLocal.error = error.localizedDescription
+            WidgetLocal.error = error.localText
         }
         WidgetCenter.shared.reloadAllTimelines()
         return .result()
@@ -161,7 +162,7 @@ struct PowerPCIntent: AppIntent {
             WidgetLocal.action = (action, Date())
             if action != "restart" { WidgetLocal.seen = LastSeen(on: false, at: Date()) }
         } catch {
-            WidgetLocal.error = error.localizedDescription
+            WidgetLocal.error = error.localText
         }
         WidgetCenter.shared.reloadAllTimelines()
         return .result()
@@ -174,10 +175,10 @@ struct StarkWidgetView: View {
     @Environment(\.widgetFamily) private var family
 
     private var stateText: String {
-        if !entry.paired { return "Mở app để ghép nối" }
-        if let a = entry.armed { return a == "restart" ? "Bấm lần nữa để khởi động lại" : "Bấm lần nữa để tắt PC" }
+        if !entry.paired { return L("Mở app để ghép nối") }
+        if let a = entry.armed { return a == "restart" ? L("Bấm lần nữa để khởi động lại") : L("Bấm lần nữa để tắt PC") }
         if let n = entry.note { return n }
-        return entry.on ? "Đang bật" : "Đang tắt / ngủ"
+        return entry.on ? L("Đang bật") : L("Đang tắt / ngủ")
     }
 
     var body: some View {
@@ -201,7 +202,7 @@ struct StarkWidgetView: View {
     private var checked: some View {
         Group {
             if let t = entry.checkedAt {
-                Text("Kiểm tra \(t.formatted(date: .omitted, time: .shortened))").font(.caption2).foregroundStyle(.tertiary)
+                Text(L("Kiểm tra \(Lang.date(t, .omitted, .shortened))")).font(.caption2).foregroundStyle(.tertiary)
             }
         }
     }
@@ -215,9 +216,9 @@ struct StarkWidgetView: View {
                 EmptyView()
             } else if entry.on {
                 HStack(spacing: 6) {
-                    powerButton("sleep", "Ngủ", "moon.fill", .indigo, compact: true)
-                    powerButton("restart", "Khởi động lại", "arrow.clockwise", .orange, compact: true)
-                    powerButton("shutdown", "Tắt", "power", .red, compact: true)
+                    powerButton("sleep", L("Ngủ"), "moon.fill", .indigo, compact: true)
+                    powerButton("restart", L("Khởi động lại"), "arrow.clockwise", .orange, compact: true)
+                    powerButton("shutdown", L("Tắt"), "power", .red, compact: true)
                 }
             } else {
                 wakeButton(compact: false)
@@ -239,11 +240,11 @@ struct StarkWidgetView: View {
                 VStack(spacing: 6) {
                     HStack(spacing: 6) {
                         wakeButton(compact: true)
-                        powerButton("sleep", "Ngủ", "moon.fill", .indigo, compact: true)
+                        powerButton("sleep", L("Ngủ"), "moon.fill", .indigo, compact: true)
                     }
                     HStack(spacing: 6) {
-                        powerButton("restart", "Khởi động lại", "arrow.clockwise", .orange, compact: true)
-                        powerButton("shutdown", "Tắt", "power", .red, compact: true)
+                        powerButton("restart", L("Khởi động lại"), "arrow.clockwise", .orange, compact: true)
+                        powerButton("shutdown", L("Tắt"), "power", .red, compact: true)
                     }
                 }
                 .frame(maxWidth: 170)
@@ -256,7 +257,7 @@ struct StarkWidgetView: View {
         if #available(iOS 17.0, macOS 14.0, *) {
             let armed = entry.armed == action
             Button(intent: PowerPCIntent(action)) {
-                tile(armed ? "Chắc chưa?" : title, armed ? "checkmark" : icon, compact: compact)
+                tile(armed ? L("Chắc chưa?") : title, armed ? "checkmark" : icon, compact: compact)
             }
             .buttonStyle(.plain)
             .background((armed ? Color.orange : tint).opacity(entry.on ? (armed ? 0.9 : 0.75) : 0.3), in: RoundedRectangle(cornerRadius: 10))
@@ -269,11 +270,11 @@ struct StarkWidgetView: View {
     @ViewBuilder private func wakeButton(compact: Bool) -> some View {
         #if canImport(AppIntents)
         if #available(iOS 17.0, macOS 14.0, *) {
-            Button(intent: WakePCIntent()) { tile("Bật", "power", compact: compact) }
+            Button(intent: WakePCIntent()) { tile(L("Bật"), "power", compact: compact) }
                 .buttonStyle(.plain)
                 .background(Color.green.opacity(entry.on ? 0.3 : 0.85), in: RoundedRectangle(cornerRadius: 10))
                 .foregroundStyle(.white)
-                .help("Bật PC")
+                .help(L("Bật PC"))
         } else {
             legacyButton
         }
@@ -296,7 +297,7 @@ struct StarkWidgetView: View {
     private var legacyButton: some View {
         // iOS 16 widgets can't run code: open the app, which sends the wake packet.
         Link(destination: URL(string: "starksmart://wake")!) {
-            Label("Bật PC", systemImage: "power").font(.callout.bold()).frame(maxWidth: .infinity).padding(.vertical, 6)
+            Label(L("Bật PC"), systemImage: "power").font(.callout.bold()).frame(maxWidth: .infinity).padding(.vertical, 6)
                 .background(Color.green.opacity(0.85), in: Capsule()).foregroundStyle(.white)
         }
     }
@@ -317,7 +318,7 @@ struct StarkWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "StarkSmartPC", provider: Provider()) { StarkWidgetView(entry: $0) }
             .configurationDisplayName("Stark Smart")
-            .description("Xem PC bật hay tắt; bật, cho ngủ, khởi động lại hoặc tắt PC ngay trên màn hình.")
+            .description(L("Xem PC bật hay tắt; bật, cho ngủ, khởi động lại hoặc tắt PC ngay trên màn hình."))
             .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

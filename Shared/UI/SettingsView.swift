@@ -19,79 +19,79 @@ struct GeneralSettingsView: View {
         VStack(spacing: 0) {
             Form {
                 Section {
-                    Picker("Giao diện", selection: $model.appearance) {
+                    Picker(L("Giao diện"), selection: $model.appearance) {
                         ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                     }
                 } header: {
-                    TipTitle(title: "Giao diện", tip: "Sáng, Tối, hoặc tự đổi theo macOS. Công tắc ☀️/🌙 ở góc dưới cũng đổi nhanh được.")
+                    TipTitle(title: L("Giao diện"), tip: L("Sáng, Tối, hoặc tự đổi theo macOS. Công tắc ☀️/🌙 ở góc dưới cũng đổi nhanh được."))
                 }
                 Section {
-                    LabeledContent("Tên", value: c.pcName)
-                    TextField("Địa chỉ PC", text: $c.host).autocorrectionDisabled()
+                    LabeledContent(L("Tên"), value: c.pcName)
+                    TextField(L("Địa chỉ PC"), text: $c.host).autocorrectionDisabled()
                     TextField("Port", value: $c.port, format: .number.grouping(.never))
                     TextField("MAC (AA:BB:CC:DD:EE:FF)", text: $c.mac).autocorrectionDisabled()
                 } header: {
-                    TipTitle(title: "PC", tip: "Địa chỉ PC là IP trong nhà của PC (vd 192.168.1.20), port 8765. MAC tự điền khi ghép nối. Muốn nhận cảnh báo tức thì trên điện thoại: dùng app ntfy.")
+                    TipTitle(title: "PC", tip: L("Địa chỉ PC là IP trong nhà của PC (vd 192.168.1.20), port 8765. MAC tự điền khi ghép nối. Muốn nhận cảnh báo tức thì trên điện thoại: dùng app ntfy."))
                 }
                 Section {
-                    TextField("Địa chỉ broadcast", text: $c.broadcast).autocorrectionDisabled()
+                    TextField(L("Địa chỉ broadcast"), text: $c.broadcast).autocorrectionDisabled()
                 } header: {
-                    TipTitle(title: "Bật máy trong mạng nhà", tip: "Mac gửi broadcast; iPhone gửi thẳng tới IP của PC. Chỉ chạy khi đang ở cùng mạng với PC.")
+                    TipTitle(title: L("Bật máy trong mạng nhà"), tip: L("Mac gửi broadcast; iPhone gửi thẳng tới IP của PC. Chỉ chạy khi đang ở cùng mạng với PC."))
                 }
                 Section {
-                    TextField("Địa chỉ (IP công cộng / DDNS)", text: $c.wakeHost).autocorrectionDisabled()
-                    TextField("Port UDP bật máy", value: $c.wakePort, format: .number.grouping(.never))
-                    Toggle("Điều khiển qua internet", isOn: $c.remoteControl)
+                    TextField(L("Địa chỉ (IP công cộng / DDNS)"), text: $c.wakeHost).autocorrectionDisabled()
+                    TextField(L("Port UDP bật máy"), value: $c.wakePort, format: .number.grouping(.never))
+                    Toggle(L("Điều khiển qua internet"), isOn: $c.remoteControl)
                     if c.remoteControl {
-                        TextField("Port TCP của PC", value: $c.remotePort, format: .number.grouping(.never))
+                        TextField(L("Port TCP của PC"), value: $c.remotePort, format: .number.grouping(.never))
                     }
-                    Button(remoteTesting ? "Đang thử…" : "Thử kết nối từ ngoài") {
+                    Button(remoteTesting ? L("Đang thử…") : L("Thử kết nối từ ngoài")) {
                         remoteTesting = true; remoteMsg = nil
                         let cfg = c
                         Task { remoteMsg = await PC.testRemote(cfg); remoteTesting = false }
                     }.disabled(remoteTesting || c.wakeHost.isEmpty)
                     if let remoteMsg { Text(remoteMsg).font(.footnote).foregroundStyle(.secondary) }
                 } header: {
-                    TipTitle(title: "Ở ngoài nhà", tip: "Không cần router có SSH hay WireGuard. Bật máy từ xa: router mở port UDP 9 về PC. Điều khiển qua internet (trạng thái, Ngủ, Tắt): trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" và router mở port TCP 8765 về PC. Địa chỉ: IP công cộng của nhà hoặc tên DDNS (nên dùng DDNS vì IP nhà hay đổi). Nên bấm Thử khi đang dùng 4G hoặc mạng ngoài.")
+                    TipTitle(title: L("Ở ngoài nhà"), tip: L("Không cần router có SSH hay WireGuard. Bật máy từ xa: router mở port UDP 9 về PC. Điều khiển qua internet (trạng thái, Ngủ, Tắt): trên PC chạy \"BAT DIEU KHIEN TU XA.bat\" và router mở port TCP 8765 về PC. Địa chỉ: IP công cộng của nhà hoặc tên DDNS (nên dùng DDNS vì IP nhà hay đổi). Nên bấm Thử khi đang dùng 4G hoặc mạng ngoài."))
                 }
                 Section {
-                    TextField("Địa chỉ router (để trống = \(c.routerHost.isEmpty ? "192.168.50.1" : c.routerHost))", text: $c.sshHost).autocorrectionDisabled()
+                    TextField(L("Địa chỉ router (để trống = \(c.routerHost.isEmpty ? "192.168.50.1" : c.routerHost))"), text: $c.sshHost).autocorrectionDisabled()
                     TextField("Port SSH", value: $c.sshPort, format: .number.grouping(.never))
-                    TextField("Tên đăng nhập router", text: $c.sshUser).autocorrectionDisabled()
+                    TextField(L("Tên đăng nhập router"), text: $c.sshUser).autocorrectionDisabled()
                         #if os(iOS)
                         .textInputAutocapitalization(.never)
                         #endif
-                    SecureField("Mật khẩu router", text: $c.sshPassword)
-                    TextField("Lệnh bật máy", text: $c.sshCommand).autocorrectionDisabled().font(.footnote.monospaced())
-                    Button(routerTesting ? "Đang thử…" : "Thử đăng nhập router") {
+                    SecureField(L("Mật khẩu router"), text: $c.sshPassword)
+                    TextField(L("Lệnh bật máy"), text: $c.sshCommand).autocorrectionDisabled().font(.footnote.monospaced())
+                    Button(routerTesting ? L("Đang thử…") : L("Thử đăng nhập router")) {
                         routerTesting = true; routerMsg = nil
                         let cfg = c
                         Task {
-                            do { routerMsg = try await PC.testRouter(cfg) } catch { routerMsg = error.localizedDescription }
+                            do { routerMsg = try await PC.testRouter(cfg) } catch { routerMsg = error.localText }
                             routerTesting = false
                         }
                     }.disabled(routerTesting)
                     if let routerMsg { Text(routerMsg).font(.footnote).foregroundStyle(.secondary) }
                 } header: {
-                    TipTitle(title: "Nhờ router (SSH) · tuỳ chọn", tip: "Chỉ dùng khi router có SSH (vd ASUS: Quản trị → Hệ thống, tên và mật khẩu giống lúc đăng nhập trang router). Router không có SSH (vd VNPT iGate) thì để trống, dùng mục \"Ở ngoài nhà\".")
+                    TipTitle(title: L("Nhờ router (SSH) · tuỳ chọn"), tip: L("Chỉ dùng khi router có SSH (vd ASUS: Quản trị → Hệ thống, tên và mật khẩu giống lúc đăng nhập trang router). Router không có SSH (vd VNPT iGate) thì để trống, dùng mục \"Ở ngoài nhà\"."))
                 }
                 WireGuardSection(conf: $c.wgConf, config: c)
                 #if os(macOS)
                 UpdateSection()
                 Section {
                     HStack(spacing: 6) {
-                        Button("Chuyển cài đặt sang iPhone…") { showTransfer = true }
-                        InfoTip("Hiện 1 mã QR: iPhone quét là xong hết (ghép nối, router, WireGuard), không phải nhập lại.")
+                        Button(L("Chuyển cài đặt sang iPhone…")) { showTransfer = true }
+                        InfoTip(L("Hiện 1 mã QR: iPhone quét là xong hết (ghép nối, router, WireGuard), không phải nhập lại."))
                     }
                 }
                 #endif
                 Section {
-                    Button("Huỷ ghép nối", role: .destructive) { confirmUnpair = true }
-                        .confirmationDialog("Huỷ ghép nối với PC?", isPresented: $confirmUnpair, titleVisibility: .visible) {
-                            Button("Huỷ ghép nối", role: .destructive) { model.unpair(); close() }
-                            Button("Giữ nguyên", role: .cancel) {}
+                    Button(L("Huỷ ghép nối"), role: .destructive) { confirmUnpair = true }
+                        .confirmationDialog(L("Huỷ ghép nối với PC?"), isPresented: $confirmUnpair, titleVisibility: .visible) {
+                            Button(L("Huỷ ghép nối"), role: .destructive) { model.unpair(); close() }
+                            Button(L("Giữ nguyên"), role: .cancel) {}
                         } message: {
-                            Text("Muốn ghép nối lại phải ở cùng mạng Wi-Fi với PC (ở nhà) và chạy MA GHEP NOI.bat trên PC. Ở ngoài không ghép lại được.")
+                            Text(L("Muốn ghép nối lại phải ở cùng mạng Wi-Fi với PC (ở nhà) và chạy MA GHEP NOI.bat trên PC. Ở ngoài không ghép lại được."))
                         }
                 }
             }
@@ -99,9 +99,9 @@ struct GeneralSettingsView: View {
             .scrollContentBackground(.hidden)
             if c != model.config {
                 HStack {
-                    Button("Bỏ thay đổi") { c = model.config }.glassButton()
+                    Button(L("Bỏ thay đổi")) { c = model.config }.glassButton()
                     Spacer()
-                    Button("Lưu thay đổi") { model.save(c); model.show("Đã lưu cài đặt ✓") }.glassButton(prominent: true)
+                    Button(L("Lưu thay đổi")) { model.save(c); model.show(L("Đã lưu cài đặt ✓")) }.glassButton(prominent: true)
                 }
                 .padding(.horizontal, 18).padding(.vertical, 10)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -142,9 +142,9 @@ struct SettingsScreen: View {
 
     private var title: String {
         switch page {
-        case .root: "Cài đặt"
-        case .general: "Cài đặt chung"
-        case .notifications: "Thông báo"
+        case .root: L("Cài đặt")
+        case .general: L("Cài đặt chung")
+        case .notifications: L("Thông báo")
         case .menubar: "Menu Bar & Widget"
         }
     }
@@ -168,28 +168,31 @@ struct SettingsScreen: View {
 
     private var root: some View {
         VStack(spacing: 10) {
-            SettingRow(icon: "gearshape.fill", title: "Cài đặt chung",
-                       subtitle: "Kết nối PC, bật máy từ xa, giao diện, ghép nối") { Chevron() }
+            SettingRow(icon: "gearshape.fill", title: L("Cài đặt chung"),
+                       subtitle: L("Kết nối PC, bật máy từ xa, giao diện, ghép nối")) { Chevron() }
                 .rowButton { page = .general }
-            SettingRow(icon: "bell.fill", title: "Thông báo", subtitle: "Quản lý thông báo từ ứng dụng") { Chevron() }
+            SettingRow(icon: "bell.fill", title: L("Thông báo"), subtitle: L("Quản lý thông báo từ ứng dụng")) { Chevron() }
                 .rowButton { page = .notifications }
             #if os(macOS)
-            SettingRow(icon: "icloud.and.arrow.down.fill", title: "Tự động cập nhật", subtitle: "Tự động cập nhật phiên bản mới (app + chương trình PC)") {
+            SettingRow(icon: "icloud.and.arrow.down.fill", title: L("Tự động cập nhật"), subtitle: L("Tự động cập nhật phiên bản mới (app + chương trình PC)")) {
                 AutoUpdateToggle()
             }
-            SettingRow(icon: "paperplane.fill", title: "Khởi động cùng macOS", subtitle: "Mở Stark Smart khi khởi động máy") {
+            SettingRow(icon: "paperplane.fill", title: L("Khởi động cùng macOS"), subtitle: L("Mở Stark Smart khi khởi động máy")) {
                 LaunchAtLoginSwitch()
             }
-            SettingRow(icon: "square.grid.2x2.fill", title: "Menu Bar & Widget", subtitle: "Tuỳ chỉnh tiện ích trên thanh menu") { Chevron() }
+            SettingRow(icon: "square.grid.2x2.fill", title: "Menu Bar & Widget", subtitle: L("Tuỳ chỉnh tiện ích trên thanh menu")) { Chevron() }
                 .rowButton { page = .menubar }
             #endif
             VStack(spacing: 0) {
-                SettingRow(icon: "globe", title: "Ngôn ngữ", subtitle: nil, framed: false) {
+                SettingRow(icon: "globe", title: L("Ngôn ngữ"), subtitle: nil, framed: false) {
                     Menu {
-                        Button("🇻🇳 Tiếng Việt") {}
-                        Text("English (sắp có)")
+                        ForEach(Lang.allCases) { l in
+                            Button { model.setLanguage(l) } label: {
+                                if l == Lang.current { Label(l.name, systemImage: "checkmark") } else { Text(l.name) }
+                            }
+                        }
                     } label: {
-                        HStack(spacing: 6) { Text("🇻🇳 Tiếng Việt"); Image(systemName: "chevron.right").font(.caption.weight(.bold)) }
+                        HStack(spacing: 6) { Text(Lang.current.name); Image(systemName: "chevron.right").font(.caption.weight(.bold)) }
                             .font(.callout).foregroundStyle(.secondary)
                     }
                     .menuStyle(.borderlessButton)
@@ -256,11 +259,11 @@ private struct VersionRows: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Image(systemName: "app.badge.checkmark").foregroundStyle(Brand.action).frame(width: 34)
-                Text("Phiên bản ứng dụng").font(.callout)
+                Text(L("Phiên bản ứng dụng")).font(.callout)
                 Spacer()
                 Text("v\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")").font(.callout.weight(.semibold))
                 #if os(macOS)
-                Button(up.busy ? "…" : (up.latest != nil ? "Cập nhật" : "Kiểm tra")) {
+                Button(up.busy ? "…" : (up.latest != nil ? L("Cập nhật") : L("Kiểm tra"))) {
                     Task { await up.check(install: up.latest != nil) }
                 }
                 .glassButton()
@@ -272,10 +275,10 @@ private struct VersionRows: View {
             #endif
             HStack {
                 Image(systemName: "desktopcomputer").foregroundStyle(Brand.action).frame(width: 34)
-                Text("Chương trình trên PC").font(.callout)
+                Text(L("Chương trình trên PC")).font(.callout)
                 Spacer()
-                Text(model.status.map { "v\($0.version)" } ?? "PC đang tắt").font(.callout.weight(.semibold))
-                Button(model.agentUpdating ? "…" : "Cập nhật") { Task { await model.updateAgentIfNeeded(force: true) } }
+                Text(model.status.map { "v\($0.version)" } ?? L("PC đang tắt")).font(.callout.weight(.semibold))
+                Button(model.agentUpdating ? "…" : L("Cập nhật")) { Task { await model.updateAgentIfNeeded(force: true) } }
                     .glassButton()
                     .disabled(model.agentUpdating || model.status == nil)
             }
@@ -302,7 +305,7 @@ private struct LaunchAtLoginSwitch: View {
             do {
                 if v { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             } catch {
-                model.show("Không đặt được. Vào Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập để thêm Stark Smart.")
+                model.show(L("Không đặt được. Vào Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập để thêm Stark Smart."))
             }
             on = SMAppService.mainApp.status == .enabled
         }))
@@ -315,15 +318,15 @@ private struct MenuBarSettings: View {
     @EnvironmentObject var model: AppModel
     var body: some View {
         VStack(spacing: 10) {
-            SettingRow(icon: "menubar.rectangle", title: "Biểu tượng trên thanh menu",
-                       subtitle: "Xem trạng thái PC, Bật / Ngủ / Tắt nhanh mà không cần mở cửa sổ") {
+            SettingRow(icon: "menubar.rectangle", title: L("Biểu tượng trên thanh menu"),
+                       subtitle: L("Xem trạng thái PC, Bật / Ngủ / Tắt nhanh mà không cần mở cửa sổ")) {
                 Toggle("", isOn: $model.showMenuBar).labelsHidden().toggleStyle(.switch).tint(Brand.action)
             }
-            SettingRow(icon: "pin.fill", title: "Ghim cửa sổ", subtitle: "Cửa sổ Stark Smart luôn nằm trên các cửa sổ khác") {
+            SettingRow(icon: "pin.fill", title: L("Ghim cửa sổ"), subtitle: L("Cửa sổ Stark Smart luôn nằm trên các cửa sổ khác")) {
                 Toggle("", isOn: $model.pinned).labelsHidden().toggleStyle(.switch).tint(Brand.action)
             }
             SettingRow(icon: "square.grid.2x2.fill", title: "Widget",
-                       subtitle: "Chuột phải màn hình nền → Sửa tiện ích → tìm Stark Smart. Widget hiện trạng thái PC và bật máy một chạm.") { EmptyView() }
+                       subtitle: L("Chuột phải màn hình nền → Sửa tiện ích → tìm Stark Smart. Widget hiện trạng thái PC và bật máy một chạm.")) { EmptyView() }
         }
     }
 }
@@ -338,9 +341,9 @@ private struct NotificationSettings: View {
     var body: some View {
         VStack(spacing: 10) {
             if !allowed {
-                SettingRow(icon: "bell.badge.fill", title: "Chưa cho phép thông báo",
-                           subtitle: "Bấm Cho phép, hoặc vào Cài đặt hệ thống → Thông báo → Stark Smart") {
-                    Button("Cho phép") { Task { allowed = await Notifier.requestPermission() } }.glassButton(prominent: true)
+                SettingRow(icon: "bell.badge.fill", title: L("Chưa cho phép thông báo"),
+                           subtitle: L("Bấm Cho phép, hoặc vào Cài đặt hệ thống → Thông báo → Stark Smart")) {
+                    Button(L("Cho phép")) { Task { allowed = await Notifier.requestPermission() } }.glassButton(prominent: true)
                 }
             }
             ForEach(Notifier.Kind.allCases, id: \.self) { k in

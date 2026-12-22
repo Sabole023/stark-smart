@@ -15,35 +15,51 @@ struct SaleCalendarView: View {
             HStack {
                 Button { month = cal.date(byAdding: .month, value: -1, to: month)! } label: { Image(systemName: "chevron.left") }
                 Spacer()
-                Text("Tháng \(cal.component(.month, from: month)), \(String(cal.component(.year, from: month)))").font(.title3.bold())
+                Text(monthTitle).font(.title3.bold())
                 Spacer()
                 Button { month = cal.date(byAdding: .month, value: 1, to: month)! } label: { Image(systemName: "chevron.right") }
             }
             .buttonStyle(.borderless)
             let cols = Array(repeating: GridItem(.flexible(), spacing: 6), count: 7)
             LazyVGrid(columns: cols, spacing: 6) {
-                ForEach(["T2", "T3", "T4", "T5", "T6", "T7", "CN"], id: \.self) { Text($0).font(.caption.weight(.semibold)).foregroundStyle(.secondary) }
+                ForEach(weekdays, id: \.self) { Text($0).font(.caption.weight(.semibold)).foregroundStyle(.secondary) }
                 ForEach(cells, id: \.self) { d in
                     if let d { tile(d) } else { Color.clear.frame(height: 52) }
                 }
             }
             HStack(spacing: 14) {
-                legend(shopee, "Sale lớn · săn kỹ")
-                legend(.yellow.opacity(0.5), "Sale thường · khung cố định")
+                legend(shopee, L("Sale lớn · săn kỹ"))
+                legend(.yellow.opacity(0.5), L("Sale thường · khung cố định"))
                 if model.auto.vip { Text("👑 ShopeeVIP").font(.caption) }
             }
             details
             Spacer(minLength: 0)
             HStack {
-                Text(model.calendarError ?? "Lịch chung với Stark Link · cập nhật \(SaleCalendar.file.updatedAt.prefix(16).replacingOccurrences(of: "T", with: " "))")
+                Text(model.calendarError ?? L("Lịch chung với Stark Link · cập nhật \(SaleCalendar.file.updatedAt.prefix(16).replacingOccurrences(of: "T", with: " "))"))
                     .font(.caption).foregroundStyle(model.calendarError == nil ? Color.secondary : Color.orange)
                 Spacer()
-                Button("Tải lại") { Task { await model.refreshCalendar(force: true) } }
-                Button("Đóng") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(L("Tải lại")) { Task { await model.refreshCalendar(force: true) } }
+                Button(L("Đóng")) { dismiss() }.keyboardShortcut(.cancelAction)
             }
         }
         .padding(20)
         .frame(minWidth: 460, minHeight: 600)
+    }
+
+    private var weekdays: [String] {
+        if Lang.current == .vi { return ["T2", "T3", "T4", "T5", "T6", "T7", "CN"] }
+        let f = DateFormatter()
+        f.locale = Lang.locale
+        let d = f.shortStandaloneWeekdaySymbols ?? []
+        return Array(d.dropFirst()) + d.prefix(1) // Monday first
+    }
+
+    private var monthTitle: String {
+        if Lang.current == .vi { return "Tháng \(cal.component(.month, from: month)), \(cal.component(.year, from: month))" } // l10n-skip
+        let f = DateFormatter()
+        f.locale = Lang.locale
+        f.setLocalizedDateFormatFromTemplate("yMMMM")
+        return f.string(from: month)
     }
 
     private var cells: [Date?] {
@@ -63,7 +79,7 @@ struct SaleCalendarView: View {
         return Button { selected = d } label: {
             VStack(spacing: 2) {
                 Text("\(cal.component(.day, from: d))").font(.headline).foregroundStyle(big ? .white : .primary)
-                Text(day?.label ?? (big ? "Sale" : "")).font(.system(size: 9, weight: .bold)).lineLimit(1)
+                Text((day?.label).map(Lang.raw) ?? (big ? "Sale" : "")).font(.system(size: 9, weight: .bold)).lineLimit(1)
                     .foregroundStyle(big ? .white.opacity(0.9) : shopee)
             }
             .frame(maxWidth: .infinity, minHeight: 52)
@@ -88,27 +104,27 @@ struct SaleCalendarView: View {
         let vip = model.auto.vip ? (day?.vip ?? []) : []
         Card {
             HStack {
-                Text("Ưu đãi \(selected.formatted(.dateTime.day().month()))").font(.headline)
+                Text(L("Ưu đãi \(selected.formatted(.dateTime.day().month().locale(Lang.locale)))")).font(.headline)
                 Spacer()
                 let hrs = ShopeeHunt.openHours(selected, model.auto)
                 if !hrs.isEmpty {
-                    Text("PC mở: " + hrs.map { "\($0)h" }.joined(separator: ", "))
+                    Text(L("PC mở: ") + hrs.map { "\($0)h" }.joined(separator: ", "))
                         .font(.caption).foregroundStyle(hunt(selected) ? AnyShapeStyle(shopee) : AnyShapeStyle(.secondary))
                 } else {
-                    Text("Không bật PC").font(.caption).foregroundStyle(.secondary)
+                    Text(L("Không bật PC")).font(.caption).foregroundStyle(.secondary)
                 }
             }
             if (day?.deals ?? []).isEmpty && vip.isEmpty {
-                Text("Không có chương trình nào được ghi nhận.").font(.callout).foregroundStyle(.secondary)
+                Text(L("Không có chương trình nào được ghi nhận.")).font(.callout).foregroundStyle(.secondary)
             }
             ForEach(day?.deals ?? [], id: \.self) { dealRow("🛍️", $0) }
             ForEach(vip, id: \.self) { dealRow("👑", $0) }
             if selected >= cal.startOfDay(for: Date()), !SaleCalendar.daily.isEmpty {
                 Divider()
-                DisclosureGroup("Mã thường hằng ngày (\(SaleCalendar.daily.count))") {
+                DisclosureGroup(L("Mã thường hằng ngày (\(SaleCalendar.daily.count))")) {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Claude lấy mã ShopeeVIP và mã toàn sàn đáng giá; mã theo ngành chỉ để tham khảo.").font(.caption).foregroundStyle(.secondary)
+                            Text(L("Claude lấy mã ShopeeVIP và mã toàn sàn đáng giá; mã theo ngành chỉ để tham khảo.")).font(.caption).foregroundStyle(.secondary)
                             ForEach(SaleCalendar.daily, id: \.self) { dealRow("🏷️", $0) }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -140,13 +156,13 @@ struct VouchersView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Voucher đã nhận").font(.title3.bold())
+                Text(L("Voucher đã nhận")).font(.title3.bold())
                 Spacer()
                 Button { Task { await model.refreshAuto() } } label: { Image(systemName: "arrow.clockwise") }.buttonStyle(.borderless)
             }
             let runs = model.reports.filter { $0.task.contains("Shopee") || $0.task.contains("VIP") }
             if runs.isEmpty {
-                Text("Chưa có lần săn nào. Kết quả hiện ở đây sau mỗi khung săn (cần PC đang bật để tải về).")
+                Text(L("Chưa có lần săn nào. Kết quả hiện ở đây sau mỗi khung săn (cần PC đang bật để tải về)."))
                     .font(.callout).foregroundStyle(.secondary)
             }
             List {
@@ -160,7 +176,7 @@ struct VouchersView: View {
                                         .foregroundStyle(it.status == "ok" ? Theme.on : .secondary)
                                     VStack(alignment: .leading) {
                                         Text(it.name).font(.callout.weight(.medium))
-                                        Text([it.value, it.min, it.expiry.map { "HSD \($0)" }].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                                        Text([it.value, it.min, it.expiry.map { L("HSD \($0)") }].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                                             .font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
@@ -168,11 +184,11 @@ struct VouchersView: View {
                             .buttonStyle(.plain)
                         }
                     } header: {
-                        Text("\(Date(timeIntervalSince1970: TimeInterval(r.time)).formatted(date: .abbreviated, time: .shortened)) · \(r.status == "ok" ? "✅" : "⚠️") \(r.task)")
+                        Text("\(Lang.date(Date(timeIntervalSince1970: TimeInterval(r.time)), .abbreviated, .shortened)) · \(r.status == "ok" ? "✅" : "⚠️") \(r.task)")
                     }
                 }
             }
-            HStack { Text("Bấm vào mã để mở giỏ hàng Shopee.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Đóng") { dismiss() } }
+            HStack { Text(L("Bấm vào mã để mở giỏ hàng Shopee.")).font(.caption).foregroundStyle(.secondary); Spacer(); Button(L("Đóng")) { dismiss() } }
         }
         .padding(20)
         .frame(minWidth: 460, minHeight: 560)

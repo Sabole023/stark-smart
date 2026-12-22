@@ -40,6 +40,23 @@ final class AppModel: ObservableObject {
     @Published var agentUpdating = false
     private var agentChecked = Date.distantPast
 
+    // Language
+    @Published var language = Lang.current
+    var languageJustChanged = false
+
+    func setLanguage(_ l: Lang) {
+        guard l != Lang.current else { return }
+        Lang.set(l)
+        agentUpdateMsg = nil
+        calendarError = nil
+        #if os(macOS)
+        Updater.shared.status = nil // written in the old language
+        #endif
+        languageJustChanged = true
+        language = l
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     // AutoBro
     @Published var auto = AutoBroSettings.current
     @Published var autoStatus: AutoStatus?
@@ -57,6 +74,7 @@ final class AppModel: ObservableObject {
     private var fastUntil = Date.distantPast
 
     init() {
+        Lang.settle()
         Net.PathWatch.shared.onChange = { [weak self] in
             // Wi-Fi ⇄ 4G etc.: re-check right away through whichever way works now.
             self?.refreshNow()
@@ -110,16 +128,16 @@ final class AppModel: ObservableObject {
 
     func setNoPassword(_ on: Bool) {
         Task {
-            do { try await AgentClient(config).autoSettings(noPasswordOnWake: on); show(on ? "PC thức dậy sẽ vào thẳng Windows" : "PC sẽ hỏi mật khẩu khi thức dậy") }
-            catch { show(error.localizedDescription) }
+            do { try await AgentClient(config).autoSettings(noPasswordOnWake: on); show(on ? L("PC thức dậy sẽ vào thẳng Windows") : L("PC sẽ hỏi mật khẩu khi thức dậy")) }
+            catch { show(error.localText) }
             await refreshAuto()
         }
     }
 
     func launchOnPC(_ app: String) {
         Task {
-            do { try await AgentClient(config).autoLaunch(app); show("Đã mở \(app == "chrome" ? "Chrome" : "Claude") trên PC") }
-            catch { show(error.localizedDescription) }
+            do { try await AgentClient(config).autoLaunch(app); show(L("Đã mở \(app == "chrome" ? "Chrome" : "Claude") trên PC")) }
+            catch { show(error.localText) }
         }
     }
 
@@ -134,7 +152,7 @@ final class AppModel: ObservableObject {
         for r in new where !known.contains(r.id) && TimeInterval(r.time) > recent {
             let saved = (r.items ?? []).filter { $0.status == "ok" }.count
             Notifier.post(.hunt, title: "AutoBro: \(r.task)",
-                          body: saved > 0 ? "Đã lưu \(saved) mã. \(r.message)" : r.message)
+                          body: saved > 0 ? L("Đã lưu \(saved) mã. \(r.message)") : r.message)
         }
         var byID: [String: AutoReport] = [:]
         for r in reports + new { byID[r.id] = r }
@@ -172,10 +190,10 @@ final class AppModel: ObservableObject {
                         try await PC.wake()
                         autoSynced = false // send the newest plan as soon as the PC answers
                         state = .starting(Date())
-                        show("AutoBro: đã bật PC cho \(e.label)")
+                        show(L("AutoBro: đã bật PC cho \(Lang.label(e.label))"))
                         start()
                     } catch {
-                        show("AutoBro không bật được PC: \(error.localizedDescription)")
+                        show(L("AutoBro không bật được PC: \(error.localText)"))
                     }
                 }
             }
@@ -194,7 +212,7 @@ final class AppModel: ObservableObject {
         if auto.enabled && auto.macWakes {
             if napGuard == nil {
                 napGuard = ProcessInfo.processInfo.beginActivity(options: [.userInitiatedAllowingIdleSystemSleep],
-                                                                 reason: "AutoBro: bật PC trước giờ săn mã")
+                                                                 reason: L("AutoBro: bật PC trước giờ săn mã"))
             }
         } else if let g = napGuard {
             ProcessInfo.processInfo.endActivity(g)
@@ -273,9 +291,9 @@ final class AppModel: ObservableObject {
         let name = config.pcName
         switch (a, b) {
         case (.off, .on), (.starting, .on):
-            Notifier.post(.power, title: "\(name) đã bật", body: "PC vừa lên và sẵn sàng điều khiển.")
+            Notifier.post(.power, title: L("\(name) đã bật"), body: L("PC vừa lên và sẵn sàng điều khiển."))
         case (.on, .off):
-            Notifier.post(.power, title: "\(name) đã tắt", body: "PC vừa tắt hoặc đi ngủ.")
+            Notifier.post(.power, title: L("\(name) đã tắt"), body: L("PC vừa tắt hoặc đi ngủ."))
         default: break
         }
     }
@@ -294,40 +312,40 @@ final class AppModel: ObservableObject {
     }
 
     func wake() {
-        busy = "Đang gửi lệnh bật…"
+        busy = L("Đang gửi lệnh bật…")
         Task {
             defer { busy = nil }
             do {
                 let hint = try await PC.wake()
                 state = .starting(Date())
-                show(hint ?? "Đã gửi lệnh bật. Windows thường mất 15–40 giây để lên.")
+                show(hint ?? L("Đã gửi lệnh bật. Windows thường mất 15–40 giây để lên."))
                 start()
             } catch {
-                show(error.localizedDescription)
+                show(error.localText)
             }
         }
     }
 
     func power(_ action: String) {
-        busy = "Đang gửi lệnh…"
+        busy = L("Đang gửi lệnh…")
         Task {
             defer { busy = nil }
             do {
                 try await PC.power(action)
                 state = action == "restart" ? .starting(Date()) : .off
                 fastUntil = Date().addingTimeInterval(60)
-                show(["sleep": "Đã cho PC ngủ", "shutdown": "PC đang tắt", "restart": "PC đang khởi động lại"][action] ?? "Đã gửi lệnh")
+                show(["sleep": L("Đã cho PC ngủ"), "shutdown": L("PC đang tắt"), "restart": L("PC đang khởi động lại")][action] ?? L("Đã gửi lệnh"))
                 start()
             } catch {
-                show(error.localizedDescription)
+                show(error.localText)
             }
         }
     }
 
     func answerPending(_ op: String) {
         Task {
-            do { try await AgentClient(config).pending(op); show(op == "cancel" ? "Giữ PC bật lần này" : op == "now" ? "PC sẽ ngủ ngay" : "Đã hoãn 15 phút") }
-            catch { show(error.localizedDescription) }
+            do { try await AgentClient(config).pending(op); show(op == "cancel" ? L("Giữ PC bật lần này") : op == "now" ? L("PC sẽ ngủ ngay") : L("Đã hoãn 15 phút")) }
+            catch { show(error.localText) }
             start()
         }
     }
@@ -343,7 +361,7 @@ final class AppModel: ObservableObject {
                 let client = AgentClient(c, pin: "")
                 let r = try await client.pair(pin: pin.trimmingCharacters(in: .whitespaces), device: deviceName())
                 if let want = r.certSha256?.lowercased(), !want.isEmpty, want != client.seenPin {
-                    completion("Chứng chỉ của PC không khớp. Hãy thử lại trong mạng nhà.")
+                    completion(L("Chứng chỉ của PC không khớp. Hãy thử lại trong mạng nhà."))
                     return
                 }
                 c.token = r.token
@@ -357,7 +375,7 @@ final class AppModel: ObservableObject {
                 save(c)
                 completion(nil)
             } catch {
-                completion(error.localizedDescription)
+                completion(error.localText)
             }
         }
     }
@@ -383,7 +401,7 @@ final class AppModel: ObservableObject {
         agentUpdating = true
         defer { agentUpdating = false }
         do {
-            guard let current = installed ?? status?.version else { agentUpdateMsg = "PC đang tắt"; return }
+            guard let current = installed ?? status?.version else { agentUpdateMsg = L("PC đang tắt"); return }
             var req = URLRequest(url: URL(string: "https://api.github.com/repos/Sabole023/stark-smart/releases/latest")!)
             req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
             req.setValue("StarkSmart", forHTTPHeaderField: "User-Agent")
@@ -393,26 +411,26 @@ final class AppModel: ObservableObject {
             let rel = try JSONDecoder().decode(Rel.self, from: data)
             guard let infoURL = rel.assets.first(where: { $0.name == "pcagent.json" }).flatMap({ URL(string: $0.browser_download_url) }),
                   let exeURL = rel.assets.first(where: { $0.name == "pcagent.exe" }).flatMap({ URL(string: $0.browser_download_url) }) else {
-                agentUpdateMsg = "Chương trình trên PC: \(current)"; return
+                agentUpdateMsg = L("Chương trình trên PC: \(current)"); return
             }
             struct Info: Decodable { let version: String; let sha256: String }
             let info = try JSONDecoder().decode(Info.self, from: try await URLSession.shared.data(from: infoURL).0)
             agentLatest = info.version
             guard Self.newer(info.version, than: current) else {
-                agentUpdateMsg = "Chương trình trên PC: \(current) (mới nhất)"; return
+                agentUpdateMsg = L("Chương trình trên PC: \(current) (mới nhất)"); return
             }
-            agentUpdateMsg = "Đang tải bản PC \(info.version)…"
+            agentUpdateMsg = L("Đang tải bản PC \(info.version)…")
             let exe = try await URLSession.shared.data(from: exeURL).0
             let sum = SHA256.hash(data: exe).map { String(format: "%02x", $0) }.joined()
-            guard sum == info.sha256.lowercased() else { agentUpdateMsg = "Bản PC tải về bị lỗi (mã kiểm tra không khớp), sẽ thử lại sau"; return }
-            agentUpdateMsg = "Đang gửi bản \(info.version) sang PC…"
+            guard sum == info.sha256.lowercased() else { agentUpdateMsg = L("Bản PC tải về bị lỗi (mã kiểm tra không khớp), sẽ thử lại sau"); return }
+            agentUpdateMsg = L("Đang gửi bản \(info.version) sang PC…")
             try await AgentClient(config).updateAgent(exe, sha256: sum)
-            agentUpdateMsg = "Đã cập nhật chương trình trên PC lên \(info.version) ✓ (PC tự khởi động lại chương trình)"
-            show("Đã cập nhật chương trình trên PC lên \(info.version)")
-            Notifier.post(.update, title: "Đã cập nhật chương trình trên PC", body: "\(config.pcName) đang chạy Stark Smart cho PC bản \(info.version).")
+            agentUpdateMsg = L("Đã cập nhật chương trình trên PC lên \(info.version) ✓ (PC tự khởi động lại chương trình)")
+            show(L("Đã cập nhật chương trình trên PC lên \(info.version)"))
+            Notifier.post(.update, title: L("Đã cập nhật chương trình trên PC"), body: L("\(config.pcName) đang chạy Stark Smart cho PC bản \(info.version)."))
             autoSynced = false // the restarted program gets the plan again
         } catch {
-            agentUpdateMsg = "Chưa cập nhật được PC: \(error.localizedDescription)"
+            agentUpdateMsg = L("Chưa cập nhật được PC: \(error.localText)")
             if force { show(agentUpdateMsg ?? "") }
         }
     }

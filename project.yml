@@ -32,6 +32,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
+        CFBundleLocalizations: [vi, en, zh-Hans, ja, fr, ru]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSLocalNetworkUsageDescription: Stark Smart cần mạng nội bộ để nói chuyện với PC và gửi lệnh bật máy.
         NSCameraUsageDescription: Quét mã QR WireGuard trên trang quản trị router.
@@ -93,6 +94,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
+        CFBundleLocalizations: [vi, en, zh-Hans, ja, fr, ru]   # system menus/dialogs follow the app language
         NSLocalNetworkUsageDescription: Stark Smart cần mạng nội bộ để nói chuyện với PC và gửi lệnh bật máy.
         NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
         CFBundleURLTypes:

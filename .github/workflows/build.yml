@@ -20,6 +20,9 @@ jobs:
           sudo xcode-select -s "$X/Contents/Developer"
           xcodebuild -version
 
+      - name: Translations complete
+        run: python3 tools/l10n.py check
+
       - name: Tools
         run: brew install xcodegen ldid
 

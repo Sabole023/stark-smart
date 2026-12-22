@@ -82,14 +82,14 @@ enum SaleCalendar {
             }
             var (data, code) = try await get(url)
             if code != 200 { (data, code) = try await get(rawURL) }
-            guard code == 200 else { return ("Không tải được lịch sale", false) }
+            guard code == 200 else { return (L("Không tải được lịch sale"), false) }
             _ = try JSONDecoder().decode(SaleCalendarFile.self, from: data)
             let changed = data != Shared.defaults.data(forKey: key)
             Shared.defaults.set(data, forKey: key)
             Shared.defaults.set(slotKey, forKey: dayKey)
             return (nil, changed)
         } catch {
-            return ("Không tải được lịch sale: \(error.localizedDescription)", false)
+            return (L("Không tải được lịch sale: \(error.localText)"), false)
         }
     }
 

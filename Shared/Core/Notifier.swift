@@ -10,16 +10,16 @@ enum Notifier {
 
         var title: String {
             switch self {
-            case .power: "PC bật / tắt"
-            case .hunt: "Kết quả săn mã"
-            case .update: "Có bản cập nhật"
+            case .power: L("PC bật / tắt")
+            case .hunt: L("Kết quả săn mã")
+            case .update: L("Có bản cập nhật")
             }
         }
         var detail: String {
             switch self {
-            case .power: "Báo khi PC vừa bật lên hoặc vừa tắt / ngủ"
-            case .hunt: "Báo số mã AutoBro vừa lưu được"
-            case .update: "Báo khi có bản Stark Smart mới và khi đã cập nhật xong (app + PC)"
+            case .power: L("Báo khi PC vừa bật lên hoặc vừa tắt / ngủ")
+            case .hunt: L("Báo số mã AutoBro vừa lưu được")
+            case .update: L("Báo khi có bản Stark Smart mới và khi đã cập nhật xong (app + PC)")
             }
         }
         var icon: String {

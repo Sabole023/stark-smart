@@ -11,6 +11,13 @@ struct HomeView: View {
     @State private var inSettings = false
 
     var body: some View {
+        content
+            .onAppear { // after switching the language the window is rebuilt: stay on Cài đặt
+                if model.languageJustChanged { model.languageJustChanged = false; inSettings = true }
+            }
+    }
+
+    private var content: some View {
         VStack(spacing: 0) {
             topBar
             header
@@ -74,9 +81,9 @@ struct HomeView: View {
                 Image(systemName: model.pinned ? "pin.fill" : "pin")
                     .rotationEffect(.degrees(model.pinned ? 0 : 45))
             }
-            .help(model.pinned ? "Bỏ ghim (cửa sổ không còn nằm trên cùng)" : "Ghim cửa sổ luôn nằm trên cùng")
+            .help(model.pinned ? L("Bỏ ghim (cửa sổ không còn nằm trên cùng)") : L("Ghim cửa sổ luôn nằm trên cùng"))
             Button { NSApp.keyWindow?.performClose(nil) } label: { Image(systemName: "xmark") }
-                .help("Đóng cửa sổ (app vẫn chạy trên thanh menu)")
+                .help(L("Đóng cửa sổ (app vẫn chạy trên thanh menu)"))
         }
         .buttonStyle(BubbleButtonStyle())
         .font(.system(size: 13, weight: .semibold))
@@ -96,7 +103,7 @@ struct HomeView: View {
                 .shadow(color: Brand.violet.opacity(0.45), radius: 14, y: 6)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Stark Smart").font(.system(.title, design: .rounded).weight(.bold))
-                Text("Luôn đồng hành cùng bạn").font(.callout).foregroundStyle(.secondary)
+                Text(L("Luôn đồng hành cùng bạn")).font(.callout).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
         }
@@ -107,7 +114,7 @@ struct HomeView: View {
             Button {
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { inSettings.toggle() }
             } label: {
-                Label(inSettings ? "Quay lại" : "Cài đặt", systemImage: inSettings ? "chevron.left" : "gearshape.fill")
+                Label(inSettings ? L("Quay lại") : L("Cài đặt"), systemImage: inSettings ? "chevron.left" : "gearshape.fill")
                     .font(.callout.weight(.medium))
                     .padding(.vertical, 6).padding(.horizontal, 4)
                     .contentShape(Rectangle())
@@ -146,7 +153,7 @@ struct UpBroScreen: View {
         .confirmationDialog(confirmTitle, isPresented: Binding(get: { confirm != nil }, set: { if !$0 { confirm = nil } }),
                             titleVisibility: .visible) {
             Button(confirmTitle, role: .destructive) { if let a = confirm { model.power(a) }; confirm = nil }
-            Button("Huỷ", role: .cancel) { confirm = nil }
+            Button(L("Huỷ"), role: .cancel) { confirm = nil }
         }
     }
 
@@ -155,15 +162,15 @@ struct UpBroScreen: View {
 
     private var controlCard: some View {
         Card {
-            PanelHeader(icon: "desktopcomputer", title: "Điều khiển PC")
+            PanelHeader(icon: "desktopcomputer", title: L("Điều khiển PC"))
             HStack(spacing: 10) {
-                ControlButton(title: model.busy != nil && !isOn ? "Đang bật…" : "Bật", icon: "power",
+                ControlButton(title: model.busy != nil && !isOn ? L("Đang bật…") : L("Bật"), icon: "power",
                               color: Theme.on, busy: isStarting || (model.busy != nil && !isOn),
                               enabled: !isOn && model.busy == nil) { model.wake() }
-                ControlButton(title: "Ngủ", icon: "moon.fill", color: Brand.violet, enabled: isOn && model.busy == nil) { confirm = "sleep" }
-                ControlButton(title: "Tắt", icon: "power", color: Color(red: 0.95, green: 0.38, blue: 0.52),
+                ControlButton(title: L("Ngủ"), icon: "moon.fill", color: Brand.violet, enabled: isOn && model.busy == nil) { confirm = "sleep" }
+                ControlButton(title: L("Tắt"), icon: "power", color: Color(red: 0.95, green: 0.38, blue: 0.52),
                               enabled: isOn && model.busy == nil) { confirm = "shutdown" }
-                ControlButton(title: "Khởi động lại", icon: "arrow.clockwise", color: Brand.blue,
+                ControlButton(title: L("Khởi động lại"), icon: "arrow.clockwise", color: Brand.blue,
                               enabled: isOn && model.busy == nil) { confirm = "restart" }
             }
         }
@@ -171,7 +178,7 @@ struct UpBroScreen: View {
 
     private var statusCard: some View {
         Card {
-            PanelHeader(icon: "info.circle", title: "Trạng thái PC") {
+            PanelHeader(icon: "info.circle", title: L("Trạng thái PC")) {
                 Button { model.refreshNow() } label: {
                     Image(systemName: "arrow.clockwise")
                         .rotationEffect(.degrees(model.isChecking ? 360 : 0))
@@ -180,7 +187,7 @@ struct UpBroScreen: View {
                 }
                 .buttonStyle(BubbleButtonStyle())
                 .foregroundStyle(.secondary)
-                .help("Kiểm tra lại ngay (⌘R)")
+                .help(L("Kiểm tra lại ngay (⌘R)"))
             }
             HStack(alignment: .center, spacing: 14) {
                 MonitorArt(on: isOn, starting: isStarting)
@@ -199,9 +206,9 @@ struct UpBroScreen: View {
             }
             Divider().opacity(0.6)
             VStack(spacing: 8) {
-                infoRow("macwindow", "Phiên bản Windows", model.status?.os ?? "—")
-                infoRow("shippingbox", "Phiên bản Stark (PC)", model.status.map { "v\($0.version)" } ?? "—")
-                infoRow("network", "IP trong nhà", model.status?.ip ?? (model.config.host.isEmpty ? "—" : model.config.host))
+                infoRow("macwindow", L("Phiên bản Windows"), model.status?.os ?? "—")
+                infoRow("shippingbox", L("Phiên bản Stark (PC)"), model.status.map { "v\($0.version)" } ?? "—")
+                infoRow("network", L("IP trong nhà"), model.status?.ip ?? (model.config.host.isEmpty ? "—" : model.config.host))
             }
         }
     }
@@ -226,13 +233,13 @@ struct UpBroScreen: View {
 
     @ViewBuilder private var stateText: some View {
         switch model.state {
-        case .on: Text("PC đang bật")
+        case .on: Text(L("PC đang bật"))
         case .starting(let at):
             TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                Text("Đang khởi động · \(Int(ctx.date.timeIntervalSince(at)))s").monospacedDigit()
+                Text(L("Đang khởi động · \(Int(ctx.date.timeIntervalSince(at)))s")).monospacedDigit()
             }
-        case .checking: Text("Đang kiểm tra…")
-        default: Text("PC đang tắt / ngủ")
+        case .checking: Text(L("Đang kiểm tra…"))
+        default: Text(L("PC đang tắt / ngủ"))
         }
     }
 
@@ -242,36 +249,37 @@ struct UpBroScreen: View {
                 Text("Uptime: \(fmtDuration(max(0, Int64(ctx.date.timeIntervalSince1970) - since)))")
             }
         } else if let t = model.lastChecked {
-            Text("Kiểm tra lúc \(t.formatted(date: .omitted, time: .shortened))")
+            Text(L("Kiểm tra lúc \(Lang.date(t, .omitted, .shortened))"))
         } else {
             Text("Uptime: —")
         }
     }
 
     private var connectionText: String {
-        guard isOn else { return model.config.remoteHost != nil ? "Từ xa: đã bật" : "Kết nối: —" }
-        if Net.Route.preferTunnel { return "Kết nối: Qua WireGuard" }
-        if Net.Route.preferRemote { return "Kết nối: Qua internet" }
-        return "Kết nối: Trong mạng nhà"
+        guard isOn else { return model.config.remoteHost != nil ? L("Từ xa: đã bật") : L("Kết nối: —") }
+        if Net.Route.preferTunnel { return L("Kết nối: Qua WireGuard") }
+        if Net.Route.preferRemote { return L("Kết nối: Qua internet") }
+        return L("Kết nối: Trong mạng nhà")
     }
 
     private var confirmTitle: String {
-        ["sleep": "Cho PC ngủ?", "shutdown": "Tắt PC?", "restart": "Khởi động lại PC?"][confirm ?? ""] ?? ""
+        ["sleep": L("Cho PC ngủ?"), "shutdown": L("Tắt PC?"), "restart": L("Khởi động lại PC?")][confirm ?? ""] ?? ""
     }
 
     private func pendingCard(_ s: SchedStatus, at: Int64) -> some View {
         Card {
-            let verb = s.pendingAction == "shutdown" ? "tắt" : "ngủ"
+            let off = s.pendingAction == "shutdown"
             TimelineView(.periodic(from: .now, by: 1)) { ctx in
                 let left = max(0, at - Int64(ctx.date.timeIntervalSince1970))
-                Label(String(format: "PC sẽ \(verb) sau %d:%02d", left / 60, left % 60), systemImage: "bed.double.fill")
+                let time = String(format: "%d:%02d", left / 60, left % 60)
+                Label(off ? L("PC sẽ tắt sau \(time)") : L("PC sẽ ngủ sau \(time)"), systemImage: "bed.double.fill")
                     .font(.headline).foregroundStyle(Theme.starting)
             }
-            if let why = s.pendingWhy, !why.isEmpty { Text(why).font(.caption).foregroundStyle(.secondary) }
+            if let why = s.pendingWhy, !why.isEmpty { Text(Lang.raw(why)).font(.caption).foregroundStyle(.secondary) }
             HStack {
-                Button("Hoãn 15 phút") { model.answerPending("snooze") }.glassButton()
-                Button(verb.capitalized + " ngay") { model.answerPending("now") }.glassButton()
-                Button("Giữ bật") { model.answerPending("cancel") }.glassButton(prominent: true)
+                Button(L("Hoãn 15 phút")) { model.answerPending("snooze") }.glassButton()
+                Button(off ? L("Tắt ngay") : L("Ngủ ngay")) { model.answerPending("now") }.glassButton()
+                Button(L("Giữ bật")) { model.answerPending("cancel") }.glassButton(prominent: true)
             }
         }
     }

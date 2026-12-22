@@ -14,53 +14,53 @@ enum Occasion: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .classic: "Mặc định"
-        case .birthday: "Sinh nhật"
-        case .tet: "Đón Tết"
-        case .tetlixi: "Mùng Tết"
-        case .trungthu: "Trung thu"
-        case .newyear: "Năm mới"
-        case .christmas: "Giáng sinh"
+        case .classic: L("Mặc định")
+        case .birthday: L("Sinh nhật")
+        case .tet: L("Đón Tết")
+        case .tetlixi: L("Mùng Tết")
+        case .trungthu: L("Trung thu")
+        case .newyear: L("Năm mới")
+        case .christmas: L("Giáng sinh")
         case .valentine: "Valentine"
         case .halloween: "Halloween"
-        case .thanksgiving: "Lễ Tạ ơn"
+        case .thanksgiving: L("Lễ Tạ ơn")
         case .blackfriday: "Black Friday"
-        case .teachers: "Nhà giáo 20/11"
-        case .womens2010: "Phụ nữ VN 20/10"
-        case .womens83: "Quốc tế Phụ nữ 8/3"
-        case .easter: "Phục sinh"
+        case .teachers: L("Nhà giáo 20/11")
+        case .womens2010: L("Phụ nữ VN 20/10")
+        case .womens83: L("Quốc tế Phụ nữ 8/3")
+        case .easter: L("Phục sinh")
         case .stpatrick: "St. Patrick"
         case .independence: "4th of July"
-        case .backtoschool: "Tựu trường"
-        case .graduation: "Mùa tốt nghiệp"
+        case .backtoschool: L("Tựu trường")
+        case .graduation: L("Mùa tốt nghiệp")
         case .pride: "Pride"
-        case .spring: "Mùa xuân"
-        case .summer: "Mùa hè"
-        case .autumn: "Mùa thu"
-        case .winter: "Mùa đông"
+        case .spring: L("Mùa xuân")
+        case .summer: L("Mùa hè")
+        case .autumn: L("Mùa thu")
+        case .winter: L("Mùa đông")
         }
     }
 
     var greeting: String {
         switch self {
-        case .birthday: "Chúc mừng sinh nhật! 🎂"
-        case .tet: "Tết đến rồi!"
-        case .tetlixi: "Chúc mừng năm mới! 🧧"
-        case .trungthu: "Trung thu vui vẻ! 🥮"
+        case .birthday: L("Chúc mừng sinh nhật! 🎂")
+        case .tet: L("Tết đến rồi!")
+        case .tetlixi: L("Chúc mừng năm mới! 🧧")
+        case .trungthu: L("Trung thu vui vẻ! 🥮")
         case .newyear: "Happy New Year! 🎆"
-        case .christmas: "Giáng sinh an lành! 🎄"
-        case .valentine: "Valentine ngọt ngào 💗"
+        case .christmas: L("Giáng sinh an lành! 🎄")
+        case .valentine: L("Valentine ngọt ngào 💗")
         case .halloween: "Happy Halloween! 🎃"
         case .thanksgiving: "Happy Thanksgiving!"
         case .blackfriday: "Black Friday!"
-        case .teachers: "Tri ân thầy cô 20/11"
-        case .womens2010: "Chúc mừng ngày 20/10 🌸"
-        case .womens83: "Chúc mừng ngày 8/3 🌷"
+        case .teachers: L("Tri ân thầy cô 20/11")
+        case .womens2010: L("Chúc mừng ngày 20/10 🌸")
+        case .womens83: L("Chúc mừng ngày 8/3 🌷")
         case .easter: "Happy Easter! 🐣"
-        case .stpatrick: "Chúc may mắn! 🍀"
+        case .stpatrick: L("Chúc may mắn! 🍀")
         case .independence: "Happy 4th of July!"
-        case .backtoschool: "Năm học mới vui vẻ! 🎒"
-        case .graduation: "Chúc mừng tốt nghiệp! 🎓"
+        case .backtoschool: L("Năm học mới vui vẻ! 🎒")
+        case .graduation: L("Chúc mừng tốt nghiệp! 🎓")
         case .pride: "Love is love 🌈"
         default: ""
         }

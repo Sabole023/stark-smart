@@ -18,9 +18,9 @@ struct AutoBroView: View {
             optionsCard
             pcCard
             HStack(spacing: 10) {
-                Button { showVouchers = true } label: { Label("Voucher đã nhận", systemImage: "ticket.fill").frame(maxWidth: .infinity) }
+                Button { showVouchers = true } label: { Label(L("Voucher đã nhận"), systemImage: "ticket.fill").frame(maxWidth: .infinity) }
                     .glassButton()
-                Button { showTask = true } label: { Label("Tác vụ Claude", systemImage: "sparkles").frame(maxWidth: .infinity) }
+                Button { showTask = true } label: { Label(L("Tác vụ Claude"), systemImage: "sparkles").frame(maxWidth: .infinity) }
                     .glassButton()
             }
         }
@@ -38,7 +38,7 @@ struct AutoBroView: View {
                 Toggle("", isOn: Binding(get: { s.enabled }, set: { v in update { $0.enabled = v } }))
                     .labelsHidden().toggleStyle(.switch).tint(Brand.action)
             }
-            Text("Tự động săn sale theo lịch, không bỏ lỡ ưu đãi!")
+            Text(L("Tự động săn sale theo lịch, không bỏ lỡ ưu đãi!"))
                 .font(.callout).foregroundStyle(.secondary)
             nextHunt
             statusPanel
@@ -54,21 +54,21 @@ struct AutoBroView: View {
                 .foregroundStyle(Brand.gradient)
                 .frame(width: 46)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Săn sale tiếp theo").font(.caption).foregroundStyle(.secondary)
-                Text(target.map { $0.formatted(date: .omitted, time: .shortened) } ?? (s.enabled ? "Chưa có" : "Đang tắt"))
+                Text(L("Săn sale tiếp theo")).font(.caption).foregroundStyle(.secondary)
+                Text(target.map { Lang.date($0, .omitted, .shortened) } ?? (s.enabled ? L("Chưa có") : L("Đang tắt")))
                     .font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
                 if let target, let next {
                     Text(Self.dayText(target)).font(.caption).foregroundStyle(.secondary)
-                    Text(next.label).font(.caption2.weight(.medium)).foregroundStyle(Brand.violet).lineLimit(1)
+                    Text(Lang.label(next.label)).font(.caption2.weight(.medium)).foregroundStyle(Brand.violet).lineLimit(1)
                 } else {
-                    Text(s.enabled ? "Chưa có khung săn sắp tới" : "Bật AutoBro để săn tự động")
+                    Text(s.enabled ? L("Chưa có khung săn sắp tới") : L("Bật AutoBro để săn tự động"))
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
             Spacer(minLength: 4)
             Divider().frame(height: 54)
             Button { showCalendar = true } label: {
-                Label("Xem lịch", systemImage: "play.fill").labelStyle(.titleAndIcon)
+                Label(L("Xem lịch"), systemImage: "play.fill").labelStyle(.titleAndIcon)
             }
             .glassButton()
         }
@@ -78,7 +78,11 @@ struct AutoBroView: View {
 
     static func dayText(_ d: Date) -> String {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "vi_VN")
+        f.locale = Lang.locale
+        if Lang.current != .vi {
+            f.setLocalizedDateFormatFromTemplate("EEEEdMMMyyyy")
+            return f.string(from: d)
+        }
         f.dateFormat = "dd/MM/yyyy (EEEE)"
         return f.string(from: d).replacingOccurrences(of: "(t", with: "(T")
     }
@@ -87,10 +91,10 @@ struct AutoBroView: View {
         HStack(spacing: 12) {
             StatusDot(color: statusColor, pulsing: s.enabled && model.autoSynced)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Trạng thái").font(.caption).foregroundStyle(.secondary)
+                Text(L("Trạng thái")).font(.caption).foregroundStyle(.secondary)
                 Text(statusText).font(.callout.weight(.medium)).lineLimit(2)
                 if let r = model.reports.first {
-                    Text("Lần gần nhất: \(r.task) · \(Date(timeIntervalSince1970: TimeInterval(r.time)).formatted(date: .abbreviated, time: .shortened))")
+                    Text(L("Lần gần nhất: \(Lang.raw(r.task)) · \(Lang.date(Date(timeIntervalSince1970: TimeInterval(r.time)), .abbreviated, .shortened))"))
                         .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
@@ -110,7 +114,7 @@ struct AutoBroView: View {
             }
             .buttonStyle(BubbleButtonStyle())
             .foregroundStyle(.secondary)
-            .help("Tải lại lịch sale và trạng thái PC")
+            .help(L("Tải lại lịch sale và trạng thái PC"))
         }
         .padding(14)
         .innerPanel()
@@ -122,25 +126,25 @@ struct AutoBroView: View {
     }
 
     private var statusText: String {
-        guard s.enabled else { return "Đang tắt săn tự động" }
-        if model.upcoming.isEmpty { return "Chưa có khung săn nào sắp tới" }
-        return model.autoSynced ? "PC đã nhận lịch · đang chờ đến giờ săn…" : "Đang chờ PC bật để gửi lịch…"
+        guard s.enabled else { return L("Đang tắt săn tự động") }
+        if model.upcoming.isEmpty { return L("Chưa có khung săn nào sắp tới") }
+        return model.autoSynced ? L("PC đã nhận lịch · đang chờ đến giờ săn…") : L("Đang chờ PC bật để gửi lịch…")
     }
 
     private var optionsCard: some View {
         Card {
-            PanelHeader(icon: "slider.horizontal.3", title: "Tuỳ chọn săn",
-                        tip: "Khung cố định: mỗi ngày PC tự mở trước 0h, 9h, 12h, 15h, 18h, 20h để Claude lấy mã, nên giờ sale có đổi vẫn không lỡ. Giờ đặc biệt trong lịch chung với Stark Link (vd 13h, 21h) thì PC mở thêm. Tắt khung cố định thì chỉ săn theo lịch, cộng 12h mỗi ngày nếu bật \"Tôi có ShopeeVIP\". Khung ban ngày săn xong luôn cho PC ngủ; khung 0h làm theo lựa chọn \"Sau khung 0h\". Mac bật PC giùm: trước mỗi khung, nếu PC đang tắt thì Mac gửi lệnh bật (Mac phải đang thức).")
-            Toggle("🕘 Khung cố định mỗi ngày", isOn: Binding(get: { s.fixed != false }, set: { v in update { $0.fixed = v } }))
-            Toggle("🌙 Khung 0h (PC dậy lúc 23:35)", isOn: Binding(get: { s.night }, set: { v in update { $0.night = v } }))
-            Toggle("👑 Tôi có ShopeeVIP (+ 12h mỗi ngày)", isOn: Binding(get: { s.vip }, set: { v in update { $0.vip = v } }))
-            Toggle("💻 Mac bật PC trước giờ săn", isOn: Binding(get: { s.macWakes }, set: { v in update { $0.macWakes = v } }))
-            Picker("Sau khung 0h", selection: Binding(get: { s.nightEnd }, set: { v in update { $0.nightEnd = v } })) {
-                Text("Tắt hẳn").tag("shutdown")
-                Text("Cho PC ngủ").tag("sleep")
+            PanelHeader(icon: "slider.horizontal.3", title: L("Tuỳ chọn săn"),
+                        tip: L("Khung cố định: mỗi ngày PC tự mở trước 0h, 9h, 12h, 15h, 18h, 20h để Claude lấy mã, nên giờ sale có đổi vẫn không lỡ. Giờ đặc biệt trong lịch chung với Stark Link (vd 13h, 21h) thì PC mở thêm. Tắt khung cố định thì chỉ săn theo lịch, cộng 12h mỗi ngày nếu bật \"Tôi có ShopeeVIP\". Khung ban ngày săn xong luôn cho PC ngủ; khung 0h làm theo lựa chọn \"Sau khung 0h\". Mac bật PC giùm: trước mỗi khung, nếu PC đang tắt thì Mac gửi lệnh bật (Mac phải đang thức)."))
+            Toggle(L("🕘 Khung cố định mỗi ngày"), isOn: Binding(get: { s.fixed != false }, set: { v in update { $0.fixed = v } }))
+            Toggle(L("🌙 Khung 0h (PC dậy lúc 23:35)"), isOn: Binding(get: { s.night }, set: { v in update { $0.night = v } }))
+            Toggle(L("👑 Tôi có ShopeeVIP (+ 12h mỗi ngày)"), isOn: Binding(get: { s.vip }, set: { v in update { $0.vip = v } }))
+            Toggle(L("💻 Mac bật PC trước giờ săn"), isOn: Binding(get: { s.macWakes }, set: { v in update { $0.macWakes = v } }))
+            Picker(L("Sau khung 0h"), selection: Binding(get: { s.nightEnd }, set: { v in update { $0.nightEnd = v } })) {
+                Text(L("Tắt hẳn")).tag("shutdown")
+                Text(L("Cho PC ngủ")).tag("sleep")
             }
-            Picker("PC tự ngủ nếu Claude không báo", selection: Binding(get: { s.sleepAfter }, set: { v in update { $0.sleepAfter = v } })) {
-                Text("20 phút").tag(20); Text("40 phút").tag(40); Text("Để PC bật").tag(0)
+            Picker(L("PC tự ngủ nếu Claude không báo"), selection: Binding(get: { s.sleepAfter }, set: { v in update { $0.sleepAfter = v } })) {
+                Text(L("20 phút")).tag(20); Text(L("40 phút")).tag(40); Text(L("Để PC bật")).tag(0)
             }
         }
         .toggleStyle(.switch)
@@ -151,23 +155,23 @@ struct AutoBroView: View {
 
     private var pcCard: some View {
         Card {
-            PanelHeader(icon: "checklist", title: "PC sẵn sàng?") {
+            PanelHeader(icon: "checklist", title: L("PC sẵn sàng?")) {
                 Button { Task { await model.refreshAuto() } } label: { Image(systemName: "arrow.clockwise") }
                     .buttonStyle(BubbleButtonStyle()).foregroundStyle(.secondary)
             }
             if case .on = model.state, let st = model.autoStatus {
-                row("Đã đăng nhập Windows", (st.user ?? "").isEmpty == false)
-                HStack { row("Chrome đang mở", st.chrome == true); Spacer(); if st.chrome != true { Button("Mở") { model.launchOnPC("chrome") }.glassButton() } }
-                HStack { row("Claude đang mở", st.claude == true); Spacer(); if st.claude != true { Button("Mở") { model.launchOnPC("claude") }.glassButton() } }
+                row(L("Đã đăng nhập Windows"), (st.user ?? "").isEmpty == false)
+                HStack { row(L("Chrome đang mở"), st.chrome == true); Spacer(); if st.chrome != true { Button(L("Mở")) { model.launchOnPC("chrome") }.glassButton() } }
+                HStack { row(L("Claude đang mở"), st.claude == true); Spacer(); if st.claude != true { Button(L("Mở")) { model.launchOnPC("claude") }.glassButton() } }
                 Toggle(isOn: Binding(get: { st.noPasswordOnWake == true }, set: { model.setNoPassword($0) })) {
                     HStack(spacing: 6) {
-                        Text("Thức dậy vào thẳng Windows")
-                        InfoTip("Không hỏi mật khẩu khi PC thức dậy từ Ngủ. Bật từ tắt hẳn: cần Autologon trên PC để Windows tự đăng nhập (bạn tự nhập mật khẩu Windows vào Autologon).")
+                        Text(L("Thức dậy vào thẳng Windows"))
+                        InfoTip(L("Không hỏi mật khẩu khi PC thức dậy từ Ngủ. Bật từ tắt hẳn: cần Autologon trên PC để Windows tự đăng nhập (bạn tự nhập mật khẩu Windows vào Autologon)."))
                     }
                 }
                 .toggleStyle(.switch).tint(Brand.action)
             } else {
-                Text("Bật PC để xem PC đã sẵn sàng săn chưa (Chrome, Claude, đăng nhập Windows).")
+                Text(L("Bật PC để xem PC đã sẵn sàng săn chưa (Chrome, Claude, đăng nhập Windows)."))
                     .font(.callout).foregroundStyle(.secondary)
             }
         }
@@ -184,13 +188,13 @@ struct LaunchAtLoginToggle: View {
     @State private var on = SMAppService.mainApp.status == .enabled
     @State private var err: String?
     var body: some View {
-        Toggle("Mở Stark Smart cùng macOS", isOn: Binding(get: { on }, set: { v in
+        Toggle(L("Mở Stark Smart cùng macOS"), isOn: Binding(get: { on }, set: { v in
             do {
                 if v { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
                 on = SMAppService.mainApp.status == .enabled
                 err = nil
             } catch {
-                err = "Không đặt được: \(error.localizedDescription). Vào Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập để thêm Stark Smart."
+                err = L("Không đặt được: \(error.localText). Vào Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập để thêm Stark Smart.")
             }
         }))
         if let err { Text(err).font(.caption).foregroundStyle(.orange) }
@@ -203,13 +207,13 @@ struct ClaudeTaskSheet: View {
     @State private var copied = false
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Tác vụ Claude: Săn mã Shopee").font(.title3.bold())
-            Text("Trong app Claude trên PC: tạo tác vụ theo lịch, lặp lại mỗi ngày lúc 8:50, 11:50, 14:50, 17:50, 19:50, 23:50, dán nội dung dưới đây. Chỉ cần tạo MỘT lần, lịch sale đổi cũng không phải tạo lại. Chrome trên PC cần có Claude in Chrome và đã đăng nhập Shopee.")
+            Text(L("Tác vụ Claude: Săn mã Shopee")).font(.title3.bold())
+            Text(L("Trong app Claude trên PC: tạo tác vụ theo lịch, lặp lại mỗi ngày lúc 8:50, 11:50, 14:50, 17:50, 19:50, 23:50, dán nội dung dưới đây. Chỉ cần tạo MỘT lần, lịch sale đổi cũng không phải tạo lại. Chrome trên PC cần có Claude in Chrome và đã đăng nhập Shopee."))
                 .font(.callout).foregroundStyle(.secondary)
             ScrollView { Text(ClaudeTask.prompt).font(.system(.caption, design: .monospaced)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
                 .padding(10).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
             HStack {
-                Button(copied ? "Đã sao chép ✓" : "Sao chép") {
+                Button(copied ? L("Đã sao chép ✓") : L("Sao chép")) {
                     #if os(macOS)
                     NSPasteboard.general.clearContents(); NSPasteboard.general.setString(ClaudeTask.prompt, forType: .string)
                     #else
@@ -219,7 +223,7 @@ struct ClaudeTaskSheet: View {
                 }
                 .glassButton(prominent: true)
                 Spacer()
-                Button("Đóng") { dismiss() }
+                Button(L("Đóng")) { dismiss() }
             }
         }
         .padding(20)
@@ -228,7 +232,12 @@ struct ClaudeTaskSheet: View {
 }
 
 enum ClaudeTask {
-    static let prompt = """
+    /// The instructions stay in Vietnamese (Claude reads them, and Shopee's pages are Vietnamese); only the reply language changes.
+    static var prompt: String {
+        text.replacingOccurrences(of: "Trả lời bằng tiếng Việt", with: "Trả lời bằng \(Lang.current.forClaude)") // l10n-skip
+    }
+
+    private static let text = """
     Nhiệm vụ: lưu (bấm "Lưu"/"Nhận") mã giảm giá Shopee đúng khung giờ trong lịch săn của app Stark Smart (múi giờ Asia/Ho_Chi_Minh). Người dùng có gói ShopeeVIP. Trả lời bằng tiếng Việt. Tác vụ chạy cố định mỗi ngày lúc 8:50, 11:50, 14:50, 17:50, 19:50, 23:50 (10 phút trước các giờ Shopee thêm lượt mã).
 
     == Bước 0 – Xem hôm nay là ngày gì ==

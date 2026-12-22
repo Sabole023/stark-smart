@@ -16,21 +16,21 @@ struct WireGuardSection: View {
     var body: some View {
         Section {
             if let d = Net.describe(conf) {
-                LabeledContent("Đã có cấu hình", value: d).font(.footnote)
-                Button(testing ? "Đang thử…" : "Thử kết nối qua WireGuard") { test() }.disabled(testing)
-                Button("Xoá cấu hình", role: .destructive) { conf = ""; Net.closeTunnel(); message = nil }
+                LabeledContent(L("Đã có cấu hình"), value: d).font(.footnote)
+                Button(testing ? L("Đang thử…") : L("Thử kết nối qua WireGuard")) { test() }.disabled(testing)
+                Button(L("Xoá cấu hình"), role: .destructive) { conf = ""; Net.closeTunnel(); message = nil }
             } else {
-                Button("Nhập file .conf…") { importing = true }
+                Button(L("Nhập file .conf…")) { importing = true }
                 #if os(iOS)
                 if DataScannerViewController.isSupported {
-                    Button("Quét mã QR trên trang router") { scanning = true }
+                    Button(L("Quét mã QR trên trang router")) { scanning = true }
                 }
                 #endif
-                Button("Dán từ bộ nhớ tạm") { use(clipboard()) }
+                Button(L("Dán từ bộ nhớ tạm")) { use(clipboard()) }
             }
             if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
         } header: {
-            TipTitle(title: "WireGuard trong app · tuỳ chọn", tip: "Chỉ khi router có WireGuard (vd ASUS: VPN → VPN Server → WireGuard → client). App tự mở đường hầm riêng về router rồi tắt, không bật VPN của máy. Router không có WireGuard thì để trống.")
+            TipTitle(title: L("WireGuard trong app · tuỳ chọn"), tip: L("Chỉ khi router có WireGuard (vd ASUS: VPN → VPN Server → WireGuard → client). App tự mở đường hầm riêng về router rồi tắt, không bật VPN của máy. Router không có WireGuard thì để trống."))
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data, .plainText, .item]) { result in
             guard case .success(let url) = result else { return }
@@ -50,9 +50,9 @@ struct WireGuardSection: View {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if Net.describe(t) != nil {
             conf = t
-            message = "Đã nhập. Bấm Lưu, rồi thử kết nối (nên thử khi đang dùng 4G)."
+            message = L("Đã nhập. Bấm Lưu, rồi thử kết nối (nên thử khi đang dùng 4G).")
         } else {
-            message = "Không phải cấu hình WireGuard (cần có [Interface] PrivateKey và Endpoint)."
+            message = L("Không phải cấu hình WireGuard (cần có [Interface] PrivateKey và Endpoint).")
         }
     }
 
@@ -71,7 +71,7 @@ struct WireGuardSection: View {
         c.wgConf = conf
         Task {
             do { message = try await PC.testTunnel(c) }
-            catch { message = error.localizedDescription }
+            catch { message = error.localText }
             testing = false
         }
     }

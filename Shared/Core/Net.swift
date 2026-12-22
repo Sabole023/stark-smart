@@ -94,7 +94,7 @@ enum Net {
         try await Task.detached(priority: .userInitiated) {
             var err: NSError?
             StarkwgProbe(conf, "\(host):\(port)", timeout, &err)
-            if let err { throw AgentError(code: 0, message: err.localizedDescription) }
+            if let err { throw AgentError(code: 0, message: err.localText) }
         }.value
     }
 
@@ -103,7 +103,7 @@ enum Net {
         return try await Task.detached(priority: .userInitiated) {
             var err: NSError?
             let out = StarkwgSSH(conf, cfg.routerHost, cfg.sshPort, cfg.sshUser, cfg.sshPassword, command, timeout, &err)
-            if let err { throw AgentError(code: 0, message: err.localizedDescription) }
+            if let err { throw AgentError(code: 0, message: err.localText) }
             return out
         }.value
     }
@@ -117,10 +117,10 @@ enum Net {
         let out: String = try await Task.detached(priority: .userInitiated) {
             var err: NSError?
             let r = StarkwgHTTPS(cfg.wgConf, method, url, token, pin, text, timeout, &err)
-            if let err { throw AgentError(code: 0, message: err.localizedDescription) }
+            if let err { throw AgentError(code: 0, message: err.localText) }
             return r
         }.value
-        guard let nl = out.firstIndex(of: "\n"), let code = Int(out[..<nl]) else { throw AgentError(code: 0, message: "Trả lời lạ từ PC") }
+        guard let nl = out.firstIndex(of: "\n"), let code = Int(out[..<nl]) else { throw AgentError(code: 0, message: L("Trả lời lạ từ PC")) }
         return (code, Data(out[out.index(after: nl)...].utf8))
     }
 

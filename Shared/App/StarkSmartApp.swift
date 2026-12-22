@@ -7,6 +7,7 @@ struct StarkSmartApp: App {
 
     private var root: some View {
         HomeView()
+            .id(model.language)
             .environmentObject(model)
             .preferredColorScheme(model.appearance.scheme)
             .onAppear {
@@ -37,7 +38,7 @@ struct StarkSmartApp: App {
             if p == .active { model.start() }
         }
         MenuBarExtra(isInserted: menuBarShown) {
-            MenuBarContent().environmentObject(model)
+            MenuBarContent().id(model.language).environmentObject(model)
                 .preferredColorScheme(model.appearance.scheme)
         } label: {
             Image(systemName: menuIcon)
@@ -80,28 +81,28 @@ struct MenuBarContent: View {
             }
             switch model.state {
             case .on:
-                Label("Đang bật", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.on)
+                Label(L("Đang bật"), systemImage: "checkmark.circle.fill").foregroundStyle(Theme.on)
                 HStack {
-                    Button("Ngủ") { model.power("sleep") }
-                    Button("Tắt") { model.power("shutdown") }
-                    Button("Khởi động lại") { model.power("restart") }
+                    Button(L("Ngủ")) { model.power("sleep") }
+                    Button(L("Tắt")) { model.power("shutdown") }
+                    Button(L("Khởi động lại")) { model.power("restart") }
                 }
             case .starting:
-                Label("Đang khởi động…", systemImage: "hourglass").foregroundStyle(Theme.starting)
+                Label(L("Đang khởi động…"), systemImage: "hourglass").foregroundStyle(Theme.starting)
             case .checking:
-                Label("Đang kiểm tra…", systemImage: "ellipsis")
+                Label(L("Đang kiểm tra…"), systemImage: "ellipsis")
             case .notPaired:
-                Text("Mở cửa sổ Stark Smart để ghép nối.").font(.callout)
+                Text(L("Mở cửa sổ Stark Smart để ghép nối.")).font(.callout)
             case .off:
-                Label("Đang tắt / ngủ", systemImage: "moon.zzz.fill").foregroundStyle(Theme.off)
-                Button { model.wake() } label: { Label("Bật PC", systemImage: "power").frame(maxWidth: .infinity) }
+                Label(L("Đang tắt / ngủ"), systemImage: "moon.zzz.fill").foregroundStyle(Theme.off)
+                Button { model.wake() } label: { Label(L("Bật PC"), systemImage: "power").frame(maxWidth: .infinity) }
                     .glassButton(prominent: true)
             }
             Divider()
             HStack {
-                Button("Làm mới") { model.refreshNow() }
+                Button(L("Làm mới")) { model.refreshNow() }
                 Spacer()
-                Button("Thoát") { NSApplication.shared.terminate(nil) }
+                Button(L("Thoát")) { NSApplication.shared.terminate(nil) }
             }
         }
         .padding(14)

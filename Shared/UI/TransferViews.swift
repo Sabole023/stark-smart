@@ -9,7 +9,7 @@ struct QRImage: View {
         if let img = Self.make(text) {
             Image(decorative: img, scale: 1).interpolation(.none).resizable().scaledToFit()
         } else {
-            Text("Không tạo được mã QR")
+            Text(L("Không tạo được mã QR"))
         }
     }
 
@@ -29,17 +29,17 @@ struct TransferQRSheet: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Text("Chuyển cài đặt sang iPhone").font(.title3.bold())
-            Text("Trên iPhone: mở Stark Smart → \"Quét mã từ Mac\" và hướng camera vào mã này.")
+            Text(L("Chuyển cài đặt sang iPhone")).font(.title3.bold())
+            Text(L("Trên iPhone: mở Stark Smart → \"Quét mã từ Mac\" và hướng camera vào mã này."))
                 .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
             if let code = Transfer.encode(config) {
                 QRImage(text: code)
                     .frame(width: 320, height: 320)
                     .padding(12).background(.white, in: RoundedRectangle(cornerRadius: 12))
             }
-            Text("⚠️ Mã này chứa mật khẩu router và khoá kết nối. Đóng ngay khi quét xong, đừng chụp lại.")
+            Text(L("⚠️ Mã này chứa mật khẩu router và khoá kết nối. Đóng ngay khi quét xong, đừng chụp lại."))
                 .font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center)
-            Button("Xong") { dismiss() }.keyboardShortcut(.defaultAction)
+            Button(L("Xong")) { dismiss() }.keyboardShortcut(.defaultAction)
         }
         .padding(24)
         .frame(minWidth: 420)
