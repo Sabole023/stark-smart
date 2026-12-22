@@ -92,7 +92,7 @@ final class AppModel: ObservableObject {
     func pushPlan() async {
         guard config.paired, case .on = state else { return }
         do {
-            try await AgentClient(config).autoPlan(ShopeeHunt.events(auto, days: 14))
+            try await AgentClient(config).autoPlan(ShopeeHunt.plan(auto))
             autoSynced = true
             Shared.defaults.set(SaleCalendar.ymd(Date()), forKey: "autobro.pushedDay")
         } catch {

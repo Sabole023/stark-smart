@@ -28,8 +28,8 @@ struct SaleCalendarView: View {
                 }
             }
             HStack(spacing: 14) {
-                legend(shopee, "Sale lớn · PC săn mã")
-                legend(.yellow.opacity(0.5), "Sale thường")
+                legend(shopee, "Sale lớn · săn kỹ")
+                legend(.yellow.opacity(0.5), "Sale thường · khung cố định")
                 if model.auto.vip { Text("👑 ShopeeVIP").font(.caption) }
             }
             details
@@ -90,10 +90,10 @@ struct SaleCalendarView: View {
             HStack {
                 Text("Ưu đãi \(selected.formatted(.dateTime.day().month()))").font(.headline)
                 Spacer()
-                if hunt(selected) {
-                    let hrs = ShopeeHunt.huntHours(selected, model.auto) ?? [0, 12, 21]
-                    Text("PC săn lúc " + hrs.filter { [0, 12, 21].contains($0) }.map { "\($0)h" }.joined(separator: ", "))
-                        .font(.caption).foregroundStyle(shopee)
+                let hrs = ShopeeHunt.openHours(selected, model.auto)
+                if !hrs.isEmpty {
+                    Text("PC mở: " + hrs.map { "\($0)h" }.joined(separator: ", "))
+                        .font(.caption).foregroundStyle(hunt(selected) ? AnyShapeStyle(shopee) : AnyShapeStyle(.secondary))
                 } else {
                     Text("Không bật PC").font(.caption).foregroundStyle(.secondary)
                 }
@@ -103,6 +103,20 @@ struct SaleCalendarView: View {
             }
             ForEach(day?.deals ?? [], id: \.self) { dealRow("🛍️", $0) }
             ForEach(vip, id: \.self) { dealRow("👑", $0) }
+            if selected >= cal.startOfDay(for: Date()), !SaleCalendar.daily.isEmpty {
+                Divider()
+                DisclosureGroup("Mã thường hằng ngày (\(SaleCalendar.daily.count))") {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Claude lấy mã ShopeeVIP và mã toàn sàn đáng giá; mã theo ngành chỉ để tham khảo.").font(.caption).foregroundStyle(.secondary)
+                            ForEach(SaleCalendar.daily, id: \.self) { dealRow("🏷️", $0) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .frame(maxHeight: 180)
+                }
+                .font(.callout.weight(.semibold))
+            }
         }
     }
 

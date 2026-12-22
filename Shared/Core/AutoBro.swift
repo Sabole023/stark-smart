@@ -16,12 +16,18 @@ struct SaleDay: Codable, Hashable {
     var big: Bool { kind == "big" }
 }
 
+struct DailyDeal: Codable, Hashable { var title: String?; var desc: String? }
+
 struct SaleCalendarFile: Codable {
     var updatedAt: String = ""
     var from: String = ""
     var to: String = ""
     var source: String = ""
     var days: [SaleDay] = []
+    /// Fixed daily slots, set once in the shared file so both apps always open the PC at the same hours.
+    var fixedHours: [Int]? = nil
+    /// Everyday vouchers (reference list, shown under the day's offers).
+    var daily: [DailyDeal]? = nil
 }
 
 enum SaleCalendar {
@@ -35,6 +41,13 @@ enum SaleCalendar {
         guard let d = Shared.defaults.data(forKey: key), let f = try? JSONDecoder().decode(SaleCalendarFile.self, from: d) else { return SaleCalendarFile() }
         return f
     }
+
+    static let defaultFixed = [0, 9, 12, 15, 18, 20]
+    static var daily: [SaleDeal] {
+        (file.daily ?? []).compactMap { d in d.title.map { SaleDeal(title: $0, desc: d.desc ?? "") } }
+            .filter { !$0.title.localizedCaseInsensitiveContains("freeship") }
+    }
+    static var fixedHours: [Int] { file.fixedHours ?? defaultFixed }
 
     static func day(_ date: Date) -> SaleDay? { file.days.first { $0.date == ymd(date) } }
 
@@ -98,6 +111,7 @@ struct AutoBroSettings: Codable, Equatable {
     var nightEnd = "shutdown" // after the 0h slot: "shutdown" (default, like Stark Link) or "sleep"; daytime slots always sleep
     var vip = false           // the user has ShopeeVIP
     var sleepAfter = 20       // minutes; PC sleeps if Claude doesn't report
+    var fixed: Bool? = nil    // fixed slots every day (nil = on); optional so settings saved by older versions still load
     var macWakes = true       // this Mac sends Wake-on-LAN before each slot when the PC is off
 
     static var current: AutoBroSettings {
@@ -150,6 +164,16 @@ enum ShopeeHunt {
         return vipH.isEmpty ? day.hours : vipH
     }
 
+    /// Every hour the PC opens on a day: sale hours + fixed slots + 12h for ShopeeVIP (0h only when it is on).
+    static func openHours(_ d: Date, _ s: AutoBroSettings) -> [Int] {
+        let sale = isSaleDay(d, s) ? (huntHours(d, s) ?? [0, 12]) : []
+        let all = sale + (s.fixed != false ? SaleCalendar.fixedHours : []) + (s.vip ? [12] : [])
+        return Array(Set(all.filter { (0...23).contains($0) && ($0 != 0 || s.night) })).sorted()
+    }
+
+    /// What is sent to the PC: Windows allows at most 48 wake timers per task, and the plan is sent again every day.
+    static func plan(_ s: AutoBroSettings = .current) -> [AutoEvent] { Array(events(s, days: 14).sorted { $0.at < $1.at }.prefix(45)) }
+
     static func events(_ s: AutoBroSettings = .current, days: Int = 14, now: Date = Date()) -> [AutoEvent] {
         guard s.enabled else { return [] }
         var out: [AutoEvent] = []
@@ -157,13 +181,12 @@ enum ShopeeHunt {
         for i in 0...(days + 1) {
             guard let day = cal.date(byAdding: .day, value: i, to: start) else { continue }
             // Every voucher hour of a sale day in the calendar (e.g. 0h, 9h, 12h, 15h, 18h, 20h); Claude runs 10 minutes before.
-            // Plus 12h EVERY day (ShopeeVIP codes at noon) when "Tôi có ShopeeVIP" is on.
+            // Plus the fixed slots every day, and 12h EVERY day (ShopeeVIP codes at noon) when "Tôi có ShopeeVIP" is on.
             let saleHours = isSaleDay(day, s) ? (huntHours(day, s) ?? [0, 12]) : []
-            let hours = Array(Set((saleHours + (s.vip ? [12] : [])).filter { (0...23).contains($0) })).sorted()
+            let hours = openHours(day, s)
             let dayVip = s.vip && !(SaleCalendar.day(day)?.vip ?? []).isEmpty
             for h in hours {
-                let vipTag = !saleHours.contains(h) ? " · VIP hằng ngày" : (dayVip ? " · VIP" : "")
-                if h == 0 && !s.night { continue }
+                let vipTag = saleHours.contains(h) ? (dayVip ? " · VIP" : "") : (h == 12 && s.vip ? " · VIP hằng ngày" : " · Hằng ngày")
                 guard let target = cal.date(bySettingHour: h, minute: 0, second: 0, of: day),
                       let run = cal.date(byAdding: .minute, value: -10, to: target), run > now,
                       run <= cal.date(byAdding: .day, value: days + 1, to: start)! else { continue }
