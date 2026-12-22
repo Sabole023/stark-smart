@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T17:32:00+07:00",
+ "updatedAt": "2026-12-22T07:45:00+07:00",
  "from": "2026-12-01",
  "to": "2027-01-31",
  "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026; lịch sale tuần 21/12/2026: Nô Tì, trang ShopeeVIP, Shopee Blog (Lịch sale Tết 2027, 19/12/2026)",
@@ -374,7 +374,7 @@
    "deals": [
     {
      "title": "Mã giảm giá theo khung giờ",
-     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+     "desc": "Lưu mã Shopee theo khung giờ, mạnh nhất lúc 0h và 12h"
     }
    ],
    "vip": [
@@ -458,15 +458,11 @@
    "deals": [
     {
      "title": "Mã giảm giá theo khung giờ",
-     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+     "desc": "Lưu mã Shopee theo khung giờ, mạnh nhất lúc 0h và 12h"
     },
     {
      "title": "Deal Tài Lộc từ 8.000đ",
      "desc": "1.1 Sale Mở Màn Năm Mới (theo Shopee Blog)"
-    },
-    {
-     "title": "Freeship 0đ",
-     "desc": "Có điều kiện, xem trang Miễn Phí Vận Chuyển (theo Shopee Blog)"
     }
    ],
    "vip": [
@@ -587,11 +583,11 @@
    "deals": [
     {
      "title": "Mã giảm giá theo khung giờ",
-     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+     "desc": "Lưu mã Shopee theo khung giờ, mạnh nhất lúc 0h và 12h"
     },
     {
      "title": "15.1 Siêu Sale Năm Mới",
-     "desc": "Shopee Mall giảm đến 88%, 1.000 cơ hội trúng nhẫn vàng, Freeship 0đ; chương trình 26/12–17/1, cao điểm 15/1 (theo Shopee Blog)"
+     "desc": "Shopee Mall giảm đến 88%, 1.000 cơ hội trúng nhẫn vàng; chương trình 26/12–17/1, cao điểm 15/1 (theo Shopee Blog)"
     }
    ]
   },
@@ -666,11 +662,11 @@
    "deals": [
     {
      "title": "Mã giảm giá theo khung giờ",
-     "desc": "Lưu mã Shopee/Freeship lúc 0h, 12h, 21h"
+     "desc": "Lưu mã Shopee theo khung giờ, mạnh nhất lúc 0h và 12h"
     },
     {
      "title": "25.1 Sale Năm Mới – Siêu Nhanh Siêu Rẻ",
-     "desc": "SPayLater lì xì đến 10 triệu xu, Freeship 0đ; chương trình 18–25/1 (theo Shopee Blog)"
+     "desc": "SPayLater lì xì đến 10 triệu xu; chương trình 18–25/1 (theo Shopee Blog)"
     }
    ],
    "vip": [
@@ -734,7 +730,7 @@
    "deals": [
     {
      "title": "Mua Hàng Xuyên Tết",
-     "desc": "Từ 4–10/2 (28 Tết – mùng 5): Deal Tài Lộc từ 8.000đ, xem Video & Livestream nhận đến 8 triệu xu, Freeship 0đ (theo Shopee Blog)"
+     "desc": "Từ 4–10/2 (28 Tết – mùng 5): Deal Tài Lộc từ 8.000đ, xem Video & Livestream nhận đến 8 triệu xu (theo Shopee Blog)"
     }
    ]
   },
@@ -749,7 +745,7 @@
    "deals": [
     {
      "title": "15.2 Sale Khai Xuân",
-     "desc": "Từ 11–15/2: Deal Tài Lộc từ 8.000đ, Voucher Xtra Lì Xì 888.000đ mỗi ngày, Freeship 0đ (theo Shopee Blog)"
+     "desc": "Từ 11–15/2: Deal Tài Lộc từ 8.000đ, Voucher Xtra Lì Xì 888.000đ mỗi ngày (theo Shopee Blog)"
     }
    ]
   },
@@ -764,7 +760,7 @@
    "deals": [
     {
      "title": "25.2 Tết Sale",
-     "desc": "Từ 16–25/2: SPayLater lì xì đến 10 triệu xu, Freeship 0đ (theo Shopee Blog)"
+     "desc": "Từ 16–25/2: SPayLater lì xì đến 10 triệu xu (theo Shopee Blog)"
     }
    ],
    "vip": [
@@ -831,5 +827,14 @@
    "desc": "Shopee Mall Outlet, trong tháng 12 (theo trang ShopeeVIP)"
   }
  ],
- "dailySource": "Nô Tì (Voucher hằng ngày, Theo dõi Voucher), đọc 21/12/2026; đọc lại chiều 21/12/2026"
+ "dailySource": "Nô Tì (Voucher hằng ngày, Theo dõi Voucher), đọc 21/12/2026; đọc lại chiều 21/12/2026",
+ "fixedHours": [
+  0,
+  9,
+  12,
+  15,
+  18,
+  20
+ ],
+ "dailyCheck": false
 }
