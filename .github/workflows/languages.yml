@@ -1,0 +1,42 @@
+name: Language screenshots
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - name: Download app
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download -R ${{ github.repository }} -p StarkSmart-Mac.zip
+          ditto -x -k StarkSmart-Mac.zip app; xattr -dr com.apple.quarantine "app/Stark Smart.app" || true
+          brew install cliclick >/dev/null || true
+      - name: One run per language
+        run: |
+          mkdir -p out
+          D=vn.stark.smart.mac
+          # made-up PC (documentation address), just to see the paired screens
+          CFG=$(python3 -c "import json;print(json.dumps({'host':'192.0.2.10','token':'x','pcName':'DEMO-PC','mac':'AA:BB:CC:DD:EE:FF'}).encode().hex())")
+          for l in vi en zh-Hans ja fr ru; do
+            defaults delete $D 2>/dev/null || true
+            defaults write $D config -data "$CFG"
+            defaults write $D app.lang "$l"
+            defaults write $D update.auto -bool false
+            open "app/Stark Smart.app"; sleep 9
+            osascript -e 'tell application "System Events" to tell process "Stark Smart" to set position of window 1 to {40, 40}' || true
+            osascript -e 'tell application "System Events" to tell process "Stark Smart" to set size of window 1 to {380, 760}' || true
+            osascript -e 'tell application "Stark Smart" to activate' || true
+            sleep 2; screencapture -x -R40,40,380,760 out/$l-1home.png
+            cliclick c:320,210 || true; sleep 2; screencapture -x -R40,40,380,760 out/$l-2autobro.png
+            osascript -e 'tell application "System Events" to keystroke "," using command down' || true
+            sleep 2; screencapture -x -R40,40,380,760 out/$l-3settings.png
+            screencapture -x out/$l-full.png
+            pkill -x "Stark Smart" || true; sleep 2
+          done
+          ls -la out
+      - name: Push screenshots
+        run: |
+          cd out; git init -q -b lang-shots; git config user.email ci@example.com; git config user.name ci
+          git add -A; git commit -qm shots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lang-shots
