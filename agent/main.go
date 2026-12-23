@@ -107,6 +107,7 @@ func cmdRun() error {
 	stats.start()
 	sched.start()
 	auto.start()
+	homeAddr.start()
 	go watchSignIn()
 	if uptime() < 10*time.Minute {
 		auto.noteWake(time.Now())

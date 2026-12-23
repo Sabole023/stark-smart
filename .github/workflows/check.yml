@@ -1,0 +1,26 @@
+name: Check only
+on: { push: { branches: [ddns-fallback] } }
+permissions: { contents: read }
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)/Contents/Developer"
+      - run: python3 tools/l10n.py check && brew install xcodegen
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.26", cache: false }
+      - working-directory: mobile
+        run: |
+          go mod tidy && go vet ./... && go test -count=1 ./...
+          go install golang.org/x/mobile/cmd/gomobile@latest && go install golang.org/x/mobile/cmd/gobind@latest
+          export PATH="$PATH:$(go env GOPATH)/bin"; gomobile init
+          gomobile bind -target=ios,macos -iosversion=16 -macosversion=14.0 -ldflags="-s -w" -o ../Frameworks/Starkwg.xcframework .
+      - run: swiftc -parse-as-library Shared/Core/HomeAddr.swift tools/check/address_check.swift -o /tmp/ha && /tmp/ha
+      - run: xcodegen generate && xcodebuild -list -project StarkSmart.xcodeproj
+      - run: |
+          for s in StarkSmart StarkSmartMac; do
+            [ $s = StarkSmart ] && D='generic/platform=iOS' || D='generic/platform=macOS'
+            xcodebuild -project StarkSmart.xcodeproj -scheme $s -destination "$D" -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build | grep -E "error:|BUILD" || true
+          done

@@ -99,7 +99,7 @@ enum Net {
     }
 
     static func ssh(_ cfg: Config, command: String, tunnel: Bool, timeout: Int) async throws -> String {
-        let conf = tunnel ? cfg.wgConf : ""
+        let conf = tunnel ? HomeAddr.replaceEndpoint(cfg.wgConf, with: HomeAddr.active) : ""
         return try await Task.detached(priority: .userInitiated) {
             var err: NSError?
             let out = StarkwgSSH(conf, cfg.routerHost, cfg.sshPort, cfg.sshUser, cfg.sshPassword, command, timeout, &err)

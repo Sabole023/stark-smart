@@ -21,6 +21,8 @@ struct AgentStatus: Decodable {
     var ip: String?
     var mac: String?
     var schedule: SchedStatus?
+    var publicIp: String?
+    var ddnsOk: Bool?
 }
 
 struct PairResult: Decodable {

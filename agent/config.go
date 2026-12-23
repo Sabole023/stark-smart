@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	appVersion  = "1.4.3"
+	appVersion  = "1.4.4"
 	defaultPort = 8765
 )
 
@@ -30,6 +30,8 @@ type Config struct {
 	// Secret ntfy.sh topic used to push alerts/reports to the phone (and wake intents back).
 	NtfyTopic        string `json:"ntfyTopic"`
 	NoPasswordOnWake bool   `json:"noPasswordOnWake,omitempty"`
+	// DDNS name the app uses to reach home; the PC checks that it points to the real public IP.
+	DDNS string `json:"ddns,omitempty"`
 	// AllowInternet: also accept connections from outside the home network (router forwards the port).
 	// Pairing still only works from the home network, and every request needs the token.
 	AllowInternet bool `json:"allowInternet,omitempty"`
