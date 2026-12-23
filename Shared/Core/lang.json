@@ -1511,13 +1511,6 @@
   "Aucune chasse pour l’instant. Les résultats s’affichent ici après chaque créneau (le PC doit être allumé pour les récupérer).",
   "Охоты ещё не было. Результаты появятся здесь после каждого слота (для загрузки ПК должен быть включён)."
  ],
- "Bấm vào mã để mở giỏ hàng Shopee.": [
-  "Click a voucher to open your Shopee cart.",
-  "点按优惠券打开 Shopee 购物车。",
-  "クーポンをクリックすると Shopee のカートが開きます。",
-  "Cliquez sur un bon pour ouvrir votre panier Shopee.",
-  "Нажмите на купон, чтобы открыть корзину Shopee."
- ],
  "Giao diện": [
   "Appearance",
   "外观",
@@ -2574,5 +2567,173 @@
   "DDNS 名が古い自宅 IP を指しています",
   "Le nom DDNS pointe vers une mauvaise IP",
   "Имя DDNS указывает на неверный IP дома"
+ ],
+ "✓ %@ dùng được   ⏰ %@ sắp hết hạn": [
+  "✓ %@ usable   ⏰ %@ expiring soon",
+  "✓ %@ 张可用   ⏰ %@ 张即将过期",
+  "✓ 使用可 %@   ⏰ まもなく期限 %@",
+  "✓ %@ utilisables   ⏰ %@ expirent bientôt",
+  "✓ Доступно: %@   ⏰ Скоро истекают: %@"
+ ],
+ "Bấm vào mã để xem trên Shopee": [
+  "Click a voucher to see it on Shopee",
+  "点击优惠券可在 Shopee 查看",
+  "クーポンを押すと Shopee で確認できます",
+  "Cliquez sur un bon pour le voir sur Shopee",
+  "Нажмите на купон, чтобы открыть его в Shopee"
+ ],
+ "Tất cả %@": [
+  "All %@",
+  "全部 %@",
+  "すべて %@",
+  "Tous %@",
+  "Все %@"
+ ],
+ "Lịch sử săn": [
+  "Hunt history",
+  "抢券记录",
+  "取得履歴",
+  "Historique",
+  "История охоты"
+ ],
+ "Thương hiệu": [
+  "Brands",
+  "品牌",
+  "ブランド",
+  "Marques",
+  "Бренды"
+ ],
+ "Khác": [
+  "Other",
+  "其他",
+  "その他",
+  "Autres",
+  "Другое"
+ ],
+ "Chưa có mã nào còn hạn. Mã lấy được sau mỗi khung săn sẽ hiện ở đây.": [
+  "No valid vouchers yet. Vouchers collected in each slot appear here.",
+  "暂无有效优惠券。每个时段抢到的券会显示在这里。",
+  "有効なクーポンはまだありません。各時間帯で取得したものがここに表示されます。",
+  "Aucun bon valide pour l’instant. Les bons obtenus à chaque créneau s’affichent ici.",
+  "Действующих купонов пока нет. Полученные в каждом окне купоны появятся здесь."
+ ],
+ "Chỉ hôm nay": [
+  "Today only",
+  "仅限今天",
+  "今日まで",
+  "Aujourd’hui seulement",
+  "Только сегодня"
+ ],
+ "Dùng được ngay": [
+  "Usable now",
+  "现在可用",
+  "今すぐ使える",
+  "Utilisables maintenant",
+  "Можно использовать"
+ ],
+ "Chưa tới lúc dùng": [
+  "Not usable yet",
+  "尚未生效",
+  "まだ使えません",
+  "Pas encore utilisables",
+  "Ещё не действуют"
+ ],
+ "Dùng từ %@ %@ · còn %@": [
+  "Usable from %@ %@ · in %@",
+  "%@ %@ 起可用 · 还有 %@",
+  "%@ %@ から使用可 · あと %@",
+  "Utilisable dès %@ %@ · dans %@",
+  "Действует с %@ %@ · через %@"
+ ],
+ "Hết hạn %@ %@": [
+  "Expires %@ %@",
+  "%@ %@ 到期",
+  "%@ %@ まで",
+  "Expire à %@ %@",
+  "Истекает в %@ %@"
+ ],
+ "Hết hạn %@ %@ · còn %@": [
+  "Expires %@ %@ · %@ left",
+  "%@ %@ 到期 · 剩 %@",
+  "%@ %@ まで · あと %@",
+  "Expire à %@ %@ · reste %@",
+  "Истекает в %@ %@ · осталось %@"
+ ],
+ "Chưa rõ hạn, bấm để xem": [
+  "Expiry unknown, click to check",
+  "有效期未知，点击查看",
+  "期限不明、押して確認",
+  "Expiration inconnue, cliquez pour voir",
+  "Срок неизвестен, нажмите для просмотра"
+ ],
+ "⏰ Sắp hết hạn": [
+  "⏰ Expiring soon",
+  "⏰ 即将过期",
+  "⏰ まもなく期限切れ",
+  "⏰ Expire bientôt",
+  "⏰ Скоро истекает"
+ ],
+ "🔥 Đã dùng %@%": [
+  "🔥 %@% used",
+  "🔥 已用 %@%",
+  "🔥 %@% 使用済み",
+  "🔥 %@% utilisés",
+  "🔥 Использовано %@%"
+ ],
+ "Xem mã": [
+  "View",
+  "查看",
+  "見る",
+  "Voir",
+  "Открыть"
+ ],
+ "Trang VIP": [
+  "VIP page",
+  "VIP 页面",
+  "VIP ページ",
+  "Page VIP",
+  "Страница VIP"
+ ],
+ "Kho Voucher": [
+  "Voucher wallet",
+  "券包",
+  "クーポン一覧",
+  "Mes bons",
+  "Мои купоны"
+ ],
+ "hôm nay": [
+  "today",
+  "今天",
+  "今日",
+  "aujourd’hui",
+  "сегодня"
+ ],
+ "ngày mai": [
+  "tomorrow",
+  "明天",
+  "明日",
+  "demain",
+  "завтра"
+ ],
+ "%@ giờ": [
+  "%@ h",
+  "%@ 小时",
+  "%@ 時間",
+  "%@ h",
+  "%@ ч"
+ ],
+ "%@ ngày": [
+  "%@ d",
+  "%@ 天",
+  "%@ 日",
+  "%@ j",
+  "%@ дн."
+ ],
+ "Giỏ hàng": [
+  "Cart",
+  "购物车",
+  "カート",
+  "Panier",
+  "Корзина"
  ]
 }

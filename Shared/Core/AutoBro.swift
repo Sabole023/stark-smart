@@ -207,23 +207,7 @@ enum ShopeeHunt {
 
 // MARK: - Reports from the PC (what Claude saved)
 
-struct VoucherItem: Codable, Hashable {
-    var name: String
-    var value: String?
-    var min: String?
-    var expiry: String?
-    var status: String
-}
-
-struct AutoReport: Codable, Hashable, Identifiable {
-    var time: Int64
-    var task: String
-    var status: String
-    var message: String
-    var slot: Int64?
-    var items: [VoucherItem]?
-    var id: String { "\(time)-\(task)" }
-}
+// VoucherItem and AutoReport: see Wallet.swift
 
 struct AutoStatus: Codable {
     var user: String?

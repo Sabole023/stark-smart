@@ -1,6 +1,6 @@
 name: Check only
-on: { push: { branches: [ddns-fallback] } }
-permissions: { contents: read }
+on: { push: { branches: [ddns-fallback, voucher-page] } }
+permissions: { contents: write }
 jobs:
   mac:
     runs-on: macos-26
@@ -18,9 +18,27 @@ jobs:
           export PATH="$PATH:$(go env GOPATH)/bin"; gomobile init
           gomobile bind -target=ios,macos -iosversion=16 -macosversion=14.0 -ldflags="-s -w" -o ../Frameworks/Starkwg.xcframework .
       - run: swiftc -parse-as-library Shared/Core/HomeAddr.swift tools/check/address_check.swift -o /tmp/ha && /tmp/ha
+      - run: swiftc -parse-as-library Shared/Core/Wallet.swift tools/check/wallet_check.swift -o /tmp/wa && /tmp/wa
+      - run: go vet ./... && go test -count=1 ./...
+        working-directory: agent
       - run: xcodegen generate && xcodebuild -list -project StarkSmart.xcodeproj
       - run: |
           for s in StarkSmart StarkSmartMac; do
             [ $s = StarkSmart ] && D='generic/platform=iOS' || D='generic/platform=macOS'
-            xcodebuild -project StarkSmart.xcodeproj -scheme $s -destination "$D" -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build | grep -E "error:|BUILD" || true
+            xcodebuild -project StarkSmart.xcodeproj -scheme $s -destination "$D" -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build | grep -E "error:|BUILD" | tee /tmp/$s.log || true
+            grep -q "BUILD SUCCEEDED" /tmp/$s.log
           done
+      - name: Pictures of the voucher page (sample data)
+        run: |
+          D=vn.stark.smart.mac; mkdir out; APP=$(ls -d build/Build/Products/Debug/*.app | grep -v iphone | head -1); codesign -fs - --deep "$APP"
+          python3 tools/check/sample_reports.py > /tmp/reports.hex
+          i=0
+          for l in vi en ru; do
+            defaults delete $D 2>/dev/null || true
+            defaults write $D autobro.reports -data "$(cat /tmp/reports.hex)"; defaults write $D app.lang $l
+            open --env STARK_SHOT=1 "$APP"; sleep 9
+            osascript -e 'tell application "System Events" to tell (first process whose name contains "Stark") to set position of window 1 to {40, 40}' -e 'tell application "System Events" to tell (first process whose name contains "Stark") to set size of window 1 to {480, 860}' -e 'tell application "System Events" to set frontmost of (first process whose name contains "Stark") to true' || true
+            sleep 2; screencapture -x -R40,40,480,900 out/$l.png; pkill -f "MacOS/Stark" || true; sleep 2
+          done
+          cd out; git init -q -b voucher-shots; git config user.email ci@example.com; git config user.name ci; git add -A; git commit -qm shots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voucher-shots

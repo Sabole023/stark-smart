@@ -265,6 +265,6 @@ enum ClaudeTask {
     == Bước 4 – Báo về Stark Smart (cũng là tín hiệu cho PC tự ngủ khi không ai dùng, nên LUÔN gửi, và chỉ gửi khi đã săn xong hết) ==
     Tạo địa chỉ bằng Bash + python3 (urllib.parse.urlencode) rồi mở trong tab mới:
     http://127.0.0.1:8765/api/report?task=Săn mã Shopee&status=<ok|fail>&message=<tóm tắt ≤ 300 ký tự>&items=<JSON>
-    items: mảng JSON tối đa 40 phần tử, mỗi mã {"name": "...", "value": "Giảm 50%", "min": "Đơn từ 0đ", "expiry": "31/12", "status": "ok"|"fail"}; mã ShopeeVIP đặt tên bắt đầu bằng "VIP · ". status=ok nếu lấy được ít nhất một mã, fail nếu không. Trang hiện "Stark Link đã nhận báo cáo ✓" thì đóng tab. Đây là địa chỉ nội bộ trên chính máy này; không mở được thì bỏ qua.
+    items: mảng JSON tối đa 40 phần tử, mỗi mã {"name": "...", "value": "Giảm 50%", "min": "Đơn từ 0đ", "expiry": "31/12", "status": "ok"|"fail"}; mã ShopeeVIP đặt tên bắt đầu bằng "VIP · ". Thêm khi trang có ghi, không đoán, không có thì bỏ trống: "start" và "end" (dạng "2026-12-25T00:00", giờ Việt Nam), "used" (số % ở "Đã dùng …%"), "type" (vip|xtra|live|brand|other), "link" (địa chỉ https://shopee.vn/… ở nút "Điều Kiện" của mã). Chỉ lấy các chi tiết này SAU khi đã săn xong, không quá 90 giây. status=ok nếu lấy được ít nhất một mã, fail nếu không. Trang hiện "Stark Link đã nhận báo cáo ✓" thì đóng tab. Đây là địa chỉ nội bộ trên chính máy này; không mở được thì bỏ qua.
     """
 }
