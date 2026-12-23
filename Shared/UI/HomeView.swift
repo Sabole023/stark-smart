@@ -256,6 +256,7 @@ struct UpBroScreen: View {
     }
 
     private var connectionText: String {
+        if HomeAddr.ddnsWrong { return L("Tên miền (DDNS) đang trỏ sai IP nhà") }
         guard isOn else { return model.config.remoteHost != nil ? L("Từ xa: đã bật") : L("Kết nối: —") }
         if Net.Route.preferTunnel { return L("Kết nối: Qua WireGuard") }
         if Net.Route.preferRemote { return L("Kết nối: Qua internet") }

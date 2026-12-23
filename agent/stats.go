@@ -240,6 +240,8 @@ type statusResp struct {
 	TodayTx      uint64         `json:"todayTx"`
 	Samples      []sample       `json:"samples"`
 	Schedule     scheduleStatus `json:"schedule"`
+	PublicIP     string         `json:"publicIp,omitempty"`
+	DDNSOK       *bool          `json:"ddnsOk,omitempty"`
 }
 
 func (ls *liveStats) status(name string) statusResp {

@@ -2567,5 +2567,12 @@
   "期限 %@",
   "Exp. %@",
   "До %@"
+ ],
+ "Tên miền (DDNS) đang trỏ sai IP nhà": [
+  "The DDNS name points to the wrong home IP",
+  "域名（DDNS）指向了错误的家庭 IP",
+  "DDNS 名が古い自宅 IP を指しています",
+  "Le nom DDNS pointe vers une mauvaise IP",
+  "Имя DDNS указывает на неверный IP дома"
  ]
 }

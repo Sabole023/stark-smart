@@ -155,3 +155,17 @@ func TestParseConf(t *testing.T) {
 		t.Fatal("expected error")
 	}
 }
+
+// A tunnel that gets no answer must not be kept: its endpoint may be an old home IP.
+func TestDeadTunnelIsDropped(t *testing.T) {
+	key := base64.StdEncoding.EncodeToString([]byte("0123456789abcdef0123456789abcdef"))
+	conf := "[Interface]\nPrivateKey=" + key + "\nAddress=10.6.0.2/32\n[Peer]\nPublicKey=" + key + "\nAllowedIPs=10.6.0.0/24\nEndpoint=127.0.0.1:9\n"
+	if err := Probe(conf, "10.6.0.1:22", 1); err == nil {
+		t.Fatal("expected a timeout")
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if cur != nil {
+		t.Fatal("dead tunnel kept")
+	}
+}

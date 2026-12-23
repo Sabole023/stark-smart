@@ -183,7 +183,9 @@ func (s *server) handlePair(w http.ResponseWriter, r *http.Request, c *Config) {
 }
 
 func (s *server) handleStatus(w http.ResponseWriter, r *http.Request, c *Config) {
-	writeJSON(w, 200, stats.status(c.Name))
+	st := stats.status(c.Name)
+	st.PublicIP, st.DDNSOK = homeAddr.snapshot()
+	writeJSON(w, 200, st)
 }
 
 func (s *server) handleHistory(w http.ResponseWriter, r *http.Request, c *Config) {
@@ -468,6 +470,7 @@ func runServer(c *Config) error {
 	mux.HandleFunc("/api/power", s.guard(true, s.handlePower))
 	mux.HandleFunc("/api/schedule", s.guard(true, s.handleSchedule))
 	mux.HandleFunc("/api/schedule/snooze", s.guard(true, s.handleSnooze))
+	mux.HandleFunc("/api/addr", s.guard(true, s.handleAddr))
 	mux.HandleFunc("/api/info", s.guard(true, s.handleInfo))
 	mux.HandleFunc("/api/autobro/next", s.handleNextSlot)
 	mux.HandleFunc("/api/autobro/reports", s.guard(true, func(w http.ResponseWriter, r *http.Request, c *Config) {

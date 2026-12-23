@@ -2,7 +2,9 @@ package starkwg
 
 import (
 	"context"
+	"errors"
 	"net"
+	"strings"
 	"sync"
 	"time"
 
@@ -83,6 +85,16 @@ func reaper(t *tunnel) {
 	}
 }
 
+// drop closes t if it is still the current tunnel.
+func drop(t *tunnel) {
+	mu.Lock()
+	defer mu.Unlock()
+	if cur == t {
+		t.dev.Close()
+		cur = nil
+	}
+}
+
 func touch(t *tunnel) {
 	mu.Lock()
 	t.last = time.Now()
@@ -102,7 +114,11 @@ func dialer(ctx context.Context, conf string) (func(ctx context.Context, network
 	}
 	return func(ctx context.Context, network, addr string) (net.Conn, error) {
 		touch(t)
-		return t.net.DialContext(ctx, network, addr)
+		c, err := t.net.DialContext(ctx, network, addr)
+		if err != nil && (errors.Is(err, context.DeadlineExceeded) || strings.Contains(err.Error(), "timeout") || strings.Contains(err.Error(), "timed out")) {
+			drop(t) // maybe the home IP changed: the next try looks the name up again
+		}
+		return c, err
 	}, nil
 }
 

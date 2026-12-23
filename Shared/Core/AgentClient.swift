@@ -59,19 +59,29 @@ final class AgentClient: NSObject, URLSessionDelegate {
         if Net.Route.preferRemote, let i = ways.firstIndex(of: .remote) { ways.insert(ways.remove(at: i), at: 0) }
         if Net.Route.preferTunnel, let i = ways.firstIndex(of: .tunnel) { ways.insert(ways.remove(at: i), at: 0) }
         var firstError: Error?
-        for way in ways {
+        /// nil = the configured name; else an address the PC reported, tried only after the name failed.
+        var tries: [(way: Way, ip: String?)] = ways.map { ($0, $0 == .direct ? nil : HomeAddr.active) }
+        var askedPC = false
+        var i = 0
+        while i < tries.count {
+            let (way, ip) = tries[i]
+            i += 1
             do {
                 let data: Data
                 switch way {
                 case .direct:
                     data = try await direct(path, host: cfg.host, port: cfg.port, method: method, body: bodyData, auth: auth, timeout: slow ? timeout : min(timeout, 3))
                 case .remote:
-                    data = try await direct(path, host: cfg.remoteHost ?? "", port: cfg.remotePort, method: method, body: bodyData, auth: auth, timeout: max(timeout, 6))
+                    data = try await direct(path, host: ip ?? cfg.remoteHost ?? "", port: cfg.remotePort, method: method, body: bodyData, auth: auth, timeout: max(timeout, 6))
                 case .tunnel:
-                    data = try await viaTunnel(path, method: method, body: bodyData, auth: auth, timeout: max(timeout, 8))
+                    data = try await viaTunnel(path, method: method, body: bodyData, auth: auth, timeout: max(timeout, 8), ip: ip)
                 }
                 Net.Route.worked(tunnel: way == .tunnel)
                 Net.Route.worked(remote: way == .remote)
+                if way != .direct {
+                    HomeAddr.use(ip)
+                    HomeAddr.ddnsWrong = ip != nil
+                }
                 return data
             } catch let e as AgentError where e.code >= 400 {
                 throw e // the PC answered: no point trying another way
@@ -79,8 +89,24 @@ final class AgentClient: NSObject, URLSessionDelegate {
                 if firstError == nil { firstError = error }
                 // The network answered "nobody there" (at home, or through the router/tunnel) → the PC is off.
                 // "At home" only counts while this Mac is still on the PC's subnet (not just switched to 4G).
-                if Net.isOffline(error) && (way != .direct || (Net.Route.atHome && Net.onSameSubnet(as: cfg.host))) { throw error }
+                // The public address refusing doesn't count: an old home IP may belong to somebody else by now.
+                if Net.isOffline(error) && (way == .tunnel || (Net.Route.atHome && Net.onSameSubnet(as: cfg.host))) { throw error }
+                let away = ways.filter { $0 != .direct }
+                if i == tries.count, !askedPC, auth, !away.isEmpty {
+                    askedPC = true
+                    if HomeAddr.active != nil { // the address used lately stopped working: the name may be right again
+                        HomeAddr.use(nil)
+                        tries += away.map { ($0, nil) }
+                    }
+                    await HomeAddr.refresh(token: cfg.token)
+                    let tried = Set(tries.compactMap(\.ip))
+                    if let newest = HomeAddr.known.first(where: { !tried.contains($0) }) { tries += away.map { ($0, newest) } }
+                }
             }
+        }
+        if ways.count > 1, let newest = HomeAddr.known.first {
+            let now = await HomeAddr.resolve(HomeAddr.name(of: cfg))
+            if !now.isEmpty { HomeAddr.ddnsWrong = !now.contains(newest) }
         }
         throw firstError ?? AgentError(code: 0, message: L("Không kết nối được PC"))
     }
@@ -107,7 +133,9 @@ final class AgentClient: NSObject, URLSessionDelegate {
         return data
     }
 
-    private func viaTunnel(_ path: String, method: String, body: Data?, auth: Bool, timeout: TimeInterval) async throws -> Data {
+    private func viaTunnel(_ path: String, method: String, body: Data?, auth: Bool, timeout: TimeInterval, ip: String?) async throws -> Data {
+        var cfg = cfg
+        cfg.wgConf = HomeAddr.replaceEndpoint(cfg.wgConf, with: ip)
         let (code, data) = try await Net.https(cfg, method: method, path: path, auth: auth, pin: expectedPin,
                                                body: body, timeout: Int(timeout))
         try check(code, data)
@@ -121,7 +149,15 @@ final class AgentClient: NSObject, URLSessionDelegate {
     }
 
     func status(timeout: TimeInterval = 4) async throws -> AgentStatus {
-        try JSONDecoder().decode(AgentStatus.self, from: await request("/api/status", timeout: timeout))
+        let st = try JSONDecoder().decode(AgentStatus.self, from: await request("/api/status", timeout: timeout))
+        HomeAddr.note(st.publicIp)
+        if let ok = st.ddnsOk { HomeAddr.ddnsWrong = !ok }
+        return st
+    }
+
+    /// Tell the PC which name leads home, so it can notice when the name is wrong (PC program ≥ 1.4.4).
+    func watchDdns(_ name: String) async throws {
+        _ = try await request("/api/addr", method: "POST", body: ["ddns": name])
     }
 
     func power(_ action: String) async throws {

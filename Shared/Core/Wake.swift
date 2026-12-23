@@ -36,6 +36,11 @@ enum Wake {
         if !cfg.wakeHost.isEmpty {
             do { try sendUDP(pkt, host: cfg.wakeHost, port: UInt16(clamping: cfg.wakePort), broadcast: false); sent = true; sentRemote = true }
             catch { errors.append(error.localText) }
+            // The name may still point to the old address: also send to the one the PC reported last.
+            if HomeAddr.active == nil { await HomeAddr.refresh(token: cfg.token) }
+            if let ip = HomeAddr.active ?? HomeAddr.known.first, (try? sendUDP(pkt, host: ip, port: UInt16(clamping: cfg.wakePort), broadcast: false)) != nil {
+                sent = true; sentRemote = true
+            }
         }
         // Sent to the public address + port: that is the way for routers without SSH / WireGuard. Don't nag about the router.
         if sentRemote && !cfg.routerReady { return nil }

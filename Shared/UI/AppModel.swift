@@ -40,6 +40,8 @@ final class AppModel: ObservableObject {
     @Published var agentUpdating = false
     private var agentChecked = Date.distantPast
 
+    private var ddnsSent: String?
+
     // Language
     @Published var language = Lang.current
     var languageJustChanged = false
@@ -274,6 +276,8 @@ final class AppModel: ObservableObject {
         if let st {
             state = .on(name: st.name, since: st.sessionStart ?? 0)
             if auto.enabled && !autoSynced { await pushPlan() }
+            let ddns = HomeAddr.name(of: config)
+            if ddnsSent != ddns, st.ddnsOk != nil || st.publicIp != nil, (try? await AgentClient(config).watchDdns(ddns)) != nil { ddnsSent = ddns }
             if Date().timeIntervalSince(agentChecked) > 6 * 3600 { await updateAgentIfNeeded(installed: st.version, force: false) }
             if Date().timeIntervalSince(lastAutoFetch) > 600 { await refreshAuto() }
         } else if case .starting = state {
@@ -389,6 +393,8 @@ final class AppModel: ObservableObject {
     func unpair() {
         var c = config
         c.token = ""; c.certPin = ""
+        HomeAddr.forget()
+        ddnsSent = nil
         save(c)
         state = .notPaired
     }
