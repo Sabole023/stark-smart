@@ -17,7 +17,7 @@ jobs:
           go install golang.org/x/mobile/cmd/gomobile@latest && go install golang.org/x/mobile/cmd/gobind@latest
           export PATH="$PATH:$(go env GOPATH)/bin"; gomobile init
           gomobile bind -target=ios,macos -iosversion=16 -macosversion=14.0 -ldflags="-s -w" -o ../Frameworks/Starkwg.xcframework .
-      - run: swiftc -parse-as-library Shared/Core/HomeAddr.swift tools/check/homeaddr.swift -o /tmp/ha && /tmp/ha
+      - run: swiftc -parse-as-library Shared/Core/HomeAddr.swift tools/check/address_check.swift -o /tmp/ha && /tmp/ha
       - run: xcodegen generate && xcodebuild -list -project StarkSmart.xcodeproj
       - run: |
           for s in StarkSmart StarkSmartMac; do
