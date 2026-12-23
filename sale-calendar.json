@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-22T09:10:00+07:00",
+ "updatedAt": "2026-12-23T07:50:00+07:00",
  "from": "2026-12-01",
  "to": "2027-01-31",
- "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026; lịch sale tuần 21/12/2026: Nô Tì, trang ShopeeVIP, Shopee Blog (Lịch sale Tết 2027, 19/12/2026)",
+ "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026; lịch sale tuần 21/12/2026: Nô Tì, trang ShopeeVIP, Shopee Blog (Lịch sale Tết 2027, 19/12/2026); Nô Tì sáng 23/12/2026 + banner Shopee",
  "days": [
   {
    "date": "2026-12-01",
@@ -318,7 +318,7 @@
     },
     {
      "title": "Mã 30% tối đa 100K Shopee Siêu Rẻ",
-     "desc": "Khi mua từ 3 sản phẩm"
+     "desc": "Khi mua từ 3 sản phẩm; mua 3 giảm liền 30% chỉ 12h–15h (theo banner Shopee)"
     },
     {
      "title": "Mã 33% tối đa 70K Shopee Siêu Rẻ",
@@ -326,11 +326,15 @@
     },
     {
      "title": "Mã Siêu Rẻ giảm 25% tối đa 70K",
-     "desc": ""
+     "desc": "Mua 3 giảm liền 25%, cả ngày 0h–24h (theo banner Shopee)"
     },
     {
      "title": "Deal Flashsale 1K, 9K, 29K",
      "desc": "8 khung giờ, bắt đầu 0h; 0h, 2h, 9h, 12h, 15h, 17h, 19h, 21h (theo Nô Tì)"
+    },
+    {
+     "title": "Livestream Siêu Rẻ cùng idol",
+     "desc": "Khung giờ live 10h–16h mỗi thứ 4 (theo banner Shopee)"
     }
    ],
    "vip": [
@@ -419,7 +423,7 @@
     },
     {
      "title": "Mã 30% tối đa 100K Shopee Siêu Rẻ",
-     "desc": "Khi mua từ 3 sản phẩm"
+     "desc": "Khi mua từ 3 sản phẩm; mua 3 giảm liền 30% chỉ 12h–15h (theo banner Shopee)"
     },
     {
      "title": "Mã 33% tối đa 70K Shopee Siêu Rẻ",
@@ -427,11 +431,15 @@
     },
     {
      "title": "Mã Siêu Rẻ giảm 25% tối đa 70K",
-     "desc": ""
+     "desc": "Mua 3 giảm liền 25%, cả ngày 0h–24h (theo banner Shopee)"
     },
     {
      "title": "Deal Flashsale 1K, 9K, 29K",
      "desc": "8 khung giờ, bắt đầu 0h; 0h, 2h, 9h, 12h, 15h, 17h, 19h, 21h (theo Nô Tì)"
+    },
+    {
+     "title": "Livestream Siêu Rẻ cùng idol",
+     "desc": "Khung giờ live 10h–16h mỗi thứ 4 (theo banner Shopee)"
     }
    ],
    "vip": [
@@ -825,9 +833,17 @@
   {
    "title": "Mã VIP 30% trên Livestream",
    "desc": "Shopee Mall Outlet, trong tháng 12 (theo trang ShopeeVIP)"
+  },
+  {
+   "title": "Mã 50% Instagram tối đa 50K",
+   "desc": "Đơn từ 50K; thêm lượt 0h, 9h, 15h, 20h (Theo dõi Voucher Nô Tì)"
+  },
+  {
+   "title": "Mã giảm 25% hạn 1H",
+   "desc": "Voucher có lọc tài khoản (Voucher hằng ngày Nô Tì)"
   }
  ],
- "dailySource": "Nô Tì (Voucher hằng ngày, Theo dõi Voucher), đọc 21/12/2026; đọc lại chiều 21/12/2026",
+ "dailySource": "Nô Tì (Voucher hằng ngày, Theo dõi Voucher), đọc 21/12/2026; đọc lại chiều 21/12/2026; đọc lại sáng 23/12/2026",
  "fixedHours": [
   0,
   9,
