@@ -445,7 +445,7 @@ final class AppModel: ObservableObject {
     static func nearHunt(_ now: Date = Date()) -> Bool {
         let c = Wallet.cal.dateComponents([.hour, .minute], from: now)
         let m = (c.hour ?? 0) * 60 + (c.minute ?? 0)
-        return [0, 9, 12, 15, 18, 20].contains { (m - $0 * 60 + 30 + 1440) % 1440 <= 50 }
+        return SaleCalendar.fixedHours.contains { (m - $0 * 60 + 30 + 1440) % 1440 <= 50 }
     }
 
     static func newer(_ a: String, than b: String) -> Bool {
