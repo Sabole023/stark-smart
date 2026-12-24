@@ -402,7 +402,7 @@ final class AppModel: ObservableObject {
     /// Keep the PC program as new as this app: compare with the latest release's pcagent.json, then send pcagent.exe
     /// to the PC (it checks the SHA-256, swaps itself and restarts). Runs automatically when the PC is on, every ~6 hours.
     func updateAgentIfNeeded(installed: String? = nil, force: Bool) async {
-        guard !agentUpdating, config.paired else { return }
+        guard !agentUpdating, config.paired, force || !Self.nearHunt() else { return }
         agentChecked = Date()
         agentUpdating = true
         defer { agentUpdating = false }
@@ -439,6 +439,13 @@ final class AppModel: ObservableObject {
             agentUpdateMsg = L("Chưa cập nhật được PC: \(error.localText)")
             if force { show(agentUpdateMsg ?? "") }
         }
+    }
+
+    /// From 30 minutes before to 20 minutes after a hunting hour the PC program must not restart.
+    static func nearHunt(_ now: Date = Date()) -> Bool {
+        let c = Wallet.cal.dateComponents([.hour, .minute], from: now)
+        let m = (c.hour ?? 0) * 60 + (c.minute ?? 0)
+        return SaleCalendar.fixedHours.contains { (m - $0 * 60 + 30 + 1440) % 1440 <= 50 }
     }
 
     static func newer(_ a: String, than b: String) -> Bool {

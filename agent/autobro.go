@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
@@ -47,6 +48,42 @@ type VoucherItem struct {
 	Min    string `json:"min,omitempty"`    // minimum order, e.g. "Đơn từ 300k"
 	Expiry string `json:"expiry,omitempty"` // e.g. "31/12"
 	Status string `json:"status"`           // ok (saved) | fail (sold out / error)
+	Link   string `json:"link,omitempty"`   // the voucher's own page on shopee.vn ("Điều Kiện"), if it has one
+	Start  string `json:"start,omitempty"`  // usable from, "2026-12-25T00:00" (Vietnam time)
+	End    string `json:"end,omitempty"`    // usable until, same form
+	Used   int    `json:"used,omitempty"`   // "Đã dùng 98%" when the task looked
+	Type   string `json:"type,omitempty"`   // vip | xtra | live | brand | other
+}
+
+// clean drops fields the phone could not use.
+func (v *VoucherItem) clean() {
+	v.Link = shopeeLink(v.Link)
+	for _, p := range []*string{&v.Start, &v.End} {
+		if _, err := time.Parse("2006-01-02T15:04", *p); err != nil {
+			*p = ""
+		}
+	}
+	if v.Used < 0 || v.Used > 100 {
+		v.Used = 0
+	}
+	switch v.Type {
+	case "vip", "xtra", "live", "brand", "other":
+	default:
+		v.Type = ""
+	}
+}
+
+// shopeeLink keeps only plain https links to shopee.vn: the phone opens them.
+func shopeeLink(s string) string {
+	s = strings.TrimSpace(s)
+	if strings.HasPrefix(s, "/") && !strings.HasPrefix(s, "//") {
+		s = "https://shopee.vn" + s
+	}
+	u, err := url.Parse(s)
+	if err != nil || len(s) > 700 || u.Scheme != "https" || u.Host != "shopee.vn" || u.User != nil {
+		return ""
+	}
+	return u.String()
 }
 
 type autoFile struct {

@@ -5,7 +5,17 @@ struct StarkSmartApp: App {
     @StateObject private var model = AppModel()
     @Environment(\.scenePhase) private var phase
 
-    private var root: some View {
+    @ViewBuilder private var root: some View {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["STARK_SHOT"] != nil {
+            VouchersView().environmentObject(model).preferredColorScheme(model.appearance.scheme)
+        } else { home }
+        #else
+        home
+        #endif
+    }
+
+    private var home: some View {
         HomeView()
             .id(model.language)
             .environmentObject(model)

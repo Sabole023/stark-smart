@@ -147,50 +147,218 @@ struct SaleCalendarView: View {
     }
 }
 
-/// Vouchers Claude saved (from the PC's reports).
+/// Vouchers Claude saved (from the PC's reports): today only, usable now, not yet usable; plus the hunting history.
 struct VouchersView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @State private var kind: WalletVoucher.Kind?
+    @State private var history = false
+    private let orange = Color(red: 0.93, green: 0.30, blue: 0.18)
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(L("Voucher đã nhận")).font(.title3.bold())
+        TimelineView(.periodic(from: .now, by: 30)) { t in content(t.date) }
+            #if os(macOS)
+            .frame(minWidth: 460, minHeight: 600)
+            #endif
+    }
+
+    private func content(_ now: Date) -> some View {
+        let runs = model.reports.filter { $0.task.contains("Shopee") || $0.task.contains("VIP") }
+        let w = Wallet.build(runs, now: now)
+        let kinds = WalletVoucher.Kind.allCases.filter { k in w.all.contains { $0.kind == k } }
+        let shown = kind.flatMap { kinds.contains($0) ? $0 : nil }
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("Voucher đã nhận")).font(.title3.bold())
+                    Text(L("✓ \(w.today.count + w.ready.count) dùng được   ⏰ \(w.all.filter { $0.endingSoon(now) }.count) sắp hết hạn"))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
                 Spacer()
                 Button { Task { await model.refreshAuto() } } label: { Image(systemName: "arrow.clockwise") }.buttonStyle(.borderless)
             }
-            let runs = model.reports.filter { $0.task.contains("Shopee") || $0.task.contains("VIP") }
-            if runs.isEmpty {
-                Text(L("Chưa có lần săn nào. Kết quả hiện ở đây sau mỗi khung săn (cần PC đang bật để tải về)."))
-                    .font(.callout).foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                CartButton(color: orange) { openURL(URL(string: "https://shopee.vn/cart")!) }
+                Text(L("Bấm vào mã để xem trên Shopee")).font(.caption).foregroundStyle(.secondary)
             }
-            List {
-                ForEach(runs) { r in
-                    Section {
-                        if !r.message.isEmpty { Text(r.message).font(.caption).foregroundStyle(.secondary) }
-                        ForEach(r.items ?? [], id: \.self) { it in
-                            Button { openURL(URL(string: "https://shopee.vn/cart")!) } label: {
-                                HStack {
-                                    Image(systemName: it.status == "ok" ? "checkmark.circle.fill" : "xmark.circle")
-                                        .foregroundStyle(it.status == "ok" ? Theme.on : .secondary)
-                                    VStack(alignment: .leading) {
-                                        Text(it.name).font(.callout.weight(.medium))
-                                        Text([it.value, it.min, it.expiry.map { L("HSD \($0)") }].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
-                                            .font(.caption).foregroundStyle(.secondary)
-                                    }
-                                }
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    } header: {
-                        Text("\(Lang.date(Date(timeIntervalSince1970: TimeInterval(r.time)), .abbreviated, .shortened)) · \(r.status == "ok" ? "✅" : "⚠️") \(r.task)")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    pill(L("Tất cả \(w.all.count)"), !history && shown == nil) { history = false; kind = nil }
+                    ForEach(kinds, id: \.self) { k in
+                        pill("\(label(k)) \(w.all.filter { $0.kind == k }.count)", !history && shown == k) { history = false; kind = k }
                     }
+                    pill(L("Lịch sử săn"), history) { history = true }
                 }
             }
-            HStack { Text(L("Bấm vào mã để mở giỏ hàng Shopee.")).font(.caption).foregroundStyle(.secondary); Spacer(); Button(L("Đóng")) { dismiss() } }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    if history { historyList(runs) } else { walletList(w, shown, now) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            HStack { Spacer(); Button(L("Đóng")) { dismiss() }.keyboardShortcut(.cancelAction) }
         }
         .padding(20)
-        .frame(minWidth: 460, minHeight: 560)
+    }
+
+    private func label(_ k: WalletVoucher.Kind) -> String {
+        switch k {
+        case .vip: "ShopeeVIP"
+        case .xtra: "Xtra"
+        case .live: "Live/Video"
+        case .brand: L("Thương hiệu")
+        case .other: L("Khác")
+        }
+    }
+
+    private func pill(_ t: String, _ on: Bool, _ act: @escaping () -> Void) -> some View {
+        Button(action: act) {
+            Text(t).font(.caption.weight(.semibold)).foregroundStyle(on ? Color.white : .secondary)
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(Capsule().fill(on ? orange : Color.secondary.opacity(0.14))).contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder private func walletList(_ w: Wallet, _ k: WalletVoucher.Kind?, _ now: Date) -> some View {
+        let f = { (l: [WalletVoucher]) in l.filter { k == nil || $0.kind == k } }
+        if w.all.isEmpty {
+            Text(L("Chưa có mã nào còn hạn. Mã lấy được sau mỗi khung săn sẽ hiện ở đây.")).font(.callout).foregroundStyle(.secondary)
+        }
+        section(L("Chỉ hôm nay"), f(w.today), now, grey: false)
+        section(L("Dùng được ngay"), f(w.ready), now, grey: false)
+        section(L("Chưa tới lúc dùng"), f(w.later), now, grey: true)
+    }
+
+    @ViewBuilder private func section(_ title: String, _ l: [WalletVoucher], _ now: Date, grey: Bool) -> some View {
+        if !l.isEmpty {
+            Text("\(title) · \(l.count)").font(.caption.bold()).foregroundStyle(.secondary).padding(.top, 6)
+            ForEach(l) { row($0, now, grey) }
+        }
+    }
+
+    private func row(_ v: WalletVoucher, _ now: Date, _ grey: Bool) -> some View {
+        let soon = v.endingSoon(now)
+        return Button { openURL(v.item.target) } label: {
+            HStack(spacing: 12) {
+                Image(systemName: grey ? "clock" : "ticket.fill").font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
+                    .frame(width: 38, height: 38)
+                    .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(grey ? Color.gray : orange))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text((v.item.value ?? "").isEmpty ? v.item.name : v.item.value!).font(.callout.bold())
+                    Text([v.item.name, v.item.min ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
+                    if grey, let s = v.start {
+                        Text(L("Dùng từ \(clock(s)) \(day(s, now)) · còn \(left(now, s))")).font(.caption.weight(.semibold))
+                    }
+                    if let e = v.end {
+                        Text(grey ? L("Hết hạn \(clock(e)) \(day(e, now))") : L("Hết hạn \(clock(e)) \(day(e, now)) · còn \(left(now, e))"))
+                            .font(.caption.weight(soon ? .bold : .regular)).foregroundStyle(soon ? AnyShapeStyle(Color.orange) : AnyShapeStyle(.secondary))
+                    } else {
+                        Text(L("Chưa rõ hạn, bấm để xem")).font(.caption).foregroundStyle(.secondary)
+                    }
+                    if !grey, soon || v.runningOut {
+                        HStack(spacing: 6) {
+                            if soon { badge(L("⏰ Sắp hết hạn")) }
+                            if v.runningOut { badge(L("🔥 Đã dùng \(v.used)%")) }
+                        }
+                        .padding(.top, 2)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 6)
+                Text(targetLabel(v.item) + " ›").font(.caption.bold()).foregroundStyle(grey ? Color.secondary : orange)
+            }
+            .padding(12)
+            .opacity(grey ? 0.6 : 1)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(grey ? Color.secondary.opacity(0.08) : orange.opacity(soon ? 0.20 : 0.10)))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func badge(_ t: String) -> some View {
+        Text(t).font(.caption2.weight(.semibold)).foregroundStyle(.orange)
+            .padding(.horizontal, 8).padding(.vertical, 3)
+            .background(RoundedRectangle(cornerRadius: 7).fill(Color.orange.opacity(0.16)))
+    }
+
+    private func targetLabel(_ i: VoucherItem) -> String {
+        i.ownLink != nil ? L("Xem mã") : i.isVip ? L("Trang VIP") : L("Kho Voucher")
+    }
+
+    // Shopee's times are Vietnam time, whatever this device is set to.
+    private func clock(_ d: Date) -> String {
+        let c = Wallet.cal.dateComponents([.hour, .minute], from: d)
+        return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+    }
+    private func day(_ d: Date, _ now: Date) -> String {
+        if Wallet.cal.isDate(d, inSameDayAs: now) { return L("hôm nay") }
+        if Wallet.cal.isDate(d, inSameDayAs: now.addingTimeInterval(86400)) { return L("ngày mai") }
+        let c = Wallet.cal.dateComponents([.day, .month], from: d)
+        return String(format: "%02d/%02d", c.day ?? 0, c.month ?? 0)
+    }
+    private func left(_ from: Date, _ to: Date) -> String {
+        let m = max(0, Int(to.timeIntervalSince(from) / 60))
+        if m < 60 { return L("\(m) phút") }
+        if m < 6 * 60, m % 60 > 0 { return L("\(m / 60) giờ \(m % 60) phút") }
+        return m < 1440 ? L("\(m / 60) giờ") : L("\(m / 1440) ngày")
+    }
+
+    @ViewBuilder private func historyList(_ runs: [AutoReport]) -> some View {
+        if runs.isEmpty {
+            Text(L("Chưa có lần săn nào. Kết quả hiện ở đây sau mỗi khung săn (cần PC đang bật để tải về)."))
+                .font(.callout).foregroundStyle(.secondary)
+        }
+        ForEach(runs) { r in
+            Text("\(Lang.date(Date(timeIntervalSince1970: TimeInterval(r.time)), .abbreviated, .shortened)) · \(r.status == "ok" ? "✅" : "⚠️") \(r.task)")
+                .font(.caption.bold()).foregroundStyle(.secondary).padding(.top, 8)
+            if !r.message.isEmpty { Text(r.message).font(.caption).foregroundStyle(.secondary) }
+            ForEach(r.items ?? [], id: \.self) { it in
+                Button { openURL(it.target) } label: {
+                    HStack {
+                        Image(systemName: it.ok ? "checkmark.circle.fill" : "xmark.circle").foregroundStyle(it.ok ? Theme.on : .secondary)
+                        VStack(alignment: .leading) {
+                            Text(it.name).font(.callout.weight(.medium))
+                            Text([it.value, it.min, it.expiry.flatMap { $0.isEmpty ? nil : L("HSD \($0)") }].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        .multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+/// Orange cart pill with a small wiggle every few seconds; still when "Reduce motion" is on.
+private struct CartButton: View {
+    let color: Color
+    let action: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var still
+    @State private var angle = 0.0
+
+    var body: some View {
+        Button(action: action) {
+            Label(L("Giỏ hàng"), systemImage: "cart.fill").font(.callout.bold()).foregroundStyle(.white)
+                .padding(.horizontal, 18).padding(.vertical, 9)
+                .background(Capsule().fill(color)).contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .rotationEffect(.degrees(angle))
+        .task(id: still) {
+            guard !still else { angle = 0; return }
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 2_600_000_000)
+                for a in [-4.0, 4, -3, 3, 0] {
+                    withAnimation(.easeInOut(duration: 0.12)) { angle = a }
+                    try? await Task.sleep(nanoseconds: 120_000_000)
+                }
+            }
+        }
     }
 }

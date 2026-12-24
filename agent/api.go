@@ -361,13 +361,14 @@ func (s *server) reportBody(w http.ResponseWriter, r *http.Request) {
 		_ = json.Unmarshal([]byte(it), &rep.Items)
 	}
 	if r.Method == http.MethodPost {
-		_ = json.NewDecoder(http.MaxBytesReader(w, r.Body, 16384)).Decode(&rep)
+		_ = json.NewDecoder(http.MaxBytesReader(w, r.Body, 65536)).Decode(&rep)
 		rep.Time = time.Now().Unix()
 	}
 	if len(rep.Items) > 40 {
 		rep.Items = rep.Items[:40]
 	}
 	for i := range rep.Items {
+		rep.Items[i].clean()
 		if rep.Items[i].Status != "ok" {
 			rep.Items[i].Status = "fail"
 		}
