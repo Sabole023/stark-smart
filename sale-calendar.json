@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-24T07:30:00+07:00",
+ "updatedAt": "2026-12-25T07:45:00+07:00",
  "from": "2026-12-01",
  "to": "2027-01-31",
- "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026; lịch sale tuần 21/12/2026: Nô Tì, trang ShopeeVIP, Shopee Blog (Lịch sale Tết 2027, 19/12/2026); Nô Tì sáng 23/12/2026 + banner Shopee; Nô Tì sáng 24/12/2026 + banner Shopee",
+ "source": "Tháng 12: lịch của người dùng (Nô tì). Tháng 1: dự kiến theo quy luật, sẽ được cập nhật hằng tuần; bổ sung từ app Nô Tì 21/12/2026; lịch sale tuần 21/12/2026: Nô Tì, trang ShopeeVIP, Shopee Blog (Lịch sale Tết 2027, 19/12/2026); Nô Tì sáng 23/12/2026 + banner Shopee; Nô Tì sáng 24/12/2026 + banner Shopee; Nô Tì sáng 25/12/2026 + banner Shopee + trang ShopeeVIP",
  "days": [
   {
    "date": "2026-12-01",
@@ -396,12 +396,20 @@
     {
      "title": "25.12 Lương Về Sale To",
      "desc": "Sale sớm từ 0h 24/12; deal sốc giảm đến 90%; SPayLater mua trước trả sau 0% đến 6 kỳ (theo banner Shopee)"
+    },
+    {
+     "title": "Mã 50% độc quyền live Nô Tì",
+     "desc": "Hiệu lực lúc 19h00 25/12 (theo Nô Tì)"
+    },
+    {
+     "title": "Noel Lung Linh – Săn Deal Hết Mình",
+     "desc": "Shopee Live: voucher giảm đến 35%, voucher đến 4 triệu; 0h 24/12 – 0h 27/12 (theo banner Shopee)"
     }
    ],
    "vip": [
     {
      "title": "Mã VIP độc quyền giảm 50%",
-     "desc": "Tối đa 500k, đơn từ 0đ; mã lưu ở banner, mở 6 khung giờ: 0h, 9h, 12h, 15h, 18h, 20h (theo Nô Tì); số lượng có hạn; áp dụng ngành Thời Trang, Đời Sống, Hàng Tiêu Dùng (theo trang ShopeeVIP)"
+     "desc": "Tối đa 500k, đơn từ 0đ; mã lưu ở banner, mở 6 khung giờ: 0h, 9h, 12h, 15h, 18h, 20h (theo Nô Tì); số lượng có hạn; áp dụng ngành Thời Trang, Đời Sống, Hàng Tiêu Dùng (theo trang ShopeeVIP); Nô Tì sáng 25/12 xác nhận 6 khung giờ, mỗi khung kèm Mã 25% ShopeeVIP (mã lưu banner)"
     },
     {
      "title": "Mã VIP 35–50% trên Livestream",
@@ -414,6 +422,14 @@
     {
      "title": "Deal SVIP đồng giá",
      "desc": "29k lúc 0h, 99k lúc 12h, 119k–299k lúc 15h, 399k lúc 19h (theo Nô Tì)"
+    },
+    {
+     "title": "Voucher ShopeeVIP 25% (săn ví)",
+     "desc": "Giảm đến 2 triệu (theo Nô Tì, Sale Cuối Tháng 25/12)"
+    },
+    {
+     "title": "VIP Triệu Phú: voucher 12% tối đa 250K (VPBank)",
+     "desc": "Theo banner ShopeeVIP Triệu Phú Voucher; kèm voucher 35% trên livestream và 50% tối đa 500K"
     }
    ],
    "vipBig": true,
@@ -866,9 +882,13 @@
   {
    "title": "Mã Quốc Tế Hàn giảm 100K",
    "desc": "Đơn từ 99K; chưa có giờ thêm lượt dự kiến (Theo dõi Voucher Nô Tì)"
+  },
+  {
+   "title": "Mã 25% Shopee Thiết Yếu tối đa 50K",
+   "desc": "Đơn từ 50K; chưa có giờ thêm lượt dự kiến (Theo dõi Voucher Nô Tì)"
   }
  ],
- "dailySource": "Nô Tì (Voucher hằng ngày, Theo dõi Voucher), đọc 21/12/2026; đọc lại chiều 21/12/2026; đọc lại sáng 23/12/2026; đọc lại sáng 24/12/2026",
+ "dailySource": "Nô Tì (Voucher hằng ngày, Theo dõi Voucher), đọc 21/12/2026; đọc lại chiều 21/12/2026; đọc lại sáng 23/12/2026; đọc lại sáng 24/12/2026; đọc lại sáng 25/12/2026",
  "fixedHours": [
   0,
   9,
